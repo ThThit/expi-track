@@ -1,26 +1,249 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Design tokens from DESIGN.md */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-geist-sans), var(--font-thai), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #171717;
+  --color-body: #4d4d4d;
+  --color-mute: #888888;
+  --color-hairline: #ebebeb;
+  --color-hairline-strong: #a1a1a1;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fafafa;
+  --color-canvas-soft-2: #f5f5f5;
+  --color-link: #0070f3;
+
+  /* Stacked elevation: small offsets plus an inset hairline, never one heavy drop. */
+  --shadow-card: 0 0 0 1px #00000014, 0 2px 2px #0000000a, 0 8px 8px -8px #0000000a;
+  --shadow-float: 0 0 0 1px #00000014, 0 2px 2px #0000000a, 0 8px 16px -4px #0000000a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas-soft);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: #171717;
+  color: #f2f2f2;
+}
+
+html {
+  /* Keeps the sticky header from covering a focused or linked element. */
+  scroll-padding-top: calc(4rem + env(safe-area-inset-top));
+  /* Every control on the page has its own :active state, so drop the grey tap flash. */
+  -webkit-tap-highlight-color: transparent;
+  /* No font inflation when an iPhone turns to landscape. */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Taps fire at once instead of waiting to see if a double-tap zoom is coming. */
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Motion. Overrides Tailwind's weaker default so the ease-out utility matches. */
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-like curve, for the island */
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* One-time entrance for the hero and the chat preview. Delay is set per element. */
+.enter {
+  animation: rise 400ms var(--ease-out) both;
+}
+
+/* Press feedback for pill buttons: the colour change eases, the press is instant. */
+.press {
+  transition:
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Call-to-action arrows slide forward on hover, on a mouse only (touch fires false hovers). */
+.cta-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .cta-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/*
+ * The invitation on "Try the demo": from just after the chat preview says "Saved"
+ * (about 1.8s), a ring pings out and the arrow nudges, then rests, every 3.2s. It keeps
+ * going, so the hero's pause button stops it too (data-motion="paused" on the hero).
+ */
+.cta-invite {
+  position: relative;
+  /* `translate` composes with the press scale on `transform`, so they never fight. */
+  animation: invite-hop 3.2s 2s infinite;
+}
+
+.cta-invite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px rgb(23 23 23 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  animation: invite-ping 3.2s var(--ease-out) 2s infinite;
+}
+
+.cta-invite > .cta-arrow {
+  animation: invite-nudge 3.2s 2s infinite;
+}
+
+[data-motion="paused"] .cta-invite,
+[data-motion="paused"] .cta-invite::before,
+[data-motion="paused"] .cta-invite > .cta-arrow {
+  animation-play-state: paused;
+}
+
+@keyframes invite-ping {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(1.08, 1.3);
+  }
+}
+
+/*
+ * Bouncy: a hop up that lands with one small rebound, like a ball settling.
+ * Rising eases out (slows at the top); falling eases in (speeds up into the landing).
+ */
+@keyframes invite-hop {
+  0% {
+    translate: 0 0;
+    animation-timing-function: var(--ease-out);
+  }
+  7% {
+    translate: 0 -6px;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  14% {
+    translate: 0 0;
+    animation-timing-function: var(--ease-out);
+  }
+  19% {
+    translate: 0 -2px;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  24%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* The arrow overshoots forward, springs back past rest, then settles. */
+@keyframes invite-nudge {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: var(--ease-out);
+  }
+  9% {
+    transform: translateX(6px);
+    animation-timing-function: var(--ease-in-out);
+  }
+  16% {
+    transform: translateX(-1.5px);
+    animation-timing-function: var(--ease-in-out);
+  }
+  21% {
+    transform: translateX(1px);
+    animation-timing-function: var(--ease-out);
+  }
+  26%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/*
+ * The chat preview's island: a small pill that expands into a "Saved to Food" live
+ * activity just after the chat says "Saved" (about 1.8s). clip-path reveals it without
+ * animating width, then the text fades in once the pill has opened.
+ */
+.island-shape {
+  animation: island-expand 600ms var(--ease-drawer) 1.85s both;
+}
+
+.island-content {
+  animation: fade 250ms var(--ease-out) 2.25s both;
+}
+
+@keyframes island-expand {
+  from {
+    clip-path: inset(0 calc(50% - 46px) round 999px);
+  }
+  to {
+    clip-path: inset(0 0 round 999px);
+  }
+}
+
+@keyframes invite-fade {
+  0% {
+    opacity: 0.6;
+  }
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Same timing, opacity only: no movement. */
+  .cta-invite::before {
+    animation-name: invite-fade;
+  }
+
+  .cta-invite,
+  .cta-invite > .cta-arrow {
+    animation: none;
+  }
+
+  /* The island appears open; only its text fades in. */
+  .island-shape {
+    animation: none;
+  }
+
+  a:hover > .cta-arrow {
+    transform: none;
+  }
+
+  .enter {
+    animation-name: fade;
+  }
+
+  .press:active {
+    transform: none;
+  }
 }

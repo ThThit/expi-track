@@ -1,0 +1,75 @@
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  check,
+  foreignKey,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+  unique,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+// Every time column stores an exact instant (UTC). Bangkok grouping happens in queries.
+const createdAt = () =>
+  timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+
+export const categories = pgTable(
+  "categories",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // Plain text for now. Becomes a foreign key to better-auth's user table in step 3.
+    userId: text("user_id").notNull(),
+    name: text("name").notNull(),
+    archived: boolean("archived").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    // lower(name): Food and food count as the same name. The name is stored as typed.
+    uniqueIndex("categories_user_name_uq").on(t.userId, sql`lower(${t.name})`),
+    // Lets expenses point at (user_id, id), so an expense can only use its owner's categories.
+    unique("categories_user_id_uq").on(t.userId, t.id),
+  ],
+);
+
+export const expenses = pgTable(
+  "expenses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id").notNull(),
+    // Whole satang: ฿45.50 is 4550. Never a float.
+    amount: integer("amount").notNull(),
+    paidAt: timestamp("paid_at", { withTimezone: true }).notNull(),
+    note: text("note"),
+    categoryId: uuid("category_id").notNull(),
+    refId: text("ref_id"),
+    source: text("source", { enum: ["claude", "manual"] }).notNull(),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    check("expenses_amount_positive", sql`${t.amount} > 0`),
+    check("expenses_source_valid", sql`${t.source} in ('claude', 'manual')`),
+    // The category must belong to the same user as the expense.
+    // restrict: the database refuses to delete a category that expenses still use.
+    foreignKey({
+      name: "expenses_user_category_fk",
+      columns: [t.userId, t.categoryId],
+      foreignColumns: [categories.userId, categories.id],
+    }).onDelete("restrict"),
+    // Postgres treats NULLs as distinct, so many expenses can have no refId.
+    uniqueIndex("expenses_user_ref_uq").on(t.userId, t.refId),
+    index("expenses_user_paid_idx").on(t.userId, t.paidAt),
+  ],
+);
+
+export type Category = typeof categories.$inferSelect;
+export type NewCategory = typeof categories.$inferInsert;
+export type Expense = typeof expenses.$inferSelect;
+export type NewExpense = typeof expenses.$inferInsert;
