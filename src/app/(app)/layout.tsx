@@ -1,0 +1,46 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { HeaderNav, TabBar } from "@/app/(app)/_components/app-nav";
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
+
+// The signed-in app's frame. No login check yet: step 3 adds it.
+export default function AppLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-svh flex-1 flex-col bg-canvas-soft">
+      <header className="sticky top-0 z-40 border-b border-hairline bg-canvas-soft/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150">
+        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
+          <Link
+            href="/"
+            translate="no"
+            className={`select-none rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-opacity [-webkit-touch-callout:none] active:opacity-60 ${focusRing}`}
+          >
+            Expi Track
+          </Link>
+          <HeaderNav />
+          {/* UI only: adding by hand arrives in phase 1, step 6. */}
+          <button
+            type="button"
+            aria-label="Add expense"
+            className={`press inline-flex size-11 select-none items-center justify-center rounded-full bg-ink text-white hover:bg-[#383838] ${focusRing}`}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              className="size-4"
+            >
+              <path d="M8 3v10M3 8h10" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      {children}
+      <TabBar />
+    </div>
+  );
+}
