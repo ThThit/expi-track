@@ -1,6 +1,6 @@
 ---
 name: docs-writer
-description: description: Run at the end of every task. Decides whether anything important happened, then updates docs/TIMELINE.md and drafts a build log entry.
+description: Run at the end of every task. Decides whether anything important happened, then updates docs/TIMELINE.md and drafts a build log entry.
 tools: Read, Edit, Write, Grep, Glob
 model: haiku
 ---

@@ -2,17 +2,18 @@
 
 ## Now
 
-- Phase 1, step 1 (local setup) done; Postgres verified, awaiting your confirmation.
-- All work is uncommitted on main. No phase branch yet.
+- Step 2 database done: migrations 0000 and 0001 applied, confirmed by you.
+- Step 2 files still uncommitted on setup-auth-expenses.
+- Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
-- Create setup-auth-expenses branch and commit the setup work.
-- Then step 2: install Drizzle; you write the categories and expenses schema.
+- Commit step 2 on setup-auth-expenses.
+- Step 3: better-auth with Google sign-in via Drizzle adapter; check current docs first.
 
 ## Phases
 
-- [ ] 1. Setup, login, database, manual add/edit/delete (in progress, step 1)
+- [ ] 1. Setup, login, database, manual add/edit/delete (in progress, database step done, auth next)
 - [ ] 2. Expense list with search, monthly and category summary
 - [ ] 3. Demo mode with made-up data
 - [ ] 4. MCP server: read-only tools, write tools, then OAuth
@@ -27,9 +28,20 @@
 - 2026-12-27: Branches named for the phase's purpose: setup-auth-expenses, expense-list-summary, demo-mode, mcp-server, deploy-connector, tests-docs.
 - 2026-12-27: App never stores slip images, only extracted fields. Now in CLAUDE.md Security section.
 - 2026-12-27: Dev Postgres uses host port 5433, since 5432 is taken by another project.
+- 2026-12-27: Use one .env file, not .env.local; gitignored, and tools read it by default.
+- 2026-12-27: Expenses reference categories by owner and id, so only owner's categories are used.
+- 2026-12-27: Category names are unique per user ignoring case; stored as typed.
+- 2026-12-27: Read generated migration SQL before applying; edit only unapplied migrations.
 
 ## Log
 
 - 2026-12-27: Created TIMELINE; recorded database switch, branch naming, slip-image rule.
 - 2026-12-27: CLAUDE.md typo fixed; slip-image rule added to Security.
 - 2026-12-27: Step 1 local setup done; dev database port moved to 5433.
+- 2026-12-27: Step 2b Drizzle setup files added; schema and migration still pending.
+- 2026-12-27: Schema written; migration scripts added.
+- 2026-12-27: Migration 0000 applied with old schema; tables exist, empty.
+- 2026-12-27: Schema fixes recorded: owner-scoped category link, case-insensitive category names.
+- 2026-12-27: Migration 0001 failed silently: composite foreign key came before its unique constraint.
+- 2026-12-27: Fixed unapplied 0001 by reordering statements; applied; constraints confirmed by you.
+- 2026-12-27: Step 2 database confirmed done; next is commit, then better-auth.
