@@ -26,7 +26,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // The page is light only, and the status bar should match the white header.
   themeColor: "#ffffff",
+  colorScheme: "light",
+  // Paint edge to edge on iPhone; content pads itself clear with env(safe-area-inset-*).
+  viewportFit: "cover",
+  // The keyboard shrinks the layout instead of covering inputs (Android Chrome).
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

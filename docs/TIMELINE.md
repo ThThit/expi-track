@@ -5,12 +5,12 @@
 - Step 2 database done: migrations 0000 and 0001 applied, confirmed by you.
 - Step 2 files still uncommitted on setup-auth-expenses.
 - Structure change (app, features, shared) uncommitted on setup-auth-expenses.
-- Landing page built at src/app/page.tsx; awaiting your browser review.
+- Landing page iPhone 17 mobile pass done; awaiting your real-iPhone check.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
-- Review landing page with npm run dev, give feedback, then commit it.
+- Check landing page on a real iPhone, give feedback, then commit it.
 - Commit the structure change and any step 2 files still uncommitted on setup-auth-expenses.
 - Step 3: better-auth with Google sign-in via Drizzle adapter; check current docs first.
 
@@ -39,6 +39,7 @@
 - 2026-12-27: Database code lives in src/lib/db, not src/db.
 - 2026-12-27: Landing page UI follows DESIGN.md: Vercel-inspired, ink pill CTAs, near-white canvas.
 - 2026-12-27: Thai notes use Noto Sans Thai as fallback font.
+- 2026-12-27: Design mobile first for iPhone 17 Safari; subtle iPhone touches, no Apple marks.
 
 ## Log
 
@@ -54,3 +55,4 @@
 - 2026-12-27: Step 2 database confirmed done; next is commit, then better-auth.
 - 2026-12-27: Moved src/db to src/lib/db; added import boundary lint rule; structure documented in CLAUDE.md.
 - 2026-12-27: Landing page built at src/app/page.tsx; tsc, lint and build pass; not browser-confirmed.
+- 2026-12-27: Landing page iPhone 17 mobile pass done; build, lint, typecheck pass; not phone-confirmed.

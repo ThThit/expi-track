@@ -7,9 +7,11 @@ const DEMO_HREF = "/demo";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-const pillPrimary = `inline-flex items-center justify-center rounded-full bg-ink font-medium text-white press hover:bg-[#383838] ${focusRing}`;
-const pillSecondary = `inline-flex items-center justify-center rounded-full bg-canvas font-medium text-ink shadow-card press hover:bg-canvas-soft-2 ${focusRing}`;
-const container = "mx-auto w-full max-w-[1200px] px-4 sm:px-6";
+const control = "select-none [-webkit-touch-callout:none]";
+const pillPrimary = `${control} inline-flex items-center justify-center rounded-full bg-ink font-medium text-white press hover:bg-[#383838] ${focusRing}`;
+const pillSecondary = `${control} inline-flex items-center justify-center rounded-full bg-canvas font-medium text-ink shadow-card press hover:bg-canvas-soft-2 ${focusRing}`;
+const container =
+  "mx-auto w-full max-w-[1200px] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]";
 const eyebrow = "font-mono text-xs uppercase text-body";
 
 const baht = new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" });
@@ -85,12 +87,29 @@ export default function Home() {
   );
 }
 
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="cta-arrow ml-2 size-4"
+    >
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
+  );
+}
+
 function Wordmark() {
   return (
     <Link
       href="/"
       translate="no"
-      className={`rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-colors hover:text-body ${focusRing}`}
+      className={`${control} rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-[color,opacity] hover:text-body active:opacity-60 ${focusRing}`}
     >
       Expi Track
     </Link>
@@ -99,23 +118,23 @@ function Wordmark() {
 
 function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/80 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/75 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150">
       <div className={`${container} flex h-16 items-center justify-between gap-4`}>
         <Wordmark />
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
           <a
             href="#how-it-works"
-            className={`hidden rounded-full px-3 py-2 text-sm text-body hover:text-ink sm:inline-flex ${focusRing}`}
+            className={`${control} hidden rounded-full px-3 py-2 text-sm text-body transition-[color,opacity] hover:text-ink active:opacity-60 sm:inline-flex ${focusRing}`}
           >
             How it works
           </a>
           <a
             href="#privacy"
-            className={`hidden rounded-full px-3 py-2 text-sm text-body hover:text-ink sm:inline-flex ${focusRing}`}
+            className={`${control} hidden rounded-full px-3 py-2 text-sm text-body transition-[color,opacity] hover:text-ink active:opacity-60 sm:inline-flex ${focusRing}`}
           >
             Privacy
           </a>
-          <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-10 px-4 text-sm`}>
+          <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-11 px-4 text-sm sm:h-10`}>
             Sign in
           </Link>
         </nav>
@@ -147,7 +166,7 @@ function Hero() {
     <section aria-labelledby="hero-title" className="relative isolate">
       <MeshGradient />
       <DotField />
-      <div className={`${container} flex flex-col items-center pt-20 pb-20 text-center sm:pt-28`}>
+      <div className={`${container} flex flex-col items-center pt-20 pb-28 text-center sm:pt-28`}>
         <p className={`${eyebrow} enter`}>For Thai bank slips</p>
         <h1
           id="hero-title"
@@ -167,9 +186,15 @@ function Hero() {
         >
           <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-12 w-full px-6 text-base sm:w-auto`}>
             Sign in with Google
+            <ArrowIcon />
           </Link>
-          <Link href={DEMO_HREF} className={`${pillSecondary} h-12 w-full px-6 text-base sm:w-auto`}>
+          {/* The low-commitment action gets the invitation: it pings twice, then rests. */}
+          <Link
+            href={DEMO_HREF}
+            className={`${pillSecondary} cta-invite h-12 w-full px-6 text-base sm:w-auto`}
+          >
             Try the demo
+            <ArrowIcon />
           </Link>
         </div>
         <p style={{ animationDelay: "180ms" }} className="enter mt-4 text-xs text-body">
@@ -181,19 +206,58 @@ function Hero() {
   );
 }
 
-function ChatPreview() {
+function CheckIcon() {
   return (
-    <figure style={{ animationDelay: "220ms" }} className="enter mt-16 w-full max-w-xl text-left">
-      <div className="overflow-hidden rounded-xl bg-canvas shadow-float">
-        <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
-          <span className="font-mono text-xs text-body">Claude chat</span>
-          <span className="rounded-full bg-canvas-soft-2 px-2 py-0.5 font-mono text-xs text-body">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-3"
+    >
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+    </svg>
+  );
+}
+
+// An island-shaped pill that expands into a live activity once Claude says "Saved".
+// It repeats the chat text, so screen readers skip it.
+function SavedIsland() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto h-[30px] w-full max-w-[232px]">
+      <div className="island-shape absolute inset-0 flex items-center justify-between rounded-full bg-ink px-3.5 text-[12px] font-medium text-white">
+        <span className="island-content flex items-center gap-1.5">
+          <CheckIcon />
+          Saved to Food
+        </span>
+        <span className="island-content tabular-nums text-white/70">{sampleSlip.monthTotal}</span>
+      </div>
+    </div>
+  );
+}
+
+function ChatPreview() {
+  const claudeBubble =
+    "enter max-w-[85%] rounded-[20px] rounded-bl-md bg-canvas-soft-2 px-4 py-3 text-[15px] leading-[22px]";
+  return (
+    <figure style={{ animationDelay: "220ms" }} className="enter mt-16 w-full max-w-md text-left">
+      <div className="overflow-hidden rounded-[32px] bg-canvas shadow-float">
+        <div className="px-4 pt-3">
+          <SavedIsland />
+        </div>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-hairline px-4 pt-2 pb-3">
+          <span />
+          <span className="text-[15px] font-semibold tracking-[-0.3px]">Claude</span>
+          <span className="justify-self-end rounded-full bg-canvas-soft-2 px-2 py-0.5 font-mono text-[11px] text-body">
             Example
           </span>
         </div>
-        <ol className="flex flex-col gap-4 p-5">
+        <ol className="flex flex-col gap-2.5 px-4 pt-4 pb-5">
           <li style={{ animationDelay: "500ms" }} className="enter flex justify-end">
-            <div className="w-56 rounded-lg bg-canvas-soft-2 p-4">
+            <div className="w-56 rounded-[20px] rounded-br-md bg-canvas-soft-2 p-4">
               <p className="font-mono text-xs uppercase text-body">Payment slip</p>
               <p className="mt-2 text-2xl font-semibold tracking-[-0.96px] tabular-nums">
                 {sampleSlip.amount}
@@ -206,18 +270,18 @@ function ChatPreview() {
               </dl>
             </div>
           </li>
-          <li style={{ animationDelay: "800ms" }} className="enter max-w-[85%] rounded-lg border border-hairline p-4 text-sm leading-6">
+          <li style={{ animationDelay: "800ms" }} className={claudeBubble}>
             <span className="sr-only">Claude: </span>
             I read {sampleSlip.amount}, paid {sampleSlip.paidAt}, note “
             <span lang="th">{sampleSlip.note}</span>” (chicken rice). I’ll file it under{" "}
             <strong className="font-medium">Food</strong>. Save it?
           </li>
           <li style={{ animationDelay: "1100ms" }} className="enter flex justify-end">
-            <p className="rounded-full bg-ink px-4 py-2 text-sm text-white">
+            <p className="rounded-[20px] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-[22px] text-white">
               <span className="sr-only">You: </span>Yes
             </p>
           </li>
-          <li style={{ animationDelay: "1400ms" }} className="enter max-w-[85%] rounded-lg border border-hairline p-4 text-sm leading-6">
+          <li style={{ animationDelay: "1400ms" }} className={claudeBubble}>
             <span className="sr-only">Claude: </span>
             Saved. Food is {sampleSlip.monthTotal} so far this month.
           </li>
@@ -235,7 +299,7 @@ function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-title"
-      className="scroll-mt-16 border-t border-hairline bg-canvas py-16 sm:py-24"
+      className="scroll-mt-16 border-t border-hairline bg-canvas-soft py-16 sm:bg-canvas sm:py-24"
     >
       <div className={container}>
         <p className={eyebrow}>How it works</p>
@@ -245,14 +309,21 @@ function HowItWorks() {
         >
           Three steps, and no typing amounts.
         </h2>
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-10 divide-y divide-hairline overflow-hidden rounded-[20px] bg-canvas shadow-card sm:grid sm:grid-cols-2 sm:gap-4 sm:divide-y-0 sm:overflow-visible sm:rounded-none sm:bg-transparent sm:shadow-none lg:grid-cols-3">
           {steps.map((step) => (
-            <li key={step.number} className="rounded-lg bg-canvas p-6 shadow-card">
-              <span className="font-mono text-xs text-body">{step.number}</span>
-              <h3 className="mt-4 text-xl font-semibold leading-7 tracking-[-0.6px]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-base leading-6 text-body">{step.body}</p>
+            <li
+              key={step.number}
+              className="flex gap-4 p-5 sm:block sm:rounded-lg sm:bg-canvas sm:p-6 sm:shadow-card"
+            >
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-ink font-mono text-xs text-white sm:size-auto sm:rounded-none sm:bg-transparent sm:text-body">
+                {step.number}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-xl font-semibold leading-7 tracking-[-0.6px] sm:mt-4">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-base leading-6 text-body">{step.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -307,9 +378,11 @@ function FinalCall() {
         <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
           <Link href={DEMO_HREF} className={`${pillPrimary} h-12 w-full px-6 text-base sm:w-auto`}>
             Try the demo
+            <ArrowIcon />
           </Link>
           <Link href={SIGN_IN_HREF} className={`${pillSecondary} h-12 w-full px-6 text-base sm:w-auto`}>
             Sign in with Google
+            <ArrowIcon />
           </Link>
         </div>
       </div>
@@ -321,7 +394,7 @@ function SiteFooter() {
   return (
     <footer className="border-t border-hairline bg-canvas">
       <div
-        className={`${container} flex flex-col gap-3 py-10 text-sm text-body sm:flex-row sm:items-center sm:justify-between`}
+        className={`${container} flex flex-col gap-3 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-sm text-body sm:flex-row sm:items-center sm:justify-between`}
       >
         <Wordmark />
         <p>A portfolio project. Built with Next.js, PostgreSQL and Claude.</p>
