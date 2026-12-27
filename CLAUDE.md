@@ -19,6 +19,16 @@ Claude chat does the AI work. This app makes no AI calls and needs no AI API key
 - better-auth for login, Google sign-in only
 - Official MCP TypeScript SDK for the connector
 
+## Structure
+
+Imports go one way: `app → features → shared`. ESLint (`import/no-restricted-paths`) enforces it; never disable it.
+
+- `src/app/`: routes, pages, route handlers (`api/auth`, `api/mcp`). Pages and the MCP route compose features.
+- `src/features/<name>/`: one capability each (`expenses`, `categories`). A feature never imports another feature. Keep each action's Zod schema, server function and type together.
+- `src/lib/`: shared server code: `db/` (Drizzle client and schema), `auth.ts`.
+- `src/components/`: components used by two or more features. `src/utils/`: pure helpers such as `money.ts`.
+- Create a folder only when code needs it. kebab-case file names, `@/` imports, no `index.ts` barrels.
+
 ## Expense fields
 
 - amount (THB only, no currency field): stored as whole satang in an integer column, above 0 (enforce with a CHECK constraint) (฿45.50 = 4550). Input is in baht; convert to satang once on the server after Zod validation, and back to baht only for display. Never do money math with floats.

@@ -4,11 +4,12 @@
 
 - Step 2 database done: migrations 0000 and 0001 applied, confirmed by you.
 - Step 2 files still uncommitted on setup-auth-expenses.
+- Structure change (app, features, shared) uncommitted on setup-auth-expenses.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
-- Commit step 2 on setup-auth-expenses.
+- Commit the structure change and any step 2 files still uncommitted on setup-auth-expenses.
 - Step 3: better-auth with Google sign-in via Drizzle adapter; check current docs first.
 
 ## Phases
@@ -32,6 +33,8 @@
 - 2026-12-27: Expenses reference categories by owner and id, so only owner's categories are used.
 - 2026-12-27: Category names are unique per user ignoring case; stored as typed.
 - 2026-12-27: Read generated migration SQL before applying; edit only unapplied migrations.
+- 2026-12-27: Project structure is app, features, shared; enforced by ESLint import restrictions. Recorded in CLAUDE.md Structure.
+- 2026-12-27: Database code lives in src/lib/db, not src/db.
 
 ## Log
 
@@ -45,3 +48,4 @@
 - 2026-12-27: Migration 0001 failed silently: composite foreign key came before its unique constraint.
 - 2026-12-27: Fixed unapplied 0001 by reordering statements; applied; constraints confirmed by you.
 - 2026-12-27: Step 2 database confirmed done; next is commit, then better-auth.
+- 2026-12-27: Moved src/db to src/lib/db; added import boundary lint rule; structure documented in CLAUDE.md.
