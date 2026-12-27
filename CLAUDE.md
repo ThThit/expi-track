@@ -15,19 +15,19 @@ Claude chat does the AI work. This app makes no AI calls and needs no AI API key
 ## Stack
 
 - Next.js (App Router), TypeScript, Tailwind, shadcn/ui
-- MongoDB with Mongoose
+- PostgreSQL with Drizzle ORM (migrations with drizzle-kit)
 - better-auth for login, Google sign-in only
 - Official MCP TypeScript SDK for the connector
 
 ## Expense fields
 
-- amount (THB only, no currency field): stored as whole satang, an integer above 0 (฿45.50 = 4550). Input is in baht; convert to satang once on the server after Zod validation, and back to baht only for display. Never do money math with floats.
-- paidAt (slip time is Asia/Bangkok, store as UTC; group months and days in Asia/Bangkok)
+- amount (THB only, no currency field): stored as whole satang in an integer column, above 0 (enforce with a CHECK constraint) (฿45.50 = 4550). Input is in baht; convert to satang once on the server after Zod validation, and back to baht only for display. Never do money math with floats.
+- paidAt (slip time is Asia/Bangkok, store as UTC in a timestamptz column; group months and days in Asia/Bangkok)
 - note (keep Thai text as written), category
 - No merchant, payer or receiver fields: I am always the payer
-- refId (optional, unique per user, blocks duplicate slips)
+- refId (optional, unique per user via a unique index on userId + refId, blocks duplicate slips)
 - source ("claude" or "manual"), userId
-- Categories are their own collection: name, userId, archived. Names are unique per user.
+- Categories are their own table: name, userId, archived. Names are unique per user (unique index on userId + name).
 - Categories in use are archived, not deleted. Unused ones can be deleted.
 
 Default categories, editable per user: Food, Transport, Shopping, Bills, Health, Fun, Travel, Other.
@@ -54,18 +54,36 @@ Tool descriptions must tell Claude to:
 - Every database query is filtered by userId.
 - Validate all input on the server with Zod.
 - Never store account names or account numbers from slips.
+- The app never receives or stores slip images, only the fields Claude extracts.
 - Never commit secrets or real slips. Keep .env files in .gitignore and provide .env.example.
 
 ## Phases
 
-1. Setup, login, database, and adding, editing and deleting expenses by hand
-2. Expense list with search, and monthly and category summary, mobile first
-3. Demo mode with made-up data, resettable, no access to real accounts
-4. MCP server: read-only tools first, then tools that change data, then OAuth
-5. Deploy, connect to Claude, test with made-up slips
-6. Tests, README with screenshots, diagram and demo link
+1. Setup, login, database, and adding, editing and deleting expenses by hand. Branch: `setup-auth-expenses`
+2. Expense list with search, and monthly and category summary, mobile first. Branch: `expense-list-summary`
+3. Demo mode with made-up data, resettable, no access to real accounts. Branch: `demo-mode`
+4. MCP server: read-only tools first, then tools that change data, then OAuth. Branch: `mcp-server`
+5. Deploy, connect to Claude, test with made-up slips. Branch: `deploy-connector`
+6. Tests, README with screenshots, diagram and demo link. Branch: `tests-docs`
 
 Later, not now: slip upload inside the app using Gemini or another AI.
+
+## Timeline
+
+At the end of every task, always run the docs-writer agent. Don't ask me first.
+Tell it what changed, why, what's next, and whether I confirmed it works.
+
+Only record important things: a finished step, a lasting decision, a serious bug that changes the design, or blocked work.
+If nothing important happened, update nothing.
+
+When something important happens:
+
+1. Use the docs-writer agent to update docs/TIMELINE.md. Give it what changed, why, what's next, and whether I confirmed it works.
+2. Then, in the main chat, use the Claude Docs connector to add one entry to my build log: https://claude.ai/artifact/FXjf8nhPDR5GtNdcQE97tD
+    - Put it above the newest entry. Heading: date and what changed. Then at most 3 short lines: what, why, next.
+    - Never replace or delete older entries, and never create a new artifact.
+    - No code, commands, secrets or real slip details.
+3. Important means: a finished step, a lasting decision, a serious bug that changes the design, or blocked work. Otherwise change nothing and reply "No update needed".
 
 ## How to work with me
 
@@ -74,4 +92,4 @@ Later, not now: slip upload inside the app using Gemini or another AI.
 - Let me write the main parts, then review them.
 - Wait for me to finish a step before moving on.
 - Check the current docs for MCP, better-auth and Claude connectors before using them.
-- Use a branch and pull request for each phase.
+- Use a branch and pull request for each phase. Name the branch for what the phase does (see Phases), not its number.

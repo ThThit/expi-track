@@ -1,0 +1,16 @@
+# Local development database only. These credentials are not used in production.
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: expi
+      POSTGRES_PASSWORD: expi
+      POSTGRES_DB: expi_track
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
