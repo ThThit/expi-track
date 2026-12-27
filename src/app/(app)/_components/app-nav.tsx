@@ -30,7 +30,7 @@ const tabs: Tab[] = [
     activeIcon: (
       <>
         <rect x="4" y="3.5" width="16" height="17" rx="3" fill="currentColor" />
-        <path d="M8 9h8M8 12.5h8M8 16h5" stroke="#fff" />
+        <path d="M8 9h8M8 12.5h8M8 16h5" style={{ stroke: "var(--canvas)" }} />
       </>
     ),
   },
@@ -54,7 +54,7 @@ export function TabBar() {
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <nav
         aria-label="Main"
-        className="pointer-events-auto flex gap-1 rounded-full bg-canvas/70 p-1 shadow-float ring-1 ring-black/5 backdrop-blur-xl backdrop-saturate-150"
+        className="pointer-events-auto flex gap-1 rounded-full bg-canvas/70 p-1 shadow-float ring-1 ring-black/5 backdrop-blur-xl dark:ring-white/10 backdrop-saturate-150"
       >
         {tabs.map((tab) => {
           const isActive = tab.href === active;

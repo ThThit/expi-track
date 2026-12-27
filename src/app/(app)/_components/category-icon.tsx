@@ -1,18 +1,18 @@
 import type { ReactNode } from "react";
 import type { CategoryName } from "@/app/(app)/_data/sample-expenses";
 
-// One hue per category, from the dataviz reference palette, which passes colourblind checks
-// when the hues sit next to each other in this order. "Other" is gray, the catch-all.
+// One hue per category. The values live in globals.css (--cat-*), with a light and a dark
+// step of the dataviz reference palette, validated colourblind-safe in this order.
 // fg: the icon on its tile · bg: the soft tile · solid: bars and swatches.
 export const CATEGORY_COLORS: Record<CategoryName, { fg: string; bg: string; solid: string }> = {
-  Transport: { fg: "#1a5fb4", bg: "#e8f1fc", solid: "#257de0" },
-  Food: { fg: "#b4501c", bg: "#fef0e8", solid: "#f47230" },
-  Travel: { fg: "#00785f", bg: "#e0f6f1", solid: "#00b894" },
-  Bills: { fg: "#8a5d00", bg: "#fdf4dc", solid: "#f2a600" },
-  Shopping: { fg: "#b8346c", bg: "#fdeef4", solid: "#ee7fac" },
-  Health: { fg: "#006b12", bg: "#e2f3e5", solid: "#008a17" },
-  Fun: { fg: "#5136c4", bg: "#eeeafc", solid: "#6a4ce2" },
-  Other: { fg: "#4d4d4d", bg: "#f0f0f0", solid: "#a1a1a1" },
+  Transport: { fg: "var(--cat-transport-fg)", bg: "var(--cat-transport-bg)", solid: "var(--cat-transport)" },
+  Food: { fg: "var(--cat-food-fg)", bg: "var(--cat-food-bg)", solid: "var(--cat-food)" },
+  Travel: { fg: "var(--cat-travel-fg)", bg: "var(--cat-travel-bg)", solid: "var(--cat-travel)" },
+  Bills: { fg: "var(--cat-bills-fg)", bg: "var(--cat-bills-bg)", solid: "var(--cat-bills)" },
+  Shopping: { fg: "var(--cat-shopping-fg)", bg: "var(--cat-shopping-bg)", solid: "var(--cat-shopping)" },
+  Health: { fg: "var(--cat-health-fg)", bg: "var(--cat-health-bg)", solid: "var(--cat-health)" },
+  Fun: { fg: "var(--cat-fun-fg)", bg: "var(--cat-fun-bg)", solid: "var(--cat-fun)" },
+  Other: { fg: "var(--cat-other-fg)", bg: "var(--cat-other-bg)", solid: "var(--cat-other)" },
 };
 
 /** The fixed order the colours were validated in. The split bar always uses it. */

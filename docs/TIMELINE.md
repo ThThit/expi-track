@@ -9,10 +9,12 @@
 - Sign-in and sign-up pages built as UI only; not yet reviewed by you.
 - Home shows spending summary; expense list moved to /expenses; not yet reviewed by you.
 - Home charts reworked: single-hue daily columns, validated category colours; not reviewed by you.
+- Appearance toggle added: System default, Light, Dark; uncommitted, awaiting your iPhone check.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
+- Check dark mode and the Appearance toggle on iPhone, then commit and open a dark-mode PR.
 - Check landing page on a real iPhone, give feedback, then commit it.
 - Review sign-in, sign-up, home and expenses pages, then commit them.
 - Review reworked home charts, then commit them.
@@ -48,6 +50,9 @@
 - 2026-12-27: Screens first; auth pages are UI only and home uses hardcoded data until phase 2.
 - 2026-12-27: Navigation has two tabs: Home for summary, Expenses for the list; Apple-style.
 - 2026-12-27: Category colours come from the validated palette in fixed order; Other is gray.
+- 2026-12-27: Dark mode follows phone by default; Appearance toggle overrides it (System, Light, Dark).
+- 2026-12-27: Appearance choice saved in browser localStorage, not database; colours come from CSS tokens.
+- 2026-12-27: Dark pages are near-black with lighter raised cards; category colours have separate dark steps.
 
 ## Log
 
@@ -67,3 +72,5 @@
 - 2026-12-27: Sign-in, sign-up and home pages built with hardcoded data; build, lint, typecheck pass; not user-confirmed.
 - 2026-12-27: Home now shows summary; expenses moved to /expenses with tab navigation; not user-confirmed.
 - 2026-12-27: Home charts reworked for readability and colourblind safety; not user-confirmed.
+- 2026-12-27: Dark mode added across all screens via CSS tokens; not user-confirmed.
+- 2026-12-27: Appearance toggle added to all headers; no white flash, status bar matches; not user-confirmed.

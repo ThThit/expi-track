@@ -3,16 +3,16 @@ import type { CategoryName } from "@/app/(app)/_data/sample-expenses";
 import type { CategoryTotal } from "@/app/(app)/_data/summary";
 import { formatBaht } from "@/utils/money";
 
-// Text inside a fill: white, except near-black on yellow and gray where white is too faint.
+// Text inside a solid block: white, except near-black on yellow and gray (see globals.css).
 const LABEL_ON_FILL: Record<CategoryName, string> = {
-  Transport: "#ffffff",
-  Food: "#ffffff",
-  Travel: "#ffffff",
-  Bills: "#0b0b0b",
-  Shopping: "#ffffff",
-  Health: "#ffffff",
-  Fun: "#ffffff",
-  Other: "#0b0b0b",
+  Transport: "var(--on-cat)",
+  Food: "var(--on-cat)",
+  Travel: "var(--on-cat)",
+  Bills: "var(--on-cat-bills)",
+  Shopping: "var(--on-cat)",
+  Health: "var(--on-cat)",
+  Fun: "var(--on-cat)",
+  Other: "var(--on-cat-other)",
 };
 
 const percent = new Intl.NumberFormat("en-GB", { style: "percent", maximumFractionDigits: 0 });

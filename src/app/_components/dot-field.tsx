@@ -13,7 +13,9 @@ import { useEffect, useRef, useState } from "react";
  */
 
 const SPACING = 22; // px between dots
-const INK = "23, 23, 23"; // #171717 from DESIGN.md
+// Dot colour as "r g b", read from the --dot-ink token so it flips with dark mode.
+const readInk = () =>
+  getComputedStyle(document.documentElement).getPropertyValue("--dot-ink").trim() || "23 23 23";
 const BASE_ALPHA = 0.14;
 const BAR_ALPHA = 0.32;
 const CAP_ALPHA = 0.5;
@@ -241,6 +243,7 @@ export function DotField() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let ink = readInk();
     const monoFamily =
       getComputedStyle(document.documentElement).getPropertyValue("--font-geist-mono").trim() ||
       "ui-monospace, monospace";
@@ -326,7 +329,7 @@ export function DotField() {
             }
           }
 
-          context.fillStyle = `rgba(${INK}, ${Math.min(0.75, alpha + glow * 0.45)})`;
+          context.fillStyle = `rgb(${ink} / ${Math.min(0.75, alpha + glow * 0.45)})`;
           context.beginPath();
           context.arc(x, y, radius + glow * 0.8, 0, Math.PI * 2);
           context.fill();
@@ -338,7 +341,7 @@ export function DotField() {
         const endY = landingY(month, grid, drop.bar);
         const startY = endY - DROP_FALL_DOTS * SPACING;
         const y = startY + (endY - startY) * easeOutCubic(progress);
-        context.fillStyle = `rgba(${INK}, ${Math.min(1, progress * 4) * 0.8})`;
+        context.fillStyle = `rgb(${ink} / ${Math.min(1, progress * 4) * 0.8})`;
         context.beginPath();
         context.arc(grid.barX[drop.bar] ?? 0, y, 2.2, 0, Math.PI * 2);
         context.fill();
@@ -349,7 +352,7 @@ export function DotField() {
       for (const label of month.labels) {
         const progress = label.age / LABEL_SECONDS;
         const opacity = progress < 0.15 ? progress / 0.15 : 1 - (progress - 0.15) / 0.85;
-        context.fillStyle = `rgba(${INK}, ${opacity * 0.75 * month.fade})`;
+        context.fillStyle = `rgb(${ink} / ${opacity * 0.75 * month.fade})`;
         context.fillText(label.text, label.x, label.y - 4 - progress * 14);
       }
     }
@@ -419,6 +422,12 @@ export function DotField() {
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", update);
     reducedMotion.addEventListener("change", update);
+    // A theme switch (the toggle, or the phone on System) repaints the dots in the new ink.
+    const themeObserver = new MutationObserver(() => {
+      ink = readInk();
+      update();
+    });
+    themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme"] });
 
     return () => {
       cancelAnimationFrame(frame);
@@ -429,6 +438,7 @@ export function DotField() {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", update);
       reducedMotion.removeEventListener("change", update);
+      themeObserver.disconnect();
     };
   }, [paused]);
 

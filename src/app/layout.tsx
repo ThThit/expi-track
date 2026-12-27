@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
+import { themeScript } from "@/app/_lib/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,9 +27,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // The page is light only, and the status bar should match the white header.
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  // No themeColor here: the theme script in <head> sets the status bar to match the chosen mode.
+  colorScheme: "light dark",
   // Paint edge to edge on iPhone; content pads itself clear with env(safe-area-inset-*).
   viewportFit: "cover",
   // The keyboard shrinks the layout instead of covering inputs (Android Chrome).
@@ -37,10 +37,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // The theme script sets data-theme on <html> before React loads, so React must not warn.
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${notoSansThai.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

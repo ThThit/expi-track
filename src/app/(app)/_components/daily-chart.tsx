@@ -22,9 +22,9 @@ const GAP = 2; // surface gap between neighbouring columns
 const RADIUS = 4; // rounded data-end, square at the baseline
 const TICK_STEP = 100_000; // ฿1,000 in satang
 
-const BAR = "#257de0";
-const TEXT_SECONDARY = "#4d4d4d";
-const GRID = "#ebebeb";
+const BAR = "var(--chart-bar)";
+const TEXT_SECONDARY = "var(--body)";
+const GRID = "var(--hairline)";
 
 /** A column with rounded top corners and a square base. */
 function columnPath(x: number, width: number, height: number) {
@@ -91,8 +91,8 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
           {/* Recessive grid: solid hairlines at clean baht steps, labels in secondary text. */}
           {ticks.map((tick) => (
             <g key={tick}>
-              <line x1={0} x2={WIDTH} y1={y(tick)} y2={y(tick)} stroke={GRID} strokeWidth={1} />
-              <text x={WIDTH} y={y(tick) - 4} textAnchor="end" fontSize={10} fill={TEXT_SECONDARY} className="tabular-nums">
+              <line x1={0} x2={WIDTH} y1={y(tick)} y2={y(tick)} style={{ stroke: GRID }} strokeWidth={1} />
+              <text x={WIDTH} y={y(tick) - 4} textAnchor="end" fontSize={10} style={{ fill: TEXT_SECONDARY }} className="tabular-nums">
                 {formatBaht(tick).replace(".00", "")}
               </text>
             </g>
@@ -105,7 +105,7 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
               <path
                 key={index}
                 d={columnPath(index * slot + (slot - barWidth) / 2, barWidth, Math.max(2, (amount / top) * PLOT_HEIGHT))}
-                fill={BAR}
+                style={{ fill: BAR }}
                 // Emphasis: once a day is picked, the others step back.
                 fillOpacity={selected === null || isSelected ? 1 : 0.3}
                 className="transition-[fill-opacity] duration-150"
@@ -116,7 +116,7 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
           {/* Days still to come: a faint dot on the baseline so the month's length reads. */}
           {daily.map((_, index) =>
             index + 1 > today ? (
-              <circle key={`future-${index}`} cx={index * slot + slot / 2} cy={BASELINE - 2} r={1.5} fill={GRID} />
+              <circle key={`future-${index}`} cx={index * slot + slot / 2} cy={BASELINE - 2} r={1.5} style={{ fill: GRID }} />
             ) : null,
           )}
 
@@ -126,7 +126,7 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
             x2={WIDTH}
             y1={y(average)}
             y2={y(average)}
-            stroke={TEXT_SECONDARY}
+            style={{ stroke: TEXT_SECONDARY }}
             strokeWidth={1.5}
             strokeDasharray="6 4"
           />
@@ -135,8 +135,7 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
             x={0}
             y={y(average) - 5}
             fontSize={10}
-            fill={TEXT_SECONDARY}
-            stroke="#ffffff"
+            style={{ fill: TEXT_SECONDARY, stroke: "var(--canvas)" }}
             strokeWidth={3}
             strokeLinejoin="round"
             paintOrder="stroke"
@@ -145,7 +144,7 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
             Avg {formatBaht(average).replace(/\.\d\d$/, "")}
           </text>
 
-          <line x1={0} x2={WIDTH} y1={BASELINE} y2={BASELINE} stroke={GRID} strokeWidth={1} />
+          <line x1={0} x2={WIDTH} y1={BASELINE} y2={BASELINE} style={{ stroke: GRID }} strokeWidth={1} />
 
           {/* Hit targets: the whole column slot, taller than the mark. */}
           {daily.map((_, index) =>
