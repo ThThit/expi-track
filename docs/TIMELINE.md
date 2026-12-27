@@ -6,11 +6,16 @@
 - Step 2 files still uncommitted on setup-auth-expenses.
 - Structure change (app, features, shared) uncommitted on setup-auth-expenses.
 - Landing page iPhone 17 mobile pass done; awaiting your real-iPhone check.
+- Sign-in and sign-up pages built as UI only; not yet reviewed by you.
+- Home shows spending summary; expense list moved to /expenses; not yet reviewed by you.
+- Home charts reworked: single-hue daily columns, validated category colours; not reviewed by you.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
 - Check landing page on a real iPhone, give feedback, then commit it.
+- Review sign-in, sign-up, home and expenses pages, then commit them.
+- Review reworked home charts, then commit them.
 - Commit the structure change and any step 2 files still uncommitted on setup-auth-expenses.
 - Step 3: better-auth with Google sign-in via Drizzle adapter; check current docs first.
 
@@ -40,6 +45,9 @@
 - 2026-12-27: Landing page UI follows DESIGN.md: Vercel-inspired, ink pill CTAs, near-white canvas.
 - 2026-12-27: Thai notes use Noto Sans Thai as fallback font.
 - 2026-12-27: Design mobile first for iPhone 17 Safari; subtle iPhone touches, no Apple marks.
+- 2026-12-27: Screens first; auth pages are UI only and home uses hardcoded data until phase 2.
+- 2026-12-27: Navigation has two tabs: Home for summary, Expenses for the list; Apple-style.
+- 2026-12-27: Category colours come from the validated palette in fixed order; Other is gray.
 
 ## Log
 
@@ -56,3 +64,6 @@
 - 2026-12-27: Moved src/db to src/lib/db; added import boundary lint rule; structure documented in CLAUDE.md.
 - 2026-12-27: Landing page built at src/app/page.tsx; tsc, lint and build pass; not browser-confirmed.
 - 2026-12-27: Landing page iPhone 17 mobile pass done; build, lint, typecheck pass; not phone-confirmed.
+- 2026-12-27: Sign-in, sign-up and home pages built with hardcoded data; build, lint, typecheck pass; not user-confirmed.
+- 2026-12-27: Home now shows summary; expenses moved to /expenses with tab navigation; not user-confirmed.
+- 2026-12-27: Home charts reworked for readability and colourblind safety; not user-confirmed.
