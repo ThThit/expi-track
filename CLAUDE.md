@@ -4,10 +4,10 @@ A personal expense tracker, for my own use. It is a portfolio project on GitHub;
 
 ## How it works
 
-1. I upload a Thai bank payment slip in the web app (photo picker or camera on iPhone).
-2. The server sends the image to Claude Haiku 5.5 (`claude-haiku-5-5`) through the Claude API, which reads the fields and picks a category from the note.
-3. The app shows me the details and asks when anything is missing or unclear.
-4. Once I confirm, the app saves the expense.
+1. I upload one Thai bank payment slip or many at once in the web app (photo picker with multiple selection, or camera on iPhone).
+2. The server sends each image to Claude Haiku 5.5 (`claude-haiku-5-5`) through the Claude API, which reads the fields and picks a category from the note.
+3. The app shows every slip's details in one review list and asks when anything is missing or unclear.
+4. Once I confirm, the app saves the confirmed expenses together.
 5. The web app shows my expenses, monthly totals and charts on phone and computer.
 
 The only AI call is slip reading on the server. There is no Claude chat connector.
@@ -46,6 +46,10 @@ Default categories, editable per user: Food, Transport, Shopping, Bills, Health,
 
 - Claude returns a fixed set of fields through structured output: amount, paidAt, note, refId and a suggested category from my categories. Never ask it for account names or numbers.
 - Nothing is saved until I confirm the details. I can edit any field first.
+- Bulk is the normal case: I can pick many slips at once. Each slip is read on its own, so one bad or unreadable slip never blocks the others; it shows its own error and I can retry or remove it.
+- The review list shows each slip as a row I can edit, confirm or drop. "Save all" saves only the rows that pass the checks, and says which ones didn't and why.
+- Every slip, from a bulk upload or not, goes through the same Zod schema and save rules as a hand-typed expense (`src/features/expenses/expense-input.ts`), with source "claude" and its refId.
+- Saving many slips happens in one database transaction per save. A refId already saved, or repeated within the same batch, is skipped and reported as "already saved", never saved twice.
 - When the note is missing or unclear, leave it empty and ask me; never guess.
 - Use the note to pick the category.
 - A refId that already exists shows a clear "already saved" message instead of a duplicate.
@@ -58,7 +62,7 @@ Default categories, editable per user: Food, Transport, Shopping, Bills, Health,
 - Validate all input on the server with Zod.
 - Never store account names or account numbers from slips.
 - Slip images are read in memory and sent only to the Claude API. Never store or log them; save only the confirmed fields.
-- Only signed-in users can upload. Check file type and size, and limit uploads per user.
+- Only signed-in users can upload. Check file type and size, and limit uploads per user. Cap the number of slips per upload (start with 20) and read them with limited concurrency, so a large batch can't flood the Claude API.
 - The Claude API key lives only on the server (.env and the host's secret settings). Never send it to the browser.
 - Demo mode never calls the Claude API.
 - Never commit secrets or real slips. Keep .env files in .gitignore and provide .env.example.
@@ -68,7 +72,7 @@ Default categories, editable per user: Food, Transport, Shopping, Bills, Health,
 1. Setup, login, database, and adding, editing and deleting expenses by hand. Branch: `setup-auth-expenses`
 2. Expense list with search, and monthly and category summary, mobile first. Branch: `expense-list-summary`
 3. Demo mode with made-up data, resettable, no access to real accounts. Branch: `demo-mode`
-4. Slip upload: read slips with Claude Haiku 5.5, confirm, then save. Branch: `slip-upload`
+4. Slip upload: read one or many slips with Claude Haiku 5.5, review them in one list, confirm, then save them together. Branch: `slip-upload`
 5. Deploy and test with made-up slips. Branch: `deploy`
 6. Tests, README with screenshots, diagram and demo link. Branch: `tests-docs`
 

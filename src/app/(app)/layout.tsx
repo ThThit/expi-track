@@ -1,5 +1,7 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
+import { AddExpenseButton } from "@/app/(app)/_components/add-expense";
+import { AddExpenseLoader } from "@/app/(app)/_components/add-expense-loader";
 import { HeaderNav, TabBar } from "@/app/(app)/_components/app-nav";
 import { AccountMenu } from "@/app/_components/account-menu";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
@@ -7,7 +9,7 @@ import { ThemeToggle } from "@/app/_components/theme-toggle";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 
-// The signed-in app's frame. No login check yet: step 3 adds it.
+// The signed-in app's frame. proxy.ts sends signed-out visitors to /sign-in.
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-svh flex-1 flex-col bg-canvas-soft">
@@ -23,12 +25,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <HeaderNav />
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            {/* UI only: adding by hand arrives in phase 1, step 6. */}
-            <button
-              type="button"
-              aria-label="Add expense"
-              className={`press inline-flex size-11 select-none items-center justify-center rounded-full bg-ink text-on-ink hover:bg-ink-hover ${focusRing}`}
-            >
+            {/* Computers only: phones get it in the bottom bar. */}
+            <AddExpenseButton className="press hidden size-11 lg:inline-flex select-none items-center justify-center rounded-full bg-ink text-on-ink hover:bg-ink-hover">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 16 16"
@@ -40,13 +38,17 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               >
                 <path d="M8 3v10M3 8h10" />
               </svg>
-            </button>
+            </AddExpenseButton>
             <AccountMenu />
           </div>
         </div>
       </header>
       {children}
       <TabBar />
+      {/* One add sheet for the whole app; both + buttons open it. */}
+      <Suspense fallback={null}>
+        <AddExpenseLoader />
+      </Suspense>
     </div>
   );
 }

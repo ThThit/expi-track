@@ -1,10 +1,31 @@
 import type { ReactNode } from "react";
-import type { CategoryName } from "@/app/(app)/_data/sample-expenses";
+// The default categories each user starts with. Users can add their own; those get Other's look.
+export const DEFAULT_CATEGORIES = [
+  "Transport",
+  "Food",
+  "Travel",
+  "Bills",
+  "Shopping",
+  "Health",
+  "Fun",
+  "Other",
+] as const;
+
+export type DefaultCategory = (typeof DEFAULT_CATEGORIES)[number];
+
+function isDefaultCategory(name: string): name is DefaultCategory {
+  return (DEFAULT_CATEGORIES as readonly string[]).includes(name);
+}
+
+/** The look a category name gets: its own for a default name, Other's for anything else. */
+export function categoryLook(name: string): DefaultCategory {
+  return isDefaultCategory(name) ? name : "Other";
+}
 
 // One hue per category. The values live in globals.css (--cat-*), with a light and a dark
 // step of the dataviz reference palette, validated colourblind-safe in this order.
 // fg: the icon on its tile · bg: the soft tile · solid: bars and swatches.
-export const CATEGORY_COLORS: Record<CategoryName, { fg: string; bg: string; solid: string }> = {
+export const CATEGORY_COLORS: Record<DefaultCategory, { fg: string; bg: string; solid: string }> = {
   Transport: { fg: "var(--cat-transport-fg)", bg: "var(--cat-transport-bg)", solid: "var(--cat-transport)" },
   Food: { fg: "var(--cat-food-fg)", bg: "var(--cat-food-bg)", solid: "var(--cat-food)" },
   Travel: { fg: "var(--cat-travel-fg)", bg: "var(--cat-travel-bg)", solid: "var(--cat-travel)" },
@@ -15,11 +36,18 @@ export const CATEGORY_COLORS: Record<CategoryName, { fg: string; bg: string; sol
   Other: { fg: "var(--cat-other-fg)", bg: "var(--cat-other-bg)", solid: "var(--cat-other)" },
 };
 
-/** The fixed order the colours were validated in. The split bar always uses it. */
-export const CATEGORY_COLOR_ORDER = Object.keys(CATEGORY_COLORS) as CategoryName[];
+/** Colours for any category name. */
+export function categoryColor(name: string) {
+  return CATEGORY_COLORS[categoryLook(name)];
+}
+
+/** Position in the fixed order the colours were validated in. The split bar sorts by it. */
+export function categoryColorRank(name: string): number {
+  return DEFAULT_CATEGORIES.indexOf(categoryLook(name));
+}
 
 // Line icons on a soft rounded tile, like iOS settings rows.
-const paths: Record<CategoryName, ReactNode> = {
+const paths: Record<DefaultCategory, ReactNode> = {
   Food: (
     <>
       <path d="M2.5 8h11a5.5 5.5 0 0 1-11 0Z" />
@@ -66,8 +94,9 @@ const paths: Record<CategoryName, ReactNode> = {
   ),
 };
 
-export function CategoryIcon({ category }: { category: CategoryName }) {
-  const color = CATEGORY_COLORS[category];
+export function CategoryIcon({ category }: { category: string }) {
+  const look = categoryLook(category);
+  const color = CATEGORY_COLORS[look];
   return (
     <span
       aria-hidden="true"
@@ -83,7 +112,7 @@ export function CategoryIcon({ category }: { category: CategoryName }) {
         strokeLinejoin="round"
         className="size-[18px]"
       >
-        {paths[category]}
+        {paths[look]}
       </svg>
     </span>
   );

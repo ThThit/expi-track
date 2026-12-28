@@ -9,10 +9,12 @@ type MonthTotalCardProps = {
   /** Day of the month that is today; later days are still to come. */
   today: number;
   monthShort: string;
+  /** "Spent this month", or "Spent in November" for a past month. */
+  heading: string;
   previous: { label: string; total: number };
 };
 
-export function MonthTotalCard({ total, count, daily, today, monthShort, previous }: MonthTotalCardProps) {
+export function MonthTotalCard({ total, count, daily, today, monthShort, heading, previous }: MonthTotalCardProps) {
   const difference = total - previous.total;
   const dailyAverage = Math.round(total / today);
 
@@ -31,7 +33,7 @@ export function MonthTotalCard({ total, count, daily, today, monthShort, previou
         }}
       />
       <h2 id="month-total-title" className="text-sm text-body">
-        Spent this month
+        {heading}
       </h2>
       <p className="mt-1 text-[40px] font-semibold leading-[44px] tracking-[-1.6px]">
         {formatBaht(total)}

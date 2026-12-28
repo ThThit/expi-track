@@ -1,10 +1,15 @@
-import { CATEGORY_COLOR_ORDER, CATEGORY_COLORS, CategoryIcon } from "@/app/(app)/_components/category-icon";
-import type { CategoryName } from "@/app/(app)/_data/sample-expenses";
-import type { CategoryTotal } from "@/app/(app)/_data/summary";
+import {
+  CategoryIcon,
+  categoryColor,
+  categoryColorRank,
+  categoryLook,
+  type DefaultCategory,
+} from "@/app/(app)/_components/category-icon";
+import type { CategoryTotal } from "@/features/expenses/summary";
 import { formatBaht } from "@/utils/money";
 
 // Text inside a solid block: white, except near-black on yellow and gray (see globals.css).
-const LABEL_ON_FILL: Record<CategoryName, string> = {
+const LABEL_ON_FILL: Record<DefaultCategory, string> = {
   Transport: "var(--on-cat)",
   Food: "var(--on-cat)",
   Travel: "var(--on-cat)",
@@ -42,19 +47,19 @@ export function CategoryBreakdown({ totals, monthTotal }: { totals: readonly Cat
           .join(", ")}`}
         className="mt-4 flex h-7 gap-0.5"
       >
-        {CATEGORY_COLOR_ORDER.map((category) => {
-          const entry = totals.find((total) => total.category === category);
-          if (!entry) return null;
+        {[...totals]
+          .sort((a, b) => categoryColorRank(a.category) - categoryColorRank(b.category))
+          .map((entry) => {
           const share = entry.total / monthTotal;
           return (
             <span
-              key={category}
+              key={entry.category}
               className="flex min-w-0 items-center overflow-visible rounded-[4px] text-[11px] font-semibold tabular-nums"
               style={{
                 flexGrow: entry.total,
                 flexBasis: 0,
-                backgroundColor: CATEGORY_COLORS[category].solid,
-                color: LABEL_ON_FILL[category],
+                backgroundColor: categoryColor(entry.category).solid,
+                color: LABEL_ON_FILL[categoryLook(entry.category)],
               }}
             >
               {/* Only when it fits: about 10% of the bar is room for "27%". The padding sits
@@ -74,7 +79,7 @@ export function CategoryBreakdown({ totals, monthTotal }: { totals: readonly Cat
                   <span
                     aria-hidden="true"
                     className="size-2 rounded-full"
-                    style={{ backgroundColor: CATEGORY_COLORS[entry.category].solid }}
+                    style={{ backgroundColor: categoryColor(entry.category).solid }}
                   />
                   {entry.category}
                 </p>
@@ -90,7 +95,7 @@ export function CategoryBreakdown({ totals, monthTotal }: { totals: readonly Cat
                   className="h-full rounded-full"
                   style={{
                     width: `${(entry.total / largest) * 100}%`,
-                    backgroundColor: CATEGORY_COLORS[entry.category].solid,
+                    backgroundColor: categoryColor(entry.category).solid,
                   }}
                 />
               </div>

@@ -1,17 +1,17 @@
+import type { ExpenseItem } from "@/features/expenses/month-expenses";
 import { bangkokDayKey } from "@/utils/bangkok-time";
-import type { CategoryName, SampleExpense } from "@/app/(app)/_data/sample-expenses";
 
 // Pure helpers. All money math stays in whole satang (integers).
 
-export function sumAmounts(expenses: readonly SampleExpense[]): number {
+export function sumAmounts(expenses: readonly ExpenseItem[]): number {
   return expenses.reduce((total, expense) => total + expense.amount, 0);
 }
 
-export type CategoryTotal = { category: CategoryName; total: number; count: number };
+export type CategoryTotal = { category: string; total: number; count: number };
 
 /** Category totals, largest first. */
-export function totalsByCategory(expenses: readonly SampleExpense[]): CategoryTotal[] {
-  const totals = new Map<CategoryName, CategoryTotal>();
+export function totalsByCategory(expenses: readonly ExpenseItem[]): CategoryTotal[] {
+  const totals = new Map<string, CategoryTotal>();
   for (const expense of expenses) {
     const entry = totals.get(expense.category) ?? { category: expense.category, total: 0, count: 0 };
     entry.total += expense.amount;
@@ -23,7 +23,7 @@ export function totalsByCategory(expenses: readonly SampleExpense[]): CategoryTo
 
 /** Totals for each day of the month (index 0 = day 1), grouped in Bangkok time. */
 export function dailyTotals(
-  expenses: readonly SampleExpense[],
+  expenses: readonly ExpenseItem[],
   monthKey: string,
   days: number,
 ): number[] {
@@ -36,10 +36,10 @@ export function dailyTotals(
   return totals;
 }
 
-export type DayGroup = { key: string; date: Date; total: number; expenses: SampleExpense[] };
+export type DayGroup = { key: string; date: Date; total: number; expenses: ExpenseItem[] };
 
 /** Expenses grouped by Bangkok day, newest day and newest expense first. */
-export function groupByDay(expenses: readonly SampleExpense[]): DayGroup[] {
+export function groupByDay(expenses: readonly ExpenseItem[]): DayGroup[] {
   const sorted = [...expenses].sort((a, b) => b.paidAt.getTime() - a.paidAt.getTime());
   const groups: DayGroup[] = [];
   for (const expense of sorted) {
