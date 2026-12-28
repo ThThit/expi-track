@@ -5,7 +5,8 @@
 - Phase 3 demo mode written on demo-mode; two migrations added; uncommitted, not browser-tested.
 - Plan changed: personal app, slips uploaded in web app, read by Claude Haiku 5.5 API.
 - Claude chat connector dropped; auth is Google sign-in for the website only.
-- Slip-upload plan not confirmed working; no code yet.
+- Phase 4 slip upload confirmed by you on iPhone: read, review, Save all worked.
+- Step 4e daily cap: 60 slip reads per user per rolling 24 hours; step 4e not yet committed.
 - Step 2 database done: migrations 0000 and 0001 applied, confirmed by you.
 - Landing page rewritten for slip-upload plan; awaiting your real-iPhone check.
 - Sign-in and sign-up pages built as UI only; not yet reviewed by you.
@@ -48,13 +49,16 @@
 - Review reworked home charts, then commit them.
 - Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
 - Test add, edit and delete on iPhone and computer; then review and open PR.
+- Commit step 4e, then open the phase 4 PR from slip-upload and merge it.
+- Then phase 5: deploy (branch deploy).
+- In production, set the Claude API key and 60-reads cap; check the host's request time limit.
 
 ## Phases
 
 - [ ] 1. Setup, login, database, manual add/edit/delete (in progress, Google sign-in worked, manual add/edit/delete not confirmed)
 - [ ] 2. Expense list with search, monthly and category summary (PR #7 merged; not ticked until you confirm)
 - [ ] 3. Demo mode with made-up data (in progress, uncommitted, not user-confirmed)
-- [ ] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`)
+- [x] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`; confirmed by you on iPhone)
 - [ ] 5. Deploy and test with made-up slips (branch `deploy`)
 - [ ] 6. Tests, README with screenshots, diagram, demo link
 
@@ -92,6 +96,21 @@
 - 2026-12-28: Slip images are read in memory, never stored or logged; only signed-in users upload.
 - 2026-12-28: API key is server-only; file type and size checks and per-user limits apply.
 - 2026-12-28: Demo mode never calls the Claude API.
+- 2026-12-29: Slip reader sits behind a swappable interface, so it can be replaced or removed.
+- 2026-12-29: Claude API is paid from $5 prepaid credit; auto-reload off caps spend.
+- 2026-12-29: Later option: import JSON pasted from Claude chat; not built, after Claude API.
+- 2026-12-29: No-note slips: receiver name may pick category if clearly a business; never stored.
+- 2026-12-29: Read slips page at /slips; reached from add sheet; off in demo.
+- 2026-12-29: Photos shrink in browser to small JPEG before upload; 4 MB server limit.
+- 2026-12-29: Slip reads use a server endpoint, not server actions, for parallel reads.
+- 2026-12-29: Three reads at once; removing or leaving stops pending reads.
+- 2026-12-29: Notes that look like account or phone numbers are blanked.
+- 2026-12-29: Save all saves only read rows; reads still pending wait for the next save.
+- 2026-12-29: Daily cap: 60 slip reads per user per rolling 24 hours.
+- 2026-12-29: Phone testing with Google sign-in uses the fixed ngrok address; switch back to localhost after.
+- 2026-12-29: Slip read log keeps user and time only; deleted with the user.
+- 2026-12-29: Slip references stored in one standard form, so duplicates are caught.
+- 2026-12-29: Slip reading asks for everyday English names, not word-by-word translation.
 - 2026-12-28: Demo visitors get a temporary anonymous account; Leave deletes it and its data.
 - 2026-12-28: Demos expire after 24 hours; cleanup runs when a new demo starts, no scheduler.
 - 2026-12-28: Demo limits: 30 starts an hour overall, 500 expenses, reset every 10 seconds.
@@ -173,3 +192,14 @@
 - 2026-12-28: PR #7 merged by you: expense filter and search.
 - 2026-12-28: Phase 3 demo mode written; checks and local tests pass; uncommitted.
 - 2026-12-28: Code review fixes applied: public endpoints closed, cap bypass and races fixed; retested.
+- 2026-12-29: Step 4a Claude API client added; key works; typecheck passes; not in UI yet.
+- 2026-12-29: Step 4b single-slip reader added; file checks, demo refusal; 3 real slips read; not user-confirmed.
+- 2026-12-29: Step 4b confirmed by you: all three real slips read correctly.
+- 2026-12-29: Step 4c read-slips page built: upload, shrink, three parallel reads, review rows.
+- 2026-12-29: Step 4c code-review fixes applied; endpoint refuses bad requests; build passes.
+- 2026-12-29: Step 4d Save all added; checks, one-transaction save, duplicates skipped; not user-confirmed.
+- 2026-12-29: Step 4e daily cap added: 60 slip reads per user per 24 hours; tested locally.
+- 2026-12-29: Serious bug fixed: same slip could get two references, risking a double save; now normalised.
+- 2026-12-29: Made-up slip tests passed; typecheck, lint, build pass; test data removed.
+- 2026-12-29: Phase 4 build complete; not user-confirmed on iPhone.
+- 2026-12-29: Phase 4 confirmed by you on iPhone via fixed ngrok address; phase 4 ticked.

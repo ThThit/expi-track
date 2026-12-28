@@ -89,3 +89,20 @@ export const demoStarts = pgTable(
   },
   (t) => [index("demo_starts_started_idx").on(t.startedAt)],
 );
+
+/**
+ * One row each time a slip is sent to Claude, so reads per user can be capped
+ * (features/slips/slip-quota.ts). Only who and when: never the slip or what it said.
+ */
+export const slipReads = pgTable(
+  "slip_reads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // cascade: deleting a user deletes their read log.
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    readAt: timestamp("read_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("slip_reads_user_read_idx").on(t.userId, t.readAt)],
+);
