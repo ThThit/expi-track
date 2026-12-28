@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type ReactNode, useActionState, useEffect, useRef, useState } from "react";
 import { ExpenseFormFields } from "@/app/(app)/_components/expense-form-fields";
 import { ExpenseSheet } from "@/app/(app)/_components/expense-sheet";
@@ -29,8 +30,17 @@ export function AddExpenseButton({ className, children }: { className: string; c
   );
 }
 
-/** The add-expense sheet. Mounted once in the app layout, closed until a + is tapped. */
-export function AddExpenseSheet({ categories }: { categories: readonly FormCategory[] }) {
+/**
+ * The add-expense sheet. Mounted once in the app layout, closed until a + is tapped.
+ * `readSlipsHref` adds a way to the slip reader above the form; demo visitors get none.
+ */
+export function AddExpenseSheet({
+  categories,
+  readSlipsHref,
+}: {
+  categories: readonly FormCategory[];
+  readSlipsHref?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   // Each opening gets a fresh form (empty fields, no old errors) and "now" as its time.
   const [opening, setOpening] = useState({ count: 0, now: "" });
@@ -47,6 +57,23 @@ export function AddExpenseSheet({ categories }: { categories: readonly FormCateg
 
   return (
     <ExpenseSheet dialogRef={dialog} title="Add expense">
+      {readSlipsHref && (
+        <Link
+          href={readSlipsHref}
+          // The sheet lives in the layout, which stays mounted across pages: close it on the way out.
+          onClick={() => dialog.current?.close()}
+          className={`press mb-5 flex h-12 select-none items-center gap-3 rounded-xl bg-canvas-soft-2 px-3 text-[15px] font-medium text-ink [-webkit-touch-callout:none] ${focusRing}`}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5 text-body">
+            <rect x="5" y="3" width="14" height="18" rx="2.5" />
+            <path d="M9 8h6M9 12h6M9 16h3" />
+          </svg>
+          <span className="flex-1">Read slips instead</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="size-4 text-mute">
+            <path d="m6 3 5 5-5 5" />
+          </svg>
+        </Link>
+      )}
       {opening.count > 0 && (
         <AddExpenseForm
           key={opening.count}
