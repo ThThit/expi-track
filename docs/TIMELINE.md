@@ -6,33 +6,31 @@
 - Claude chat connector dropped; auth is Google sign-in for the website only.
 - Slip-upload plan not confirmed working; no code yet.
 - Step 2 database done: migrations 0000 and 0001 applied, confirmed by you.
-- Step 2 files still uncommitted on setup-auth-expenses.
-- Structure change (app, features, shared) uncommitted on setup-auth-expenses.
 - Landing page rewritten for slip-upload plan; awaiting your real-iPhone check.
 - Sign-in and sign-up pages built as UI only; not yet reviewed by you.
 - Home shows spending summary; expense list moved to /expenses; not yet reviewed by you.
 - Home charts reworked: single-hue daily columns, validated category colours; not reviewed by you.
-- Appearance toggle added: System default, Light, Dark; uncommitted, awaiting your iPhone check.
-- Step 3 pre-steps done: auth branch has dark-mode commit; .env.example lists auth keys, uncommitted.
+- Appearance toggle added: System default, Light, Dark; awaiting your iPhone check.
+- Step 3 pre-steps done: auth branch has dark-mode commit; .env.example lists auth keys.
 - Google OAuth values in .env, not committed; auth.ts written, typechecks.
 - better-auth tables and migration 0002 applied; typecheck and lint pass.
 - Review found no security bugs; sign-up allowlist added.
 - Auth route and Google button wired; typecheck, lint, build pass.
 - Google sign-in worked; database shows one user and active sessions.
-- Signed-in landing shows Open app link and button to /home; uncommitted, awaiting your test.
+- Signed-in landing shows Open app link and button to /home; awaiting your test.
+- PR #4 open to main: Google sign-in, auth tables, protected pages, dark mode; not merged.
 - Sign-out added via shared account menu on app and landing headers; not user-confirmed.
 - Middleware redirects signed-out users from /home and /expenses to /sign-in; not user-confirmed.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
-- Check dark mode and the Appearance toggle on iPhone, then commit and open a dark-mode PR.
+- Review and merge PR #4; then check the Appearance toggle on iPhone.
 - Check landing page on a real iPhone, give feedback, then commit it.
 - Review sign-in, sign-up, home and expenses pages, then commit them.
 - Review reworked home charts, then commit them.
-- Commit the structure change and any step 2 files still uncommitted on setup-auth-expenses.
 - Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
-- Show a clear message when sign-up is refused; then commit the auth checkpoint.
+- Show a clear message when sign-up is refused.
 - Then add, edit and delete expenses by hand with real data (phase 1 step 6).
 
 ## Phases
@@ -118,3 +116,4 @@
 - 2026-12-28: Google sign-in worked; database shows one user and active sessions.
 - 2026-12-28: Sign-out added via shared account menu on app and landing headers; not user-confirmed.
 - 2026-12-28: Signed-out visitors redirected from /home and /expenses; dev-server checked; not user-confirmed.
+- 2026-12-28: PR #4 opened to main with Google sign-in, auth and dark mode; not merged.
