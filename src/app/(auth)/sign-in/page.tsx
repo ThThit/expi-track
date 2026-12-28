@@ -19,7 +19,7 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
           {/* Accounts are only for allowed emails, so visitors are pointed at the demo instead. */}
           New here? Sign-ups are closed, but you can{" "}
           <Link
-            href="/"
+            href="/demo"
             className="font-medium text-ink underline-offset-4 hover:underline active:opacity-60"
           >
             look around the demo

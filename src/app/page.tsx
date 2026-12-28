@@ -4,8 +4,8 @@ import { DotField } from "@/app/_components/dot-field";
 import { SignedInOnly, SignedOutOnly } from "@/app/_components/session-gate";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
-// /demo is built in phase 3. Signed-in visitors see neither link (SignedOutOnly),
-// only a way into the app (SignedInOnly).
+// /demo explains the demo and starts it. Signed-in visitors (a demo included) see neither
+// link (SignedOutOnly), only a way into the app (SignedInOnly).
 const HOME_HREF = "/home";
 const SIGN_IN_HREF = "/sign-in";
 const DEMO_HREF = "/demo";

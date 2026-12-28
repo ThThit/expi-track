@@ -25,7 +25,7 @@ export async function SignInError({ searchParams }: SignInErrorProps) {
           <p className="font-semibold">This Google account can’t sign up.</p>
           <p className="mt-1">
             Expi Track is a personal app, so new accounts are closed. You can still{" "}
-            <Link href="/" className="font-medium underline underline-offset-4">
+            <Link href="/demo" className="font-medium underline underline-offset-4">
               look around the demo
             </Link>
             .
