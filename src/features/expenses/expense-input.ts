@@ -61,7 +61,7 @@ const paidAt = z
     return date;
   });
 
-/** Kept as written (Thai included); only the ends are trimmed. Empty means no note. */
+/** Kept as written; only the ends are trimmed. Empty means no note. Notes are in English. */
 const note = z
   .string()
   .trim()

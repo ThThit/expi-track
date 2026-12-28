@@ -124,33 +124,33 @@ function daysInMonth(year: number, month: number): number {
 
 // ---------- the made-up spending ----------
 
-const BREAKFAST = ["กาแฟเย็น", "ชาไทย", "โจ๊ก", "ปาท่องโก๋ + นมถั่วเหลือง", "Latte", "ขนมปัง"] as const;
+const BREAKFAST = ["Iced coffee", "Thai tea", "Rice porridge", "Doughnuts + soy milk", "Latte", "Bread"] as const;
 const LUNCH = [
-  "ข้าวมันไก่",
-  "ข้าวกะเพราไก่ไข่ดาว",
-  "ก๋วยเตี๋ยวเรือ",
-  "ข้าวผัดหมู",
-  "ข้าวหมูแดง",
-  "ส้มตำ ไก่ย่าง",
-  "ข้าวขาหมู",
+  "Chicken rice",
+  "Basil chicken with fried egg",
+  "Boat noodles",
+  "Pork fried rice",
+  "Red pork rice",
+  "Papaya salad, grilled chicken",
+  "Pork leg rice",
   "Lunch",
 ] as const;
 const DINNER = [
-  "ข้าวผัดกุ้ง",
-  "สุกี้น้ำ",
-  "ผัดไทย",
-  "ข้าวต้ม",
-  "ยำวุ้นเส้น",
+  "Shrimp fried rice",
+  "Suki soup",
+  "Pad thai",
+  "Rice soup",
+  "Glass noodle salad",
   "Dinner",
-  "ข้าวไข่เจียว",
+  "Omelette rice",
 ] as const;
-const SNACK = ["ชานมไข่มุก", "ขนม", "ผลไม้", "น้ำเปล่า", "Iced Americano"] as const;
-const WEEKEND_MEAL = ["Brunch", "ชาบู", "หมูกระทะ", "อาหารญี่ปุ่น", "Pizza", "ติ่มซำ"] as const;
-const TRANSIT = ["BTS", "MRT", "รถเมล์", "วินมอเตอร์ไซค์", "เรือด่วน"] as const;
-const SHOPPING = ["เสื้อยืด", "รองเท้า", "ของใช้ในบ้าน", "Online order", "กางเกง", "หูฟัง"] as const;
-const FUN = ["ดูหนัง", "คาราโอเกะ", "Concert ticket", "Bowling", "เกม", "Bar"] as const;
-const HEALTH = ["ยาแก้แพ้", "คลินิก", "วิตามิน", "ยาแก้ปวด", "ค่าฟิตเนส"] as const;
-const OTHER = ["ค่าซักผ้า", "ตัดผม", "ของขวัญ", "ทำบุญ"] as const;
+const SNACK = ["Bubble tea", "Snacks", "Fruit", "Water", "Iced Americano"] as const;
+const WEEKEND_MEAL = ["Brunch", "Shabu", "Thai BBQ", "Japanese food", "Pizza", "Dim sum"] as const;
+const TRANSIT = ["BTS", "MRT", "Bus", "Motorbike taxi", "Express boat"] as const;
+const SHOPPING = ["T-shirt", "Shoes", "Household items", "Online order", "Trousers", "Earphones"] as const;
+const FUN = ["Movie", "Karaoke", "Concert ticket", "Bowling", "Game", "Bar"] as const;
+const HEALTH = ["Allergy pills", "Clinic", "Vitamins", "Painkillers", "Gym fee"] as const;
+const OTHER = ["Laundry", "Haircut", "Gift", "Temple donation"] as const;
 
 function source(rng: Rng): Source {
   return rng.chance(0.8) ? "claude" : "manual";
@@ -177,14 +177,14 @@ function draftsForDay(rng: Rng, year: number, month: number, day: number): Draft
     out.push({ ...d, source: d.source ?? source(rng) });
 
   // Monthly bills near the start of the month.
-  if (day === 2) add({ hour: 9, minute: rng.int(0, 59), amount: bahtWithSatang(rng, 780, 1450), note: "ค่าไฟ", category: "Bills" });
-  if (day === 3) add({ hour: 12, minute: rng.int(0, 59), amount: 59900, note: "ค่าอินเทอร์เน็ต", category: "Bills" });
-  if (day === 4) add({ hour: 20, minute: rng.int(0, 59), amount: bahtWithSatang(rng, 110, 210), note: "ค่าน้ำ", category: "Bills" });
-  if (day === 5) add({ hour: 8, minute: rng.int(0, 59), amount: 49900, note: "ค่าโทรศัพท์", category: "Bills" });
+  if (day === 2) add({ hour: 9, minute: rng.int(0, 59), amount: bahtWithSatang(rng, 780, 1450), note: "Electricity bill", category: "Bills" });
+  if (day === 3) add({ hour: 12, minute: rng.int(0, 59), amount: 59900, note: "Internet bill", category: "Bills" });
+  if (day === 4) add({ hour: 20, minute: rng.int(0, 59), amount: bahtWithSatang(rng, 110, 210), note: "Water bill", category: "Bills" });
+  if (day === 5) add({ hour: 8, minute: rng.int(0, 59), amount: 49900, note: "Phone bill", category: "Bills" });
   if (day === 6) add({ hour: 21, minute: rng.int(0, 59), amount: 41900, note: "Netflix + Spotify", category: "Bills", source: "manual" });
 
   // Late snack just after midnight on the 1st: in UTC this is still the previous month.
-  if (day === 1) add({ hour: 0, minute: rng.int(20, 40), amount: bahtWhole(rng, 45, 90), note: "ข้าวต้มรอบดึก", category: "Food" });
+  if (day === 1) add({ hour: 0, minute: rng.int(20, 40), amount: bahtWhole(rng, 45, 90), note: "Late-night rice soup", category: "Food" });
 
   const everyday = (p: number) => rng.chance(p * EVERYDAY_DENSITY);
 
@@ -204,10 +204,10 @@ function draftsForDay(rng: Rng, year: number, month: number, day: number): Draft
     if (everyday(0.12)) add({ hour: rng.int(19, 22), minute: rng.int(0, 59), amount: bahtWhole(rng, 70, 180), note: "Grab", category: "Transport" });
   } else {
     if (everyday(0.6)) add({ hour: rng.int(10, 13), minute: rng.int(0, 59), amount: bahtWhole(rng, 180, 650), note: maybeNote(rng, rng.pick(WEEKEND_MEAL)), category: "Food" });
-    if (everyday(0.5)) add({ hour: rng.int(14, 16), minute: rng.int(0, 59), amount: bahtWhole(rng, 55, 140), note: maybeNote(rng, rng.pick(["กาแฟ", "คาเฟ่", "เค้ก", "Matcha latte"] as const)), category: "Food" });
+    if (everyday(0.5)) add({ hour: rng.int(14, 16), minute: rng.int(0, 59), amount: bahtWhole(rng, 55, 140), note: maybeNote(rng, rng.pick(["Coffee", "Cafe", "Cake", "Matcha latte"] as const)), category: "Food" });
     if (everyday(0.55)) add({ hour: rng.int(17, 20), minute: rng.int(0, 59), amount: bahtWhole(rng, 60, 220), note: maybeNote(rng, rng.pick(DINNER)), category: "Food" });
     if (everyday(0.45)) add({ hour: rng.int(11, 21), minute: rng.int(0, 59), amount: bahtWhole(rng, 60, 190), note: "Grab", category: "Transport" });
-    if (weekday === 6 && rng.chance(0.85)) add({ hour: rng.int(9, 11), minute: rng.int(0, 59), amount: bahtWithSatang(rng, 380, 1250), note: maybeNote(rng, "ซื้อของเข้าบ้าน", 0.1), category: "Shopping" });
+    if (weekday === 6 && rng.chance(0.85)) add({ hour: rng.int(9, 11), minute: rng.int(0, 59), amount: bahtWithSatang(rng, 380, 1250), note: maybeNote(rng, "Groceries", 0.1), category: "Shopping" });
     if (everyday(0.3)) add({ hour: rng.int(19, 22), minute: rng.int(0, 59), amount: bahtWhole(rng, 220, 1200), note: maybeNote(rng, rng.pick(FUN), 0.1), category: "Fun" });
     if (everyday(0.15)) add({ hour: rng.int(13, 19), minute: rng.int(0, 59), amount: bahtWhole(rng, 290, 1490), note: maybeNote(rng, rng.pick(SHOPPING), 0.1), category: "Shopping" });
   }
@@ -225,10 +225,10 @@ function rareDrafts(rng: Rng): Array<{ day: number; draft: Draft }> {
   const kind = rng.int(0, 2);
   const day = rng.int(8, 24);
   if (kind === 0) {
-    out.push({ day, draft: { hour: 21, minute: rng.int(0, 59), amount: bahtWhole(rng, 1200, 3200), note: "ตั๋วเครื่องบิน", category: "Travel", source: "claude" } });
-    out.push({ day: day + 2, draft: { hour: 15, minute: rng.int(0, 59), amount: bahtWhole(rng, 900, 1800), note: "ค่าที่พัก", category: "Travel", source: "claude" } });
+    out.push({ day, draft: { hour: 21, minute: rng.int(0, 59), amount: bahtWhole(rng, 1200, 3200), note: "Flight ticket", category: "Travel", source: "claude" } });
+    out.push({ day: day + 2, draft: { hour: 15, minute: rng.int(0, 59), amount: bahtWhole(rng, 900, 1800), note: "Hotel", category: "Travel", source: "claude" } });
   } else if (kind === 1) {
-    out.push({ day, draft: { hour: 10, minute: rng.int(0, 59), amount: bahtWhole(rng, 250, 650), note: "ตั๋วรถทัวร์", category: "Travel", source: "manual" } });
+    out.push({ day, draft: { hour: 10, minute: rng.int(0, 59), amount: bahtWhole(rng, 250, 650), note: "Bus ticket", category: "Travel", source: "manual" } });
   } else {
     out.push({ day, draft: { hour: 16, minute: rng.int(0, 59), amount: bahtWhole(rng, 1500, 3900), note: "Online shopping", category: "Shopping", source: "claude" } });
   }

@@ -20,7 +20,17 @@ const PLOT_HEIGHT = 120;
 const BASELINE = PLOT_TOP + PLOT_HEIGHT;
 const GAP = 2; // surface gap between neighbouring columns
 const RADIUS = 4; // rounded data-end, square at the baseline
-const TICK_STEP = 100_000; // ฿1,000 in satang
+// Grid steps in satang: ฿1,000, ฿2,000, ฿5,000, ฿10,000 and so on. One big day (a flight)
+// picks a wider step instead of stacking a gridline for every ฿1,000.
+const TICK_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].map((baht) => baht * 100_000);
+const MAX_TICKS = 4;
+const WIDEST_STEP = 100_000_000; // ฿1,000,000
+
+/** The smallest step that fits the highest day in at most MAX_TICKS gridlines. */
+function tickStep(highest: number): number {
+  // Past ฿4 million in one day the widest step is used and the gridlines stack: no real month gets there.
+  return TICK_STEPS.find((step) => Math.ceil(highest / step) <= MAX_TICKS) ?? WIDEST_STEP;
+}
 
 const BAR = "var(--chart-bar)";
 const TEXT_SECONDARY = "var(--body)";
@@ -43,14 +53,17 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
   const days = daily.length;
   const highest = Math.max(...daily);
   const highestIndex = daily.indexOf(highest);
-  const top = Math.max(TICK_STEP, Math.ceil(highest / TICK_STEP) * TICK_STEP);
-  const ticks = Array.from({ length: top / TICK_STEP }, (_, i) => (i + 1) * TICK_STEP);
+  const step = tickStep(highest);
+  const top = Math.max(step, Math.ceil(highest / step) * step);
+  const ticks = Array.from({ length: top / step }, (_, i) => (i + 1) * step);
   const slot = WIDTH / days;
   const barWidth = Math.min(24, slot - GAP);
   const y = (amount: number) => BASELINE - (amount / top) * PLOT_HEIGHT;
 
   const shown = selected ?? highestIndex;
-  const label = selected === null ? "Highest day" : "Selected day";
+  // An empty month has no highest day; say so instead of "Highest day ฿0.00 · 1 Dec".
+  const nothingSpent = highest === 0;
+  const label = selected !== null ? "Selected day" : nothingSpent ? "No spending yet" : "Highest day";
 
   function select(index: number) {
     setSelected(Math.min(today - 1, Math.max(0, index)));
@@ -69,12 +82,14 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
       {/* Values lead, labels follow. */}
       <figcaption aria-live="polite" className="flex items-baseline justify-between gap-3">
         <span className="text-xs text-body">{label}</span>
-        <span className="text-sm">
-          <span className="font-semibold tabular-nums">{formatBaht(daily[shown])}</span>{" "}
-          <span className="text-body">
-            · {shown + 1} {monthShort}
+        {nothingSpent && selected === null ? null : (
+          <span className="text-sm">
+            <span className="font-semibold tabular-nums">{formatBaht(daily[shown])}</span>{" "}
+            <span className="text-body">
+              · {shown + 1} {monthShort}
+            </span>
           </span>
-        </span>
+        )}
       </figcaption>
 
       <div
@@ -120,29 +135,34 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
             ) : null,
           )}
 
-          {/* Reference line: dashed, secondary text colour, ends in its name and number. */}
-          <line
-            x1={0}
-            x2={WIDTH}
-            y1={y(average)}
-            y2={y(average)}
-            style={{ stroke: TEXT_SECONDARY }}
-            strokeWidth={1.5}
-            strokeDasharray="6 4"
-          />
-          {/* A surface-coloured halo keeps the label legible where it crosses a column. */}
-          <text
-            x={0}
-            y={y(average) - 5}
-            fontSize={10}
-            style={{ fill: TEXT_SECONDARY, stroke: "var(--canvas)" }}
-            strokeWidth={3}
-            strokeLinejoin="round"
-            paintOrder="stroke"
-            className="tabular-nums"
-          >
-            Avg {formatBaht(average).replace(/\.\d\d$/, "")}
-          </text>
+          {/* Reference line: dashed, secondary text colour, ends in its name and number.
+              Left out when nothing is spent: it would sit on the baseline. */}
+          {average > 0 && (
+            <>
+              <line
+                x1={0}
+                x2={WIDTH}
+                y1={y(average)}
+                y2={y(average)}
+                style={{ stroke: TEXT_SECONDARY }}
+                strokeWidth={1.5}
+                strokeDasharray="6 4"
+              />
+              {/* A surface-coloured halo keeps the label legible where it crosses a column. */}
+              <text
+                x={0}
+                y={y(average) - 5}
+                fontSize={10}
+                style={{ fill: TEXT_SECONDARY, stroke: "var(--canvas)" }}
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+                className="tabular-nums"
+              >
+                Avg {formatBaht(average).replace(/\.\d\d$/, "")}
+              </text>
+            </>
+          )}
 
           <line x1={0} x2={WIDTH} y1={BASELINE} y2={BASELINE} style={{ stroke: GRID }} strokeWidth={1} />
 
@@ -167,7 +187,8 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
       </div>
 
       <div aria-hidden="true" className="relative mt-1.5 h-4 font-mono text-[11px] text-body tabular-nums">
-        {[1, 8, 15, 22, 29].map((day) => (
+        {/* February has no 29th (most years): only label days the month has. */}
+        {[1, 8, 15, 22, 29].filter((day) => day <= days).map((day) => (
           <span
             key={day}
             className="absolute -translate-x-1/2"

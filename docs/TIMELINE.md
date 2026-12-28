@@ -30,10 +30,14 @@
 - Code-review fixes: Zod checks month and day links; crafted links no longer crash; not user-confirmed.
 - Sign-in footer no longer offers sign-up; points to demo; not user-confirmed.
 - Steps 6a–6d manual add/edit/delete committed as e9e51a6; not pushed; not user-confirmed.
+- Phase 2 steps 2a–2d written in expense-list-summary; not committed, not tested by you.
+- Notes switched to English only; local seed reseeded, checks pass; uncommitted, not user-confirmed.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
+- Test phase 2 search, category chips and summary on iPhone and computer.
+- Then commit, push, and open the phase 2 PR.
 - Check code-review fixes: crafted month links, sign-in footer; then commit.
 - Check Home and Expenses signed in, with seeded data.
 - Check Home month picker on iPhone, including future-month block; then Expenses months and Day picker.
@@ -47,7 +51,7 @@
 ## Phases
 
 - [ ] 1. Setup, login, database, manual add/edit/delete (in progress, Google sign-in worked, manual add/edit/delete not confirmed)
-- [ ] 2. Expense list with search, monthly and category summary
+- [ ] 2. Expense list with search, monthly and category summary (in progress, uncommitted, not user-confirmed)
 - [ ] 3. Demo mode with made-up data
 - [ ] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`)
 - [ ] 5. Deploy and test with made-up slips (branch `deploy`)
@@ -68,13 +72,14 @@
 - 2026-12-27: Project structure is app, features, shared; enforced by ESLint import restrictions. Recorded in CLAUDE.md Structure.
 - 2026-12-27: Database code lives in src/lib/db, not src/db.
 - 2026-12-27: Landing page UI follows DESIGN.md: Vercel-inspired, ink pill CTAs, near-white canvas.
-- 2026-12-27: Thai notes use Noto Sans Thai as fallback font.
 - 2026-12-27: Design mobile first for iPhone 17 Safari; subtle iPhone touches, no Apple marks.
 - 2026-12-28: Home and Expenses read Postgres for current Bangkok month, filtered by session userId.
 - 2026-12-28: Month chosen by ?month=YYYY-MM link; invalid or future months use current Bangkok month.
 - 2026-12-28: Expenses day filter lives in URL (?day=), checked on server; tabs keep the month.
 - 2026-12-28: Local seed runs only on localhost, refuses host in DATABASE_URL, replaces only DEMO- rows.
 - 2026-12-28: URL search inputs are validated with Zod schemas kept in their feature.
+- 2026-12-28: Notes are always English, since notes pick the category; search has no Thai handling.
+- 2026-12-28: Search covers all months, shows newest 200, and keeps the query in the URL.
 - 2026-12-27: Navigation has two tabs: Home for summary, Expenses for the list; Apple-style.
 - 2026-12-27: Category colours come from the validated palette in fixed order; Other is gray.
 - 2026-12-27: Dark mode follows phone by default; Appearance toggle overrides it (System, Light, Dark).
@@ -157,3 +162,5 @@
 - 2026-12-28: Step 6d edit and delete sheets added; tsc, lint, build pass; not user-confirmed.
 - 2026-12-28: Steps 6a–6d committed as e9e51a6 on expense-filter; not pushed.
 - 2026-12-28: Bulk slip upload decided for phase 4; CLAUDE.md updated; no slip code yet.
+- 2026-12-28: Phase 2 steps 2a–2d written: search, category chips, empty-month summary; uncommitted, untested.
+- 2026-12-28: Notes switched to English only; Thai font removed; checks pass; uncommitted.

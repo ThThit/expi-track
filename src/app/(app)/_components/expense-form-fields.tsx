@@ -113,11 +113,10 @@ export function ExpenseFormFields({ defaults, categories, errors, maxPaidAt }: E
         <input
           id={ids.note}
           name="note"
-          lang="th"
           autoComplete="off"
           enterKeyHint="done"
           maxLength={MAX_NOTE_LENGTH}
-          placeholder="ข้าวมันไก่, BTS, ค่าไฟ"
+          placeholder="Chicken rice, BTS, Electricity bill"
           defaultValue={defaults.note}
           aria-invalid={errors.note ? true : undefined}
           aria-describedby={errors.note ? `${ids.note}-error` : undefined}
