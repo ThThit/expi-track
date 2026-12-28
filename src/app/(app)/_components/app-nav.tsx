@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { type ComponentProps, type ReactNode, Suspense } from "react";
 import { AddExpenseButton } from "@/app/(app)/_components/add-expense";
-import { linkMonth } from "@/features/expenses/month-search-params";
+import { linkMonth } from "@/features/expenses/expense-search-params";
 
 type Tab = { href: string; label: string; icon: ReactNode; activeIcon: ReactNode };
 

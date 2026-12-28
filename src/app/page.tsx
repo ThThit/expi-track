@@ -31,7 +31,7 @@ const sampleSlip = {
     timeStyle: "short",
     timeZone: "Asia/Bangkok",
   }).format(new Date("2026-12-27T05:41:00Z")),
-  note: "ข้าวมันไก่",
+  note: "Chicken rice",
 };
 
 const sections = [
@@ -324,7 +324,7 @@ function SavedIsland() {
 function AppPreview() {
   const rows = [
     { label: "Date", value: sampleSlip.paidAt },
-    { label: "Note", value: sampleSlip.note, lang: "th" },
+    { label: "Note", value: sampleSlip.note },
     { label: "Category", value: "Food" },
   ];
   return (
@@ -354,7 +354,7 @@ function AppPreview() {
             {rows.map((row) => (
               <div key={row.label} className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-body">{row.label}</dt>
-                <dd lang={row.lang} className="min-w-0 text-right tabular-nums">
+                <dd className="min-w-0 text-right tabular-nums">
                   {row.value}
                 </dd>
               </div>

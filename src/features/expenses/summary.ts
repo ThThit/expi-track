@@ -1,4 +1,4 @@
-import type { ExpenseItem } from "@/features/expenses/month-expenses";
+import type { ExpenseItem } from "@/features/expenses/expense-queries";
 import { bangkokDayKey } from "@/utils/bangkok-time";
 
 // Pure helpers. All money math stays in whole satang (integers).
@@ -7,16 +7,21 @@ export function sumAmounts(expenses: readonly ExpenseItem[]): number {
   return expenses.reduce((total, expense) => total + expense.amount, 0);
 }
 
-export type CategoryTotal = { category: string; total: number; count: number };
+export type CategoryTotal = { categoryId: string; category: string; total: number; count: number };
 
 /** Category totals, largest first. */
 export function totalsByCategory(expenses: readonly ExpenseItem[]): CategoryTotal[] {
   const totals = new Map<string, CategoryTotal>();
   for (const expense of expenses) {
-    const entry = totals.get(expense.category) ?? { category: expense.category, total: 0, count: 0 };
+    const entry = totals.get(expense.categoryId) ?? {
+      categoryId: expense.categoryId,
+      category: expense.category,
+      total: 0,
+      count: 0,
+    };
     entry.total += expense.amount;
     entry.count += 1;
-    totals.set(expense.category, entry);
+    totals.set(expense.categoryId, entry);
   }
   return [...totals.values()].sort((a, b) => b.total - a.total);
 }

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { CategoryIcon } from "@/app/(app)/_components/category-icon";
 import type { DayGroup } from "@/features/expenses/summary";
-import { formatBangkokDay, formatBangkokTime } from "@/utils/bangkok-time";
+import {
+  bangkokDayKey,
+  formatBangkokDay,
+  formatBangkokDayWithYear,
+  formatBangkokTime,
+} from "@/utils/bangkok-time";
 import { formatBaht } from "@/utils/money";
 
 const focusRing =
@@ -14,6 +19,8 @@ type ExpenseListProps = {
 };
 
 export function ExpenseList({ groups, editHref }: ExpenseListProps) {
+  // Search results can reach back into another year; only those days need the year.
+  const thisYear = bangkokDayKey(new Date()).slice(0, 4);
   return (
     <section aria-labelledby="expenses-title">
       <h2 id="expenses-title" className="sr-only">
@@ -25,7 +32,9 @@ export function ExpenseList({ groups, editHref }: ExpenseListProps) {
             {/* Sticks under the frosted top bar while its day scrolls, like iOS list headers. */}
             <h3 className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-1 flex items-baseline justify-between bg-canvas-soft/85 px-1 py-2 backdrop-blur-xl">
               <span className="text-[13px] font-semibold uppercase tracking-[0.2px] text-body">
-                {formatBangkokDay(group.date)}
+                {group.key.startsWith(thisYear)
+                  ? formatBangkokDay(group.date)
+                  : formatBangkokDayWithYear(group.date)}
               </span>
               <span className="text-[13px] text-body tabular-nums">{formatBaht(group.total)}</span>
             </h3>
@@ -39,21 +48,21 @@ export function ExpenseList({ groups, editHref }: ExpenseListProps) {
                     scroll={false}
                     className={`press flex items-center gap-3 px-4 py-3 select-none [-webkit-touch-callout:none] hover:bg-canvas-soft-2 ${focusRing}`}
                   >
-                  <CategoryIcon category={expense.category} />
-                  <div className="min-w-0 flex-1">
-                    {expense.note ? (
-                      <p lang="th" className="truncate text-[15px] font-medium leading-5">
-                        {expense.note}
+                    <CategoryIcon category={expense.category} />
+                    <div className="min-w-0 flex-1">
+                      {expense.note ? (
+                        <p className="truncate text-[15px] font-medium leading-5">
+                          {expense.note}
+                        </p>
+                      ) : (
+                        <p className="truncate text-[15px] leading-5 text-body italic">No note</p>
+                      )}
+                      <p className="mt-0.5 text-xs text-body tabular-nums">
+                        {expense.category} · {formatBangkokTime(expense.paidAt)} ·{" "}
+                        {expense.source === "claude" ? "Claude" : "Manual"}
                       </p>
-                    ) : (
-                      <p className="truncate text-[15px] leading-5 text-body italic">No note</p>
-                    )}
-                    <p className="mt-0.5 text-xs text-body tabular-nums">
-                      {expense.category} · {formatBangkokTime(expense.paidAt)} ·{" "}
-                      {expense.source === "claude" ? "Claude" : "Manual"}
-                    </p>
-                  </div>
-                  <p className="text-[15px] font-medium tabular-nums">{formatBaht(expense.amount)}</p>
+                    </div>
+                    <p className="text-[15px] font-medium tabular-nums">{formatBaht(expense.amount)}</p>
                   </Link>
                 </li>
               ))}

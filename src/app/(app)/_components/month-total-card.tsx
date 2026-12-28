@@ -38,29 +38,36 @@ export function MonthTotalCard({ total, count, daily, today, monthShort, heading
       <p className="mt-1 text-[40px] font-semibold leading-[44px] tracking-[-1.6px]">
         {formatBaht(total)}
       </p>
-      {/* Green when spending is down, red when it is up: DESIGN.md's semantic soft fills. */}
-      <p
-        style={
-          difference > 0
-            ? { backgroundColor: "var(--bad-bg)", color: "var(--bad-fg)" }
-            : { backgroundColor: "var(--good-bg)", color: "var(--good-fg)" }
-        }
-        className="mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium tabular-nums"
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={`size-3 ${difference > 0 ? "rotate-180" : ""}`}
+      {/* Green when spending is down, red when it is up: DESIGN.md's semantic soft fills.
+          Exactly the same total (both months empty, most often) gets a plain gray chip. */}
+      {difference === 0 ? (
+        <p className="mt-3 inline-flex items-center rounded-full bg-canvas-soft-2 px-2.5 py-1 text-xs font-medium text-body">
+          Same as {previous.label}
+        </p>
+      ) : (
+        <p
+          style={
+            difference > 0
+              ? { backgroundColor: "var(--bad-bg)", color: "var(--bad-fg)" }
+              : { backgroundColor: "var(--good-bg)", color: "var(--good-fg)" }
+          }
+          className="mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium tabular-nums"
         >
-          <path d="M8 3v10M4 9l4 4 4-4" />
-        </svg>
-        {formatBaht(Math.abs(difference))} {difference > 0 ? "more" : "less"} than {previous.label}
-      </p>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`size-3 ${difference > 0 ? "rotate-180" : ""}`}
+          >
+            <path d="M8 3v10M4 9l4 4 4-4" />
+          </svg>
+          {formatBaht(Math.abs(difference))} {difference > 0 ? "more" : "less"} than {previous.label}
+        </p>
+      )}
 
       <DailyChart daily={daily} today={today} monthShort={monthShort} average={dailyAverage} />
 

@@ -11,27 +11,19 @@ const focusRing =
 const weekdayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" });
 
 type DayPickerProps = {
-  /** Only the days that have spending, oldest first. */
-  days: readonly { key: string; total: number }[];
+  /** Only the days that have spending, oldest first, each with the link that filters to it. */
+  days: readonly { key: string; total: number; href: string }[];
   monthLabel: string;
   /** The day the list is filtered to, or null for the whole month. */
   selectedDay: string | null;
-  /** The month in the URL, or null when it is the current month (no ?month=). */
-  month: string | null;
+  /** The link back to the whole month, other filters kept. */
+  allHref: string;
 };
-
-/** The Expenses URL for one day of the month, or the whole month when day is null. */
-function expensesHref(month: string | null, day: string | null): string {
-  const params = new URLSearchParams();
-  if (month) params.set("month", month);
-  if (day) params.set("day", day);
-  const query = params.toString();
-  return query ? `/expenses?${query}` : "/expenses";
-}
 
 // Filters the list to one day, kept in the URL (?day=) so Back and reload
 // keep it. Days with no spending aren't offered: they would show an empty list.
-export function DayPicker({ days, monthLabel, selectedDay, month }: DayPickerProps) {
+// The server builds the links, so they keep the month and the category filter.
+export function DayPicker({ days, monthLabel, selectedDay, allHref }: DayPickerProps) {
   const pickerId = useId();
   const popover = useRef<HTMLDivElement>(null);
   const close = () => popover.current?.hidePopover();
@@ -75,7 +67,7 @@ export function DayPicker({ days, monthLabel, selectedDay, month }: DayPickerPro
             {days.length} {days.length === 1 ? "day" : "days"} with spending
           </p>
           <Link
-            href={expensesHref(month, null)}
+            href={allHref}
             replace
             scroll={false}
             onClick={close}
@@ -95,7 +87,7 @@ export function DayPicker({ days, monthLabel, selectedDay, month }: DayPickerPro
             return (
               <li key={day.key}>
                 <Link
-                  href={expensesHref(month, day.key)}
+                  href={day.href}
                   replace
                   scroll={false}
                   onClick={close}

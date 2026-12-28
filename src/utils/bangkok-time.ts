@@ -36,6 +36,19 @@ export function formatBangkokDay(date: Date): string {
   return dayLabelFormat.format(date);
 }
 
+const dayYearLabelFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: TIME_ZONE,
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+/** "Sun 27 Dec 2026" in Bangkok time, for dates that may be in another year. */
+export function formatBangkokDayWithYear(date: Date): string {
+  return dayYearLabelFormat.format(date);
+}
+
 /** "12:41" in Bangkok time. */
 export function formatBangkokTime(date: Date): string {
   return timeFormat.format(date);

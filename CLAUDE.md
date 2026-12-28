@@ -33,7 +33,7 @@ Imports go one way: `app → features → shared`. ESLint (`import/no-restricted
 
 - amount (THB only, no currency field): stored as whole satang in an integer column, above 0 (enforce with a CHECK constraint) (฿45.50 = 4550). Input is in baht; convert to satang once on the server after Zod validation, and back to baht only for display. Never do money math with floats.
 - paidAt (slip time is Asia/Bangkok, store as UTC in a timestamptz column; group months and days in Asia/Bangkok)
-- note (keep Thai text as written), category
+- note (always in English; Claude uses it to pick the category), category
 - No merchant, payer or receiver fields: I am always the payer
 - refId (optional, unique per user via a unique index on userId + refId, blocks duplicate slips)
 - source ("claude" when read from a slip, "manual" when typed), userId

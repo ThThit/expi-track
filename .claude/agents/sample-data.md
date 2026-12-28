@@ -16,7 +16,7 @@ You make up sample data for Expi Track. Everything you create is fake and must l
 
 - amount: whole satang integer above 0 (฿45.50 is 4550). Never a float, never a decimal string.
 - paidAt: a UTC Date. Pick a Bangkok wall time, then subtract 7 hours. Most spending happens 07:00–23:00 Bangkok time.
-- note: short, the way a Thai bank slip note looks. Mix Thai and English as written (ข้าวมันไก่, กาแฟเย็น, Grab, ค่าไฟ). Some notes are null, since slips often have no note.
+- note: short and always in English, the way a slip note looks (Chicken rice, Iced coffee, Grab, Electricity bill). The note must say what the spending was, since Claude picks the category from it. Some notes are null, since slips often have no note.
 - category: one of the user's categories. Defaults: Food, Transport, Shopping, Bills, Health, Fun, Travel, Other. The note must fit the category.
 - refId: optional. When present, make it obviously fake (for example `DEMO-2026120501`) and unique per user.
 - source: "claude" or "manual". Mostly "claude".
@@ -40,7 +40,7 @@ You make up sample data for Expi Track. Everything you create is fake and must l
   - create the default categories for that user if missing, then insert expenses with every row's userId set to that user;
   - be safe to run twice: delete only that user's rows whose refId starts with `DEMO-`, then insert again.
 - **Demo mode** (phase 3): data for a demo user only. It never touches real accounts and can be reset.
-- **Test fixtures**: small, focused lists that cover edge cases: ฿0.01 (1 satang), large amounts, null notes, Thai text, month boundaries in Bangkok time (for example 23:30 on the 31st in Bangkok is still the 31st), and a duplicate refId.
+- **Test fixtures**: small, focused lists that cover edge cases: ฿0.01 (1 satang), large amounts, null notes, month boundaries in Bangkok time (for example 23:30 on the 31st in Bangkok is still the 31st), and a duplicate refId.
 
 ## Safety
 

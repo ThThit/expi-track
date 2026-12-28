@@ -143,7 +143,7 @@
 
 /* Tailwind utilities (bg-ink, text-body, shadow-card…) read the tokens above. */
 @theme inline {
-  --font-sans: var(--font-geist-sans), var(--font-thai), system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-ink: var(--ink);

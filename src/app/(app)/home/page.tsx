@@ -9,8 +9,8 @@ import { MonthPicker } from "@/app/(app)/_components/month-picker";
 import { MonthTotalCard } from "@/app/(app)/_components/month-total-card";
 import { LargeTitle, PageShell } from "@/app/(app)/_components/page-shell";
 import { SearchField } from "@/app/(app)/_components/search-field";
-import { getExpenseMonths, getMonthExpenses, getMonthTotal } from "@/features/expenses/month-expenses";
-import { parseMonthSearchParams } from "@/features/expenses/month-search-params";
+import { getExpenseMonths, getMonthExpenses, getMonthTotal } from "@/features/expenses/expense-queries";
+import { expensesHref, parseExpenseSearchParams } from "@/features/expenses/expense-search-params";
 import { dailyTotals, groupByDay, sumAmounts, totalsByCategory } from "@/features/expenses/summary";
 import { getSession } from "@/lib/session";
 import {
@@ -47,7 +47,8 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
   // ?month=2026-11 picks the month. Anything else, or a month still to come, shows this month.
   const todayKey = bangkokDayKey(new Date());
   const currentKey = todayKey.slice(0, 7);
-  const { monthKey, isCurrent, editId } = parseMonthSearchParams(await searchParams, currentKey);
+  const { monthKey, isCurrent, editId } = parseExpenseSearchParams(await searchParams, currentKey);
+  const month = isCurrent ? null : monthKey;
   // Links keep the month on screen; ?edit=<id> opens that expense (computers show the list here).
   const homeHref = (edit?: string) => {
     const query = new URLSearchParams();
@@ -108,11 +109,17 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
             heading={isCurrent ? "Spent this month" : `Spent in ${label}`}
             previous={{ label: formatBangkokMonth(lastMonthKey), total: previousTotal }}
           />
-          <CategoryBreakdown totals={totalsByCategory(expenses)} monthTotal={total} />
+          <CategoryBreakdown
+            totals={totalsByCategory(expenses)}
+            monthTotal={total}
+            monthLabel={label}
+            // Each category opens the Expenses list filtered to it, for this month.
+            categoryHref={(categoryId) => expensesHref({ month, categoryId })}
+          />
 
           {/* Phones: the list lives on its own tab; this row leads there, like an iOS disclosure row. */}
           <Link
-            href={isCurrent ? "/expenses" : `/expenses?month=${monthKey}`}
+            href={expensesHref({ month })}
             className={`press flex items-center justify-between rounded-[18px] bg-canvas px-5 py-4 shadow-card select-none [-webkit-touch-callout:none] lg:hidden ${focusRing}`}
           >
             <span className="text-[15px] font-medium">See all expenses</span>
@@ -136,7 +143,7 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
 
         {/* Computers have room for the list beside the summary. */}
         <div className="hidden flex-col gap-4 lg:flex">
-          <SearchField />
+          <SearchField query={null} month={month} categoryId={null} />
           <ExpenseList groups={groupByDay(expenses)} editHref={homeHref} />
         </div>
       </div>
