@@ -21,6 +21,7 @@
 - Google sign-in worked; database shows one user and active sessions.
 - Signed-in landing shows Open app link and button to /home; uncommitted, awaiting your test.
 - Sign-out added via shared account menu on app and landing headers; not user-confirmed.
+- Middleware redirects signed-out users from /home and /expenses to /sign-in; not user-confirmed.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
@@ -31,7 +32,8 @@
 - Review reworked home charts, then commit them.
 - Commit the structure change and any step 2 files still uncommitted on setup-auth-expenses.
 - Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
-- Then protect /home and /expenses, and show a clear message when sign-up is refused.
+- Show a clear message when sign-up is refused; then commit the auth checkpoint.
+- Then add, edit and delete expenses by hand with real data (phase 1 step 6).
 
 ## Phases
 
@@ -75,6 +77,8 @@
 - 2026-12-28: Only allowlisted emails can create accounts; visitors use demo mode.
 - 2026-12-28: Signed-in visitors see landing info, plus links to /home; sign-in and demo hidden.
 - 2026-12-28: Sign-out is in a shared account menu on every app and landing header.
+- 2026-12-28: Middleware checks cookie only; data reads must check session and userId.
+- 2026-12-28: Signed-in users not redirected from /sign-in by cookie, avoiding expired-cookie loops.
 - ~~2026-12-28: No in-app slip AI; each user's own Claude plan reads slips via connector.~~ Superseded 2026-12-28.
 - ~~2026-12-28: App makes no AI calls and needs no AI API key; in-app upload stays under Later.~~ Superseded 2026-12-28.
 - ~~2026-12-28: Phase 4 auth uses better-auth MCP plugin so Claude signs in via Google.~~ Superseded 2026-12-28.
@@ -113,3 +117,4 @@
 - 2026-12-28: Signed-in landing adds Open app link and /home button; not user-confirmed.
 - 2026-12-28: Google sign-in worked; database shows one user and active sessions.
 - 2026-12-28: Sign-out added via shared account menu on app and landing headers; not user-confirmed.
+- 2026-12-28: Signed-out visitors redirected from /home and /expenses; dev-server checked; not user-confirmed.
