@@ -64,7 +64,7 @@ Default categories, editable per user: Food, Transport, Shopping, Bills, Health,
 - Slip images are read in memory and sent only to the Claude API. Never store or log them; save only the confirmed fields.
 - Only signed-in users can upload. Check file type and size, and limit uploads per user. Cap the number of slips per upload (start with 20) and read them with limited concurrency, so a large batch can't flood the Claude API.
 - The Claude API key lives only on the server (.env and the host's secret settings). Never send it to the browser.
-- Demo mode never calls the Claude API.
+- Demo mode never calls the Claude API. Each demo visitor is a temporary anonymous user of their own (better-auth anonymous plugin), deleted after 24 hours; check `isDemoUser()` (`src/lib/demo.ts`) before any Claude call or anything else that costs money.
 - Never commit secrets or real slips. Keep .env files in .gitignore and provide .env.example.
 
 ## Phases

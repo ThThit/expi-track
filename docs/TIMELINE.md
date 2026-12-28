@@ -2,6 +2,7 @@
 
 ## Now
 
+- Phase 3 demo mode written on demo-mode; two migrations added; uncommitted, not browser-tested.
 - Plan changed: personal app, slips uploaded in web app, read by Claude Haiku 5.5 API.
 - Claude chat connector dropped; auth is Google sign-in for the website only.
 - Slip-upload plan not confirmed working; no code yet.
@@ -30,14 +31,14 @@
 - Code-review fixes: Zod checks month and day links; crafted links no longer crash; not user-confirmed.
 - Sign-in footer no longer offers sign-up; points to demo; not user-confirmed.
 - Steps 6a–6d manual add/edit/delete committed as e9e51a6; not pushed; not user-confirmed.
-- Phase 2 steps 2a–2d written in expense-list-summary; not committed, not tested by you.
+- PR #7 merged by you: expense filter and search.
 - Notes switched to English only; local seed reseeded, checks pass; uncommitted, not user-confirmed.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
-- Test phase 2 search, category chips and summary on iPhone and computer.
-- Then commit, push, and open the phase 2 PR.
+- Try demo mode in a browser: start, banner, Reset, Leave, expiry.
+- Then commit, push, and open the phase 3 PR from demo-mode.
 - Check code-review fixes: crafted month links, sign-in footer; then commit.
 - Check Home and Expenses signed in, with seeded data.
 - Check Home month picker on iPhone, including future-month block; then Expenses months and Day picker.
@@ -51,8 +52,8 @@
 ## Phases
 
 - [ ] 1. Setup, login, database, manual add/edit/delete (in progress, Google sign-in worked, manual add/edit/delete not confirmed)
-- [ ] 2. Expense list with search, monthly and category summary (in progress, uncommitted, not user-confirmed)
-- [ ] 3. Demo mode with made-up data
+- [ ] 2. Expense list with search, monthly and category summary (PR #7 merged; not ticked until you confirm)
+- [ ] 3. Demo mode with made-up data (in progress, uncommitted, not user-confirmed)
 - [ ] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`)
 - [ ] 5. Deploy and test with made-up slips (branch `deploy`)
 - [ ] 6. Tests, README with screenshots, diagram, demo link
@@ -91,6 +92,11 @@
 - 2026-12-28: Slip images are read in memory, never stored or logged; only signed-in users upload.
 - 2026-12-28: API key is server-only; file type and size checks and per-user limits apply.
 - 2026-12-28: Demo mode never calls the Claude API.
+- 2026-12-28: Demo visitors get a temporary anonymous account; Leave deletes it and its data.
+- 2026-12-28: Demos expire after 24 hours; cleanup runs when a new demo starts, no scheduler.
+- 2026-12-28: Demo limits: 30 starts an hour overall, 500 expenses, reset every 10 seconds.
+- 2026-12-28: Demo starts only through the app button; auth plugin's public endpoints are closed.
+- 2026-12-28: Check isDemoUser() before any Claude call or costly action.
 - 2026-12-28: Manual expense form never sends userId or source; server sets them.
 - 2026-12-28: Add and edit use one native dialog: bottom sheet on phones, centred on computers.
 - 2026-12-28: Edits keep source and refId; category must be the user's, archived only if current.
@@ -164,3 +170,6 @@
 - 2026-12-28: Bulk slip upload decided for phase 4; CLAUDE.md updated; no slip code yet.
 - 2026-12-28: Phase 2 steps 2a–2d written: search, category chips, empty-month summary; uncommitted, untested.
 - 2026-12-28: Notes switched to English only; Thai font removed; checks pass; uncommitted.
+- 2026-12-28: PR #7 merged by you: expense filter and search.
+- 2026-12-28: Phase 3 demo mode written; checks and local tests pass; uncommitted.
+- 2026-12-28: Code review fixes applied: public endpoints closed, cap bypass and races fixed; retested.

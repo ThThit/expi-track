@@ -77,3 +77,15 @@ export type Category = typeof categories.$inferSelect;
 export type NewCategory = typeof categories.$inferInsert;
 export type Expense = typeof expenses.$inferSelect;
 export type NewExpense = typeof expenses.$inferInsert;
+
+// One row per demo started, kept when the demo itself is deleted, so the hourly limit
+// counts starts (leaving and starting again doesn't free a slot). No user id: nothing
+// here says who started it. Rows older than a day are deleted when a demo starts.
+export const demoStarts = pgTable(
+  "demo_starts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("demo_starts_started_idx").on(t.startedAt)],
+);

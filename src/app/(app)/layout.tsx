@@ -3,6 +3,7 @@ import { type ReactNode, Suspense } from "react";
 import { AddExpenseButton } from "@/app/(app)/_components/add-expense";
 import { AddExpenseLoader } from "@/app/(app)/_components/add-expense-loader";
 import { HeaderNav, TabBar } from "@/app/(app)/_components/app-nav";
+import { DemoBanner } from "@/app/(app)/_components/demo-banner";
 import { AccountMenu } from "@/app/_components/account-menu";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
@@ -43,6 +44,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
+      <DemoBanner />
       {children}
       <TabBar />
       {/* One add sheet for the whole app; both + buttons open it. */}

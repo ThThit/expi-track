@@ -1,10 +1,12 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { refresh, revalidatePath } from "next/cache";
 import { formError, readExpenseForm, type ExpenseFormState } from "@/features/expenses/expense-form-state";
 import { db } from "@/lib/db";
+import { user } from "@/lib/db/auth-schema";
 import { categories, expenses } from "@/lib/db/schema";
+import { DEMO_MAX_EXPENSES, isDemoUser } from "@/lib/demo";
 import { getSession } from "@/lib/session";
 
 /**
@@ -43,20 +45,35 @@ export async function createExpense(
   }
 
   // 4. Save. Amount is already whole satang and paidAt a UTC instant.
+  //    A demo account has a ceiling, so a visitor can't fill the database. Locking the
+  //    user's row makes the count and the insert one step, so saves sent at the same
+  //    moment can't each slip under it.
+  const demo = isDemoUser(session.user);
   let expenseId: string;
   try {
-    const [row] = await db
-      .insert(expenses)
-      .values({
-        userId,
-        amount: input.amount,
-        paidAt: input.paidAt,
-        note: input.note,
-        categoryId: category.id,
-        source: "manual",
-      })
-      .returning({ id: expenses.id });
-    expenseId = row.id;
+    const saved = await db.transaction(async (tx) => {
+      if (demo) {
+        await tx.select({ id: user.id }).from(user).where(eq(user.id, userId)).for("update");
+        const [held] = await tx.select({ total: count() }).from(expenses).where(eq(expenses.userId, userId));
+        if ((held?.total ?? 0) >= DEMO_MAX_EXPENSES) return null;
+      }
+      const [row] = await tx
+        .insert(expenses)
+        .values({
+          userId,
+          amount: input.amount,
+          paidAt: input.paidAt,
+          note: input.note,
+          categoryId: category.id,
+          source: "manual",
+        })
+        .returning({ id: expenses.id });
+      return row.id;
+    });
+    if (saved === null) {
+      return formError(`The demo holds up to ${DEMO_MAX_EXPENSES} expenses. Reset it to start over.`);
+    }
+    expenseId = saved;
   } catch {
     // No details to the browser: they could leak database internals.
     return formError("Couldn't save the expense. Try again.");

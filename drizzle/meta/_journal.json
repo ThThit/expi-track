@@ -22,6 +22,20 @@
       "when": 1798457127623,
       "tag": "0002_fast_arachne",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798474660545,
+      "tag": "0003_light_daredevil",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798475119227,
+      "tag": "0004_eager_cyclops",
+      "breakpoints": true
     }
   ]
 }
