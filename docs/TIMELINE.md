@@ -2,6 +2,9 @@
 
 ## Now
 
+- Phase 5: step 5b done; live site on Vercel. Google sign-in on live address being fixed.
+- Repo made public; README rewritten with made-up screenshots and GIF; not yet seen on GitHub.
+- Vercel fork protection on; GitHub ruleset on main being set up.
 - Phase 3 demo mode written on demo-mode; two migrations added; uncommitted, not browser-tested.
 - Plan changed: personal app, slips uploaded in web app, read by Claude Haiku 5.5 API.
 - Claude chat connector dropped; auth is Google sign-in for the website only.
@@ -50,7 +53,8 @@
 - Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
 - Test add, edit and delete on iPhone and computer; then review and open PR.
 - Commit step 4e, then open the phase 4 PR from slip-upload and merge it.
-- Then phase 5: deploy (branch deploy).
+- Fix Google sign-in on the live address; then phase 5 steps 5c to 5e.
+- Check README rendered on GitHub; confirm the main ruleset is on.
 - In production, set the Claude API key and 60-reads cap; check the host's request time limit.
 
 ## Phases
@@ -59,7 +63,7 @@
 - [ ] 2. Expense list with search, monthly and category summary (PR #7 merged; not ticked until you confirm)
 - [ ] 3. Demo mode with made-up data (in progress, uncommitted, not user-confirmed)
 - [x] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`; confirmed by you on iPhone)
-- [ ] 5. Deploy and test with made-up slips (branch `deploy`)
+- [ ] 5. Deploy and test with made-up slips (branch `deploy`; in progress, steps 5a and 5b done, not ticked)
 - [ ] 6. Tests, README with screenshots, diagram, demo link
 
 ## Decisions
@@ -135,6 +139,11 @@
 - ~~2026-12-28: App makes no AI calls and needs no AI API key; in-app upload stays under Later.~~ Superseded 2026-12-28.
 - ~~2026-12-28: Phase 4 auth uses better-auth MCP plugin so Claude signs in via Google.~~ Superseded 2026-12-28.
 - ~~2026-12-28: Sign-in page must return users to the OAuth flow.~~ Superseded 2026-12-28.
+- 2026-12-29: Hosting: Vercel for the app and Neon for Postgres, both free plans, Singapore region.
+- 2026-12-29: Migrations use a separate git-ignored env file pointing at Neon; local dev stays local.
+- 2026-12-29: Neon's own auth is off; better-auth runs login inside the app.
+- 2026-12-29: Repository is public; visitors use demo mode only, never real accounts.
+- 2026-12-29: Vercel Git Fork Protection enabled for the public repo.
 
 ## Log
 
@@ -203,3 +212,7 @@
 - 2026-12-29: Made-up slip tests passed; typecheck, lint, build pass; test data removed.
 - 2026-12-29: Phase 4 build complete; not user-confirmed on iPhone.
 - 2026-12-29: Phase 4 confirmed by you on iPhone via fixed ngrok address; phase 4 ticked.
+- 2026-12-29: Step 5a done: Neon database in Singapore; migrations applied and checked.
+- 2026-12-29: Step 5b done: live site on Vercel; Google sign-in on live address being fixed.
+- 2026-12-29: README rewritten for public repo; images from local demo with made-up slips; not user-confirmed.
+- 2026-12-29: Repo made public; Vercel fork protection enabled; GitHub main ruleset being set up.
