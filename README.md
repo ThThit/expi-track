@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# Expi Track
 
-First, run the development server:
+**Snap your Thai bank slips. Your spending adds itself up.**
+
+A mobile-first expense tracker that reads payment slips with Claude, lets you check them, and saves them in one tap.
+
+[**Open the live app →**](https://expi-track-eight.vercel.app) &nbsp;·&nbsp; Try the demo: made-up data, no sign-in
+
+<br>
+
+<img src="docs/readme/hero.png" alt="Expi Track on three phones: the monthly summary, the slip review list, and the expense list in dark mode" width="100%">
+
+</div>
+
+<br>
+
+## From slips to expenses
+
+<table>
+<tr>
+<td width="42%" align="center">
+<img src="docs/readme/slip-flow.gif" alt="Picking four slips: each shows Reading, then fills in its amount, category, date and note; Save 4 slips saves them" width="300">
+</td>
+<td>
+
+**1. Pick slips.** Choose up to 20 from your photo library, or take a photo.
+
+**2. Claude reads them.** Each slip is read on its own, three at a time, so one blurry photo never holds up the rest. Thai memos come back in plain English ("ข้าวมันไก่" becomes *Chicken rice*), and the category is picked from your own list.
+
+**3. You check them.** Every field can be edited. Anything Claude couldn't read clearly is left empty and marked, never guessed.
+
+**4. Save them all.** One tap saves the whole list. A slip that's already saved is skipped and reported, never added twice.
+
+</td>
+</tr>
+</table>
+
+## Made for the phone
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/readme/home.png" alt="Home: this month's total, a daily bar chart and spending by category" width="200"><br><sub><b>Home</b><br>The month at a glance</sub></td>
+<td align="center" width="25%"><img src="docs/readme/expenses.png" alt="Expenses: grouped by day, with search and category filters" width="200"><br><sub><b>Expenses</b><br>Search, filter by category or day</sub></td>
+<td align="center" width="25%"><img src="docs/readme/slip-review.png" alt="Read slips: each slip as an editable row" width="200"><br><sub><b>Read slips</b><br>Review before anything is saved</sub></td>
+<td align="center" width="25%"><img src="docs/readme/add-expense.png" alt="Add expense sheet with amount, category, time and note" width="200"><br><sub><b>Add by hand</b><br>For cash and anything without a slip</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/readme/home-dark.png" alt="Home in dark mode" width="200"></td>
+<td align="center" width="50%"><img src="docs/readme/expenses-dark.png" alt="Expenses in dark mode" width="200"></td>
+</tr>
+<tr><td colspan="2" align="center"><sub><b>Dark mode</b>: follows your phone, or choose Light or Dark</sub></td></tr>
+</table>
+
+## Private by design
+
+- **Slip photos are never stored.** They're read in memory, sent only to Claude, and dropped. Only the details you confirm are saved.
+- **No names or account numbers.** The app never asks Claude for them, and a note that looks like an account number is discarded.
+- **Your data is yours.** Every query is tied to your own account; sign-in is Google only, and new accounts are invite-only.
+- **The demo is separate.** Each visitor gets a private, temporary account with made-up data, deleted after 24 hours. It never calls the AI.
+
+## Built with
+
+<p>
+<img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white">
+<img alt="React" src="https://img.shields.io/badge/React-149ECA?logo=react&logoColor=white">
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white">
+<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white">
+<img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white">
+<img alt="Drizzle ORM" src="https://img.shields.io/badge/Drizzle_ORM-C5F74F?logo=drizzle&logoColor=black">
+<img alt="Claude" src="https://img.shields.io/badge/Claude_Haiku_5.5-D97757?logo=claude&logoColor=white">
+<img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white">
+</p>
+
+Next.js App Router with React and TypeScript, styled with Tailwind. PostgreSQL through Drizzle ORM, hosted on Neon. better-auth for Google sign-in and anonymous demo accounts. Claude Haiku 5.5 reads slips through the Anthropic SDK with structured output, and Zod checks everything on the server.
+
+## Run it locally
+
+You need Node.js 20+ and Docker.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env    # then fill in the values
+docker compose up -d    # local PostgreSQL
+npm run db:migrate
+npm run dev             # http://localhost:3000
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
