@@ -12,6 +12,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import { user } from "./auth-schema";
 
 // Every time column stores an exact instant (UTC). Bangkok grouping happens in queries.
 const createdAt = () =>
@@ -21,7 +22,7 @@ export const categories = pgTable(
   "categories",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    // Plain text for now. Becomes a foreign key to better-auth's user table in step 3.
+    // No foreign key on purpose: deleting a user keeps their categories.
     userId: text("user_id").notNull(),
     name: text("name").notNull(),
     archived: boolean("archived").notNull().default(false),
@@ -39,7 +40,10 @@ export const expenses = pgTable(
   "expenses",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id").notNull(),
+    // cascade: deleting a user deletes their expenses.
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
     // Whole satang: ฿45.50 is 4550. Never a float.
     amount: integer("amount").notNull(),
     paidAt: timestamp("paid_at", { withTimezone: true }).notNull(),

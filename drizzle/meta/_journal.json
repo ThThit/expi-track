@@ -15,6 +15,13 @@
       "when": 1798380353928,
       "tag": "0001_petite_black_panther",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798457127623,
+      "tag": "0002_fast_arachne",
+      "breakpoints": true
     }
   ]
 }

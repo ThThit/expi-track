@@ -1,13 +1,45 @@
-// UI only for now. Step 3 makes this call better-auth's Google sign-in.
+"use client";
+
+import { useState } from "react";
+import { authClient } from "@/lib/auth-client";
+
 export function GoogleButton() {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function signIn() {
+    setPending(true);
+    setError(null);
+    // On success the browser leaves for Google, so pending stays on until the page changes.
+    const result = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/home",
+      errorCallbackURL: "/sign-in",
+    });
+    if (result.error) {
+      setError(result.error.message ?? "Couldn't reach Google. Try again.");
+      setPending(false);
+    }
+  }
+
   return (
-    <button
-      type="button"
-      className="press inline-flex h-12 w-full select-none items-center justify-center gap-3 rounded-full bg-canvas text-base font-medium text-ink shadow-card [-webkit-touch-callout:none] hover:bg-canvas-soft-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
-    >
-      <GoogleLogo />
-      Continue with Google
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={signIn}
+        disabled={pending}
+        aria-busy={pending}
+        className="press inline-flex h-12 w-full select-none items-center justify-center gap-3 rounded-full bg-canvas text-base font-medium text-ink shadow-card [-webkit-touch-callout:none] hover:bg-canvas-soft-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-60"
+      >
+        <GoogleLogo />
+        {pending ? "Opening Google…" : "Continue with Google"}
+      </button>
+      {error && (
+        <p role="alert" className="mt-3 text-center text-sm text-[var(--bad-fg)]">
+          {error}
+        </p>
+      )}
+    </>
   );
 }
 
