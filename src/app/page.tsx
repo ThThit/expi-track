@@ -1,8 +1,12 @@
 import Link from "next/link";
+import { AccountMenu } from "@/app/_components/account-menu";
 import { DotField } from "@/app/_components/dot-field";
+import { SignedInOnly, SignedOutOnly } from "@/app/_components/session-gate";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
-// Routes built later: /sign-in in phase 1 step 3, /demo in phase 3.
+// /demo is built in phase 3. Signed-in visitors see neither link (SignedOutOnly),
+// only a way into the app (SignedInOnly).
+const HOME_HREF = "/home";
 const SIGN_IN_HREF = "/sign-in";
 const DEMO_HREF = "/demo";
 
@@ -139,7 +143,9 @@ export default function Home() {
         <HowItWorks />
         <UnderTheHood />
         <Security />
-        <FinalCall />
+        <SignedOutOnly>
+          <FinalCall />
+        </SignedOutOnly>
       </main>
       <SiteFooter />
     </>
@@ -191,9 +197,18 @@ function SiteHeader() {
             </a>
           ))}
           <ThemeToggle />
-          <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-11 px-4 text-sm sm:h-10`}>
-            Sign in
-          </Link>
+          <SignedOutOnly>
+            <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-11 px-4 text-sm sm:h-10`}>
+              Sign in
+            </Link>
+          </SignedOutOnly>
+          {/* Phones skip this pill: the hero's "Go to your expenses" is right below, and the row is full. */}
+          <SignedInOnly>
+            <Link href={HOME_HREF} className={`${pillPrimary} h-11 px-4 text-sm max-sm:hidden sm:h-10`}>
+              Open app
+            </Link>
+          </SignedInOnly>
+          <AccountMenu />
         </nav>
       </div>
     </header>
@@ -237,26 +252,36 @@ function Hero() {
           category, you check the details, and the app saves it. Your monthly totals are
           ready on your phone and computer.
         </p>
-        <div
-          style={{ animationDelay: "150ms" }}
-          className="enter mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
-        >
-          <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-12 w-full px-6 text-base sm:w-auto`}>
-            Sign in with Google
-            <ArrowIcon />
-          </Link>
-          {/* The low-commitment action gets the invitation: it pings twice, then rests. */}
-          <Link
-            href={DEMO_HREF}
-            className={`${pillSecondary} cta-invite h-12 w-full px-6 text-base sm:w-auto`}
+        <SignedOutOnly>
+          <div
+            style={{ animationDelay: "150ms" }}
+            className="enter mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
           >
-            Try the demo
-            <ArrowIcon />
-          </Link>
-        </div>
-        <p style={{ animationDelay: "180ms" }} className="enter mt-4 text-xs text-body">
-          The demo uses made-up data only.
-        </p>
+            <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-12 w-full px-6 text-base sm:w-auto`}>
+              Sign in with Google
+              <ArrowIcon />
+            </Link>
+            {/* The low-commitment action gets the invitation: it pings twice, then rests. */}
+            <Link
+              href={DEMO_HREF}
+              className={`${pillSecondary} cta-invite h-12 w-full px-6 text-base sm:w-auto`}
+            >
+              Try the demo
+              <ArrowIcon />
+            </Link>
+          </div>
+          <p style={{ animationDelay: "180ms" }} className="enter mt-4 text-xs text-body">
+            The demo uses made-up data only.
+          </p>
+        </SignedOutOnly>
+        <SignedInOnly>
+          <div style={{ animationDelay: "150ms" }} className="enter mt-8 w-full sm:w-auto">
+            <Link href={HOME_HREF} className={`${pillPrimary} h-12 w-full px-6 text-base sm:w-auto`}>
+              Go to your expenses
+              <ArrowIcon />
+            </Link>
+          </div>
+        </SignedInOnly>
         <AppPreview />
       </div>
     </section>

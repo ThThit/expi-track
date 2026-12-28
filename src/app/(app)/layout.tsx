@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { HeaderNav, TabBar } from "@/app/(app)/_components/app-nav";
+import { AccountMenu } from "@/app/_components/account-menu";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 const focusRing =
@@ -40,6 +41,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 <path d="M8 3v10M3 8h10" />
               </svg>
             </button>
+            <AccountMenu />
           </div>
         </div>
       </header>

@@ -14,6 +14,13 @@
 - Home charts reworked: single-hue daily columns, validated category colours; not reviewed by you.
 - Appearance toggle added: System default, Light, Dark; uncommitted, awaiting your iPhone check.
 - Step 3 pre-steps done: auth branch has dark-mode commit; .env.example lists auth keys, uncommitted.
+- Google OAuth values in .env, not committed; auth.ts written, typechecks.
+- better-auth tables and migration 0002 applied; typecheck and lint pass.
+- Review found no security bugs; sign-up allowlist added.
+- Auth route and Google button wired; typecheck, lint, build pass.
+- Google sign-in worked; database shows one user and active sessions.
+- Signed-in landing shows Open app link and button to /home; uncommitted, awaiting your test.
+- Sign-out added via shared account menu on app and landing headers; not user-confirmed.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
@@ -23,11 +30,12 @@
 - Review sign-in, sign-up, home and expenses pages, then commit them.
 - Review reworked home charts, then commit them.
 - Commit the structure change and any step 2 files still uncommitted on setup-auth-expenses.
-- User creates Google OAuth client (step a), then auth.ts (step c).
+- Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
+- Then protect /home and /expenses, and show a clear message when sign-up is refused.
 
 ## Phases
 
-- [ ] 1. Setup, login, database, manual add/edit/delete (in progress, database step done, auth next)
+- [ ] 1. Setup, login, database, manual add/edit/delete (in progress, Google sign-in worked, manual add/edit/delete not confirmed)
 - [ ] 2. Expense list with search, monthly and category summary
 - [ ] 3. Demo mode with made-up data
 - [ ] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`)
@@ -63,6 +71,10 @@
 - 2026-12-28: Slip images are read in memory, never stored or logged; only signed-in users upload.
 - 2026-12-28: API key is server-only; file type and size checks and per-user limits apply.
 - 2026-12-28: Demo mode never calls the Claude API.
+- 2026-12-28: Deleting a user deletes their expenses; their categories are kept.
+- 2026-12-28: Only allowlisted emails can create accounts; visitors use demo mode.
+- 2026-12-28: Signed-in visitors see landing info, plus links to /home; sign-in and demo hidden.
+- 2026-12-28: Sign-out is in a shared account menu on every app and landing header.
 - ~~2026-12-28: No in-app slip AI; each user's own Claude plan reads slips via connector.~~ Superseded 2026-12-28.
 - ~~2026-12-28: App makes no AI calls and needs no AI API key; in-app upload stays under Later.~~ Superseded 2026-12-28.
 - ~~2026-12-28: Phase 4 auth uses better-auth MCP plugin so Claude signs in via Google.~~ Superseded 2026-12-28.
@@ -92,3 +104,12 @@
 - 2026-12-28: Step 3 pre-steps done; auth env keys listed in .env.example, uncommitted.
 - 2026-12-28: Plan reversed: connector dropped; web app reads slips with Claude Haiku 5.5 API.
 - 2026-12-28: Landing page rewritten for slip upload, Haiku 5.5, security; not user-confirmed.
+- 2026-12-28: auth.ts written with better-auth and Google sign-in; typechecks; not run yet.
+- 2026-12-28: Review found no security bugs; open sign-up gap flagged, fix pending your decision.
+- 2026-12-28: better-auth tables added; migration 0002 applied; typecheck and lint pass; not run yet.
+- 2026-12-28: Sign-up allowlist added to auth; typecheck and lint pass; not run yet.
+- 2026-12-28: Auth route and Google button wired; typecheck, lint, build pass; sign-in not tried.
+- 2026-12-28: Landing hides sign-in and demo when signed in; session helper added; not user-confirmed.
+- 2026-12-28: Signed-in landing adds Open app link and /home button; not user-confirmed.
+- 2026-12-28: Google sign-in worked; database shows one user and active sessions.
+- 2026-12-28: Sign-out added via shared account menu on app and landing headers; not user-confirmed.

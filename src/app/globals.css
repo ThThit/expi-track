@@ -226,6 +226,57 @@ button {
   transform: scale(0.97);
 }
 
+/* Account menu: grows from its top-right corner, under the avatar. Exits a little faster. */
+.menu-anchor {
+  anchor-name: --account-menu;
+}
+.menu-pop {
+  /* Fallback: top right of the screen, under the header. */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  top: calc(env(safe-area-inset-top, 0px) + 4.25rem);
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+}
+/* Where anchors work (iOS 26 Safari, Chrome): right under the avatar, right edges lined up. */
+@supports (position-anchor: --a) {
+  .menu-pop {
+    position-anchor: --account-menu;
+    top: calc(anchor(bottom) + 8px);
+    right: anchor(right);
+  }
+}
+.menu-pop:popover-open {
+  opacity: 1;
+  transform: none;
+  transition-duration: 180ms;
+}
+@starting-style {
+  .menu-pop:popover-open {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-pop,
+  .menu-pop:popover-open {
+    transform: none;
+  }
+  @starting-style {
+    .menu-pop:popover-open {
+      transform: none;
+    }
+  }
+}
+
 /* Call-to-action arrows slide forward on hover, on a mouse only (touch fires false hovers). */
 .cta-arrow {
   transition: transform 200ms var(--ease-out);
