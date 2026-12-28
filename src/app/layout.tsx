@@ -23,7 +23,7 @@ const notoSansThai = Noto_Sans_Thai({
 export const metadata: Metadata = {
   title: "Expi Track: expenses from your bank slips",
   description:
-    "Send a Thai bank payment slip to Claude. It reads the slip, checks the details with you, and saves the expense. See monthly totals on any device.",
+    "Upload a Thai bank payment slip. Claude reads it, you check the details, and the app saves the expense. See monthly totals on any device.",
 };
 
 export const viewport: Viewport = {

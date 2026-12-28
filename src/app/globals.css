@@ -210,7 +210,7 @@ button {
   }
 }
 
-/* One-time entrance for the hero and the chat preview. Delay is set per element. */
+/* One-time entrance for the hero and the app preview. Delay is set per element. */
 .enter {
   animation: rise 400ms var(--ease-out) both;
 }
@@ -238,7 +238,7 @@ button {
 }
 
 /*
- * The invitation on "Try the demo": from just after the chat preview says "Saved"
+ * The invitation on "Try the demo": from just after the app preview shows "Saved"
  * (about 1.8s), a ring pings out and the arrow nudges, then rests, every 3.2s. It keeps
  * going, so the hero's pause button stops it too (data-motion="paused" on the hero).
  */
@@ -333,8 +333,8 @@ button {
 }
 
 /*
- * The chat preview's island: a small pill that expands into a "Saved to Food" live
- * activity just after the chat says "Saved" (about 1.8s). clip-path reveals it without
+ * The app preview's island: a small pill that expands into a "Saved to Food" live
+ * activity just after the Save button appears (about 1.8s). clip-path reveals it without
  * animating width, then the text fades in once the pill has opened.
  */
 .island-shape {

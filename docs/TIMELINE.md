@@ -2,14 +2,18 @@
 
 ## Now
 
+- Plan changed: personal app, slips uploaded in web app, read by Claude Haiku 5.5 API.
+- Claude chat connector dropped; auth is Google sign-in for the website only.
+- Slip-upload plan not confirmed working; no code yet.
 - Step 2 database done: migrations 0000 and 0001 applied, confirmed by you.
 - Step 2 files still uncommitted on setup-auth-expenses.
 - Structure change (app, features, shared) uncommitted on setup-auth-expenses.
-- Landing page iPhone 17 mobile pass done; awaiting your real-iPhone check.
+- Landing page rewritten for slip-upload plan; awaiting your real-iPhone check.
 - Sign-in and sign-up pages built as UI only; not yet reviewed by you.
 - Home shows spending summary; expense list moved to /expenses; not yet reviewed by you.
 - Home charts reworked: single-hue daily columns, validated category colours; not reviewed by you.
 - Appearance toggle added: System default, Light, Dark; uncommitted, awaiting your iPhone check.
+- Step 3 pre-steps done: auth branch has dark-mode commit; .env.example lists auth keys, uncommitted.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
@@ -19,15 +23,15 @@
 - Review sign-in, sign-up, home and expenses pages, then commit them.
 - Review reworked home charts, then commit them.
 - Commit the structure change and any step 2 files still uncommitted on setup-auth-expenses.
-- Step 3: better-auth with Google sign-in via Drizzle adapter; check current docs first.
+- User creates Google OAuth client (step a), then auth.ts (step c).
 
 ## Phases
 
 - [ ] 1. Setup, login, database, manual add/edit/delete (in progress, database step done, auth next)
 - [ ] 2. Expense list with search, monthly and category summary
 - [ ] 3. Demo mode with made-up data
-- [ ] 4. MCP server: read-only tools, write tools, then OAuth
-- [ ] 5. Deploy, connect to Claude, test with made-up slips
+- [ ] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`)
+- [ ] 5. Deploy and test with made-up slips (branch `deploy`)
 - [ ] 6. Tests, README with screenshots, diagram, demo link
 
 ## Decisions
@@ -35,7 +39,7 @@
 - 2026-12-27: Database is PostgreSQL with Drizzle ORM, replacing MongoDB with Mongoose.
 - 2026-12-27: Amounts are integer satang with CHECK > 0; paidAt is timestamptz in UTC.
 - 2026-12-27: refId is unique per user; no partial index needed.
-- 2026-12-27: Branches named for the phase's purpose: setup-auth-expenses, expense-list-summary, demo-mode, mcp-server, deploy-connector, tests-docs.
+- 2026-12-28: Branches named for phase purpose: setup-auth-expenses, expense-list-summary, demo-mode, slip-upload, deploy, tests-docs. Replaces mcp-server and deploy-connector.
 - 2026-12-27: App never stores slip images, only extracted fields. Now in CLAUDE.md Security section.
 - 2026-12-27: Dev Postgres uses host port 5433, since 5432 is taken by another project.
 - 2026-12-27: Use one .env file, not .env.local; gitignored, and tools read it by default.
@@ -53,6 +57,16 @@
 - 2026-12-27: Dark mode follows phone by default; Appearance toggle overrides it (System, Light, Dark).
 - 2026-12-27: Appearance choice saved in browser localStorage, not database; colours come from CSS tokens.
 - 2026-12-27: Dark pages are near-black with lighter raised cards; category colours have separate dark steps.
+- 2026-12-28: App is for personal use; slips are uploaded in the web app, not Claude chat.
+- 2026-12-28: Claude Haiku 5.5 reads slips through the Claude API; about ฿0.02 per slip.
+- 2026-12-28: Claude chat connector, MCP tools and Claude OAuth dropped; Google sign-in only.
+- 2026-12-28: Slip images are read in memory, never stored or logged; only signed-in users upload.
+- 2026-12-28: API key is server-only; file type and size checks and per-user limits apply.
+- 2026-12-28: Demo mode never calls the Claude API.
+- ~~2026-12-28: No in-app slip AI; each user's own Claude plan reads slips via connector.~~ Superseded 2026-12-28.
+- ~~2026-12-28: App makes no AI calls and needs no AI API key; in-app upload stays under Later.~~ Superseded 2026-12-28.
+- ~~2026-12-28: Phase 4 auth uses better-auth MCP plugin so Claude signs in via Google.~~ Superseded 2026-12-28.
+- ~~2026-12-28: Sign-in page must return users to the OAuth flow.~~ Superseded 2026-12-28.
 
 ## Log
 
@@ -74,3 +88,7 @@
 - 2026-12-27: Home charts reworked for readability and colourblind safety; not user-confirmed.
 - 2026-12-27: Dark mode added across all screens via CSS tokens; not user-confirmed.
 - 2026-12-27: Appearance toggle added to all headers; no white flash, status bar matches; not user-confirmed.
+- 2026-12-28: Confirmed no in-app AI; users connect their own Claude through the connector.
+- 2026-12-28: Step 3 pre-steps done; auth env keys listed in .env.example, uncommitted.
+- 2026-12-28: Plan reversed: connector dropped; web app reads slips with Claude Haiku 5.5 API.
+- 2026-12-28: Landing page rewritten for slip upload, Haiku 5.5, security; not user-confirmed.

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const promises = [
-  "Claude asks before it saves anything",
+  "Nothing is saved until you confirm",
   "Slip images are never stored",
   "No account names or numbers kept",
 ] as const;
@@ -17,7 +17,7 @@ export default function SignUpPage() {
     <AuthCard
       eyebrow="Get started"
       title="Create your account"
-      description="One tap with Google, no password to make. Then connect Claude and send your first slip."
+      description="One tap with Google, no password to make. Then upload your first slip."
       footer={
         <>
           Already have an account?{" "}

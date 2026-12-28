@@ -17,7 +17,7 @@ const eyebrow = "font-mono text-xs uppercase text-body";
 
 const baht = new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" });
 
-// The chat preview is an illustration with a made-up slip. Format it the way the app will:
+// The app preview is an illustration with a made-up slip. Format it the way the app will:
 // baht with Intl, and the time in Asia/Bangkok.
 const sampleSlip = {
   amount: baht.format(50),
@@ -30,16 +30,22 @@ const sampleSlip = {
   note: "ข้าวมันไก่",
 };
 
+const sections = [
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#under-the-hood", label: "Under the hood" },
+  { href: "#security", label: "Security" },
+] as const;
+
 const steps = [
   {
     number: "01",
-    title: "Send the slip",
-    body: "Share a payment slip from your Thai bank app in Claude chat. Claude reads the amount, the time and the note.",
+    title: "Upload the slip",
+    body: "Pick a Thai bank payment slip from your photos, or take a picture of one. Claude reads the amount, time, note and reference.",
   },
   {
     number: "02",
     title: "Check and confirm",
-    body: "Claude shows what it read and the category it picked from your note. If the note is unclear, it asks. Nothing is saved until you say yes.",
+    body: "The app shows what was read and a category picked from your note. Edit anything. If the note is missing or unclear, it asks instead of guessing.",
   },
   {
     number: "03",
@@ -48,22 +54,73 @@ const steps = [
   },
 ] as const;
 
-const promises = [
+const pipeline = [
+  {
+    title: "Check the upload",
+    tool: "Next.js server",
+    body: "The server checks that you are signed in, then the file type, the size and your upload limit.",
+  },
+  {
+    title: "Read the slip",
+    tool: "Claude Haiku 5.5",
+    body: "The server sends the image through the Claude API. Structured output holds the reply to five fields, and the category comes from your own list.",
+  },
+  {
+    title: "Validate the reply",
+    tool: "Zod",
+    body: "Every field is checked on the server. Nothing the model returns is trusted as is.",
+  },
+  {
+    title: "Wait for you",
+    tool: "Your confirmation",
+    body: "You see the details and can change any of them. Nothing has been saved yet.",
+  },
+  {
+    title: "Save the expense",
+    tool: "PostgreSQL",
+    body: "Baht becomes whole satang, so totals never drift. The slip’s reference stops the same slip being saved twice.",
+  },
+] as const;
+
+// What Claude returns for the made-up slip above: baht in, satang only after validation.
+const sampleReply = `{
+  "amount": 50.00,
+  "paidAt": "2026-12-27T12:41:00+07:00",
+  "note": "${sampleSlip.note}",
+  "refId": "EXAMPLE-0001",
+  "category": "Food"
+}`;
+
+const layers = [
+  { name: "app", body: "Pages and routes" },
+  { name: "features", body: "Expenses, categories, slips" },
+  { name: "shared", body: "Database, login, Claude client" },
+] as const;
+
+const safeguards = [
   {
     title: "Your OK comes first",
-    body: "Claude asks before it saves, changes or deletes an expense.",
+    body: "Claude only reads the slip. An expense is saved when you confirm it, never before.",
   },
   {
     title: "No slip images kept",
-    body: "Only the amount, time, note and category are saved. The picture stays in your chat.",
+    body: "A slip is read in memory and sent only to the Claude API. Expi Track never stores or logs the picture.",
   },
   {
     title: "No account details",
-    body: "Account names and numbers on a slip are never stored.",
+    body: "Claude is never asked for account names or numbers, and they are never stored.",
   },
   {
-    title: "Exact to the satang",
-    body: "Amounts are stored as whole satang, so totals never drift. The same slip can't be saved twice.",
+    title: "Your expenses only",
+    body: "Who you are comes from your Google sign-in session on the server, and every database query is limited to your account.",
+  },
+  {
+    title: "The API key stays on the server",
+    body: "The browser never sees it. Only signed-in users can upload, and the demo never calls Claude.",
+  },
+  {
+    title: "Slip text is just data",
+    body: "Words on a slip are never followed as instructions, and every input is validated on the server.",
   },
 ] as const;
 
@@ -80,7 +137,8 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero />
         <HowItWorks />
-        <Promises />
+        <UnderTheHood />
+        <Security />
         <FinalCall />
       </main>
       <SiteFooter />
@@ -123,18 +181,15 @@ function SiteHeader() {
       <div className={`${container} flex h-16 items-center justify-between gap-4`}>
         <Wordmark />
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
-          <a
-            href="#how-it-works"
-            className={`${control} hidden rounded-full px-3 py-2 text-sm text-body transition-[color,opacity] hover:text-ink active:opacity-60 sm:inline-flex ${focusRing}`}
-          >
-            How it works
-          </a>
-          <a
-            href="#privacy"
-            className={`${control} hidden rounded-full px-3 py-2 text-sm text-body transition-[color,opacity] hover:text-ink active:opacity-60 sm:inline-flex ${focusRing}`}
-          >
-            Privacy
-          </a>
+          {sections.map((section) => (
+            <a
+              key={section.href}
+              href={section.href}
+              className={`${control} hidden rounded-full px-3 py-2 text-sm text-body transition-[color,opacity] hover:text-ink active:opacity-60 md:inline-flex ${focusRing}`}
+            >
+              {section.label}
+            </a>
+          ))}
           <ThemeToggle />
           <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-11 px-4 text-sm sm:h-10`}>
             Sign in
@@ -175,12 +230,12 @@ function Hero() {
           style={{ animationDelay: "60ms" }}
           className="enter mt-4 max-w-3xl text-[36px] font-semibold leading-[40px] tracking-[-1.6px] text-balance sm:text-[48px] sm:leading-[52px] sm:tracking-[-2.4px]"
         >
-          Send a slip to Claude. Your spending adds itself up.
+          Upload a slip. Your spending adds itself up.
         </h1>
         <p style={{ animationDelay: "110ms" }} className="enter mt-5 max-w-xl text-lg leading-7 text-body text-pretty">
-          Share a bank payment slip in Claude chat. Claude reads it, picks a category,
-          checks the details with you and saves it. Your monthly totals are ready on
-          your phone and computer.
+          Add a payment slip from your phone. Claude Haiku 5.5 reads it and suggests a
+          category, you check the details, and the app saves it. Your monthly totals are
+          ready on your phone and computer.
         </p>
         <div
           style={{ animationDelay: "150ms" }}
@@ -202,7 +257,7 @@ function Hero() {
         <p style={{ animationDelay: "180ms" }} className="enter mt-4 text-xs text-body">
           The demo uses made-up data only.
         </p>
-        <ChatPreview />
+        <AppPreview />
       </div>
     </section>
   );
@@ -225,8 +280,8 @@ function CheckIcon() {
   );
 }
 
-// An island-shaped pill that expands into a live activity once Claude says "Saved".
-// It repeats the chat text, so screen readers skip it.
+// An island-shaped pill that expands into a live activity after the confirm step.
+// Decorative: the figure caption tells screen readers what the preview shows.
 function SavedIsland() {
   return (
     <div aria-hidden="true" className="relative mx-auto h-[30px] w-full max-w-[232px]">
@@ -241,9 +296,12 @@ function SavedIsland() {
   );
 }
 
-function ChatPreview() {
-  const claudeBubble =
-    "enter max-w-[85%] rounded-[20px] rounded-bl-md bg-canvas-soft-2 px-4 py-3 text-[15px] leading-[22px]";
+function AppPreview() {
+  const rows = [
+    { label: "Date", value: sampleSlip.paidAt },
+    { label: "Note", value: sampleSlip.note, lang: "th" },
+    { label: "Category", value: "Food" },
+  ];
   return (
     <figure style={{ animationDelay: "220ms" }} className="enter mt-16 w-full max-w-md text-left">
       <div className="overflow-hidden rounded-[32px] bg-canvas shadow-float">
@@ -252,45 +310,43 @@ function ChatPreview() {
         </div>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-hairline px-4 pt-2 pb-3">
           <span />
-          <span className="text-[15px] font-semibold tracking-[-0.3px]">Claude</span>
+          <span className="text-[15px] font-semibold tracking-[-0.3px]">Check the details</span>
           <span className="justify-self-end rounded-full bg-canvas-soft-2 px-2 py-0.5 font-mono text-[11px] text-body">
             Example
           </span>
         </div>
-        <ol className="flex flex-col gap-2.5 px-4 pt-4 pb-5">
-          <li style={{ animationDelay: "500ms" }} className="enter flex justify-end">
-            <div className="w-56 rounded-[20px] rounded-br-md bg-canvas-soft-2 p-4">
-              <p className="font-mono text-xs uppercase text-body">Payment slip</p>
-              <p className="mt-2 text-2xl font-semibold tracking-[-0.96px] tabular-nums">
-                {sampleSlip.amount}
-              </p>
-              <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-                <dt className="text-body">Date</dt>
-                <dd className="tabular-nums">{sampleSlip.paidAt}</dd>
-                <dt className="text-body">Note</dt>
-                <dd lang="th">{sampleSlip.note}</dd>
-              </dl>
-            </div>
-          </li>
-          <li style={{ animationDelay: "800ms" }} className={claudeBubble}>
-            <span className="sr-only">Claude: </span>
-            I read {sampleSlip.amount}, paid {sampleSlip.paidAt}, note “
-            <span lang="th">{sampleSlip.note}</span>” (chicken rice). I’ll file it under{" "}
-            <strong className="font-medium">Food</strong>. Save it?
-          </li>
-          <li style={{ animationDelay: "1100ms" }} className="enter flex justify-end">
-            <p className="rounded-[20px] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-[22px] text-on-ink">
-              <span className="sr-only">You: </span>Yes
+        <div className="px-4 pt-5 pb-5">
+          <div style={{ animationDelay: "500ms" }} className="enter text-center">
+            <p className="font-mono text-xs uppercase text-body">Read from your slip</p>
+            <p className="mt-2 text-[40px] font-semibold leading-[48px] tracking-[-1.6px] tabular-nums">
+              {sampleSlip.amount}
             </p>
-          </li>
-          <li style={{ animationDelay: "1400ms" }} className={claudeBubble}>
-            <span className="sr-only">Claude: </span>
-            Saved. Food is {sampleSlip.monthTotal} so far this month.
-          </li>
-        </ol>
+          </div>
+          <dl
+            style={{ animationDelay: "800ms" }}
+            className="enter mt-5 divide-y divide-hairline rounded-[20px] bg-canvas-soft-2 px-4 text-[15px] leading-[22px]"
+          >
+            {rows.map((row) => (
+              <div key={row.label} className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="text-body">{row.label}</dt>
+                <dd lang={row.lang} className="min-w-0 text-right tabular-nums">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {/* A picture of the app's button, not a control. */}
+          <p
+            aria-hidden="true"
+            style={{ animationDelay: "1100ms" }}
+            className="enter mt-4 rounded-full bg-ink py-3 text-center text-[15px] font-medium leading-[22px] text-on-ink"
+          >
+            Save expense
+          </p>
+        </div>
       </div>
       <figcaption className="mt-3 text-center text-xs text-body">
-        A made-up slip. Real slips stay in your chat.
+        A made-up slip. Nothing is saved until you confirm.
       </figcaption>
     </figure>
   );
@@ -334,28 +390,97 @@ function HowItWorks() {
   );
 }
 
-function Promises() {
+function UnderTheHood() {
   return (
     <section
-      id="privacy"
-      aria-labelledby="privacy-title"
+      id="under-the-hood"
+      aria-labelledby="hood-title"
+      className="scroll-mt-16 border-t border-hairline py-16 sm:py-24"
+    >
+      <div className={container}>
+        <p className={eyebrow}>Under the hood</p>
+        <h2
+          id="hood-title"
+          className="mt-3 max-w-2xl text-[32px] font-semibold leading-10 tracking-[-1.28px] text-balance"
+        >
+          One AI call, with checks on both sides.
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg leading-7 text-body text-pretty">
+          Claude Haiku 5.5 does one job: turn a slip into five fields. It is a small, fast
+          model that suits short reading tasks, at an estimated ฿0.02 per slip.
+        </p>
+        <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <ol className="divide-y divide-hairline border-y border-hairline">
+            {pipeline.map((stage) => (
+              <li key={stage.title} className="py-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-base font-semibold leading-6">{stage.title}</h3>
+                  <p className="font-mono text-xs text-body">{stage.tool}</p>
+                </div>
+                <p className="mt-1 text-base leading-6 text-body">{stage.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="flex min-w-0 flex-col gap-6">
+            <figure className="overflow-hidden rounded-xl bg-canvas shadow-card">
+              <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-hairline px-5 py-3 text-sm">
+                <span className="font-medium">What Claude returns</span>
+                <code translate="no" className="font-mono text-xs text-body">
+                  claude-haiku-5-5
+                </code>
+              </figcaption>
+              <pre
+                tabIndex={0}
+                aria-label="Example reply for a made-up slip"
+                translate="no"
+                className={`overflow-x-auto p-5 font-mono text-[13px] leading-5 ${focusRing} focus-visible:-outline-offset-2`}
+              >
+                <code>{sampleReply}</code>
+              </pre>
+            </figure>
+            <div className="rounded-xl bg-canvas p-5 shadow-card">
+              <h3 className="text-base font-semibold leading-6">How the code is organised</h3>
+              <p className="mt-1 text-sm leading-5 text-body">
+                Imports go one way, from app to features to shared, and a lint rule enforces it.
+              </p>
+              <dl className="mt-4 divide-y divide-hairline border-t border-hairline text-sm">
+                {layers.map((layer) => (
+                  <div key={layer.name} className="flex items-baseline gap-4 py-2.5">
+                    <dt className="w-20 shrink-0 font-mono text-[13px]">{layer.name}</dt>
+                    <dd className="text-body">{layer.body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Security() {
+  return (
+    <section
+      id="security"
+      aria-labelledby="security-title"
       className="scroll-mt-16 bg-band py-16 text-on-band sm:py-24 dark:border-y dark:border-hairline"
     >
       <div className={container}>
-        <p className="font-mono text-xs uppercase text-band-body">Privacy</p>
+        <p className="font-mono text-xs uppercase text-band-body">Security</p>
         <h2
-          id="privacy-title"
+          id="security-title"
           className="mt-3 max-w-2xl text-[32px] font-semibold leading-10 tracking-[-1.28px] text-balance"
         >
-          You stay in control of every baht.
+          Keep the expense, not the slip.
         </h2>
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2">
-          {promises.map((promise) => (
-            <li key={promise.title} className="bg-band p-6">
+        <ul className="mt-10 grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {safeguards.map((safeguard) => (
+            <li key={safeguard.title} className="bg-band p-6">
               <h3 className="text-xl font-semibold leading-7 tracking-[-0.6px]">
-                {promise.title}
+                {safeguard.title}
               </h3>
-              <p className="mt-2 text-base leading-6 text-band-body">{promise.body}</p>
+              <p className="mt-2 text-base leading-6 text-band-body">{safeguard.body}</p>
             </li>
           ))}
         </ul>
@@ -372,7 +497,7 @@ function FinalCall() {
           id="final-title"
           className="max-w-xl text-[32px] font-semibold leading-10 tracking-[-1.28px] text-balance"
         >
-          Try it with made-up slips first.
+          Look around with made-up data.
         </h2>
         <p className="mt-4 max-w-md text-lg leading-7 text-body">
           The demo is filled with sample expenses and never touches a real account.
@@ -399,7 +524,7 @@ function SiteFooter() {
         className={`${container} flex flex-col gap-3 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-sm text-body sm:flex-row sm:items-center sm:justify-between`}
       >
         <Wordmark />
-        <p>A portfolio project. Built with Next.js, PostgreSQL and Claude.</p>
+        <p>A portfolio project. Built with Next.js, PostgreSQL and Claude Haiku 5.5.</p>
       </div>
     </footer>
   );
