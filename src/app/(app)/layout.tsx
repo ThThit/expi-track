@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { HeaderNav, TabBar } from "@/app/(app)/_components/app-nav";
+import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
@@ -19,24 +20,27 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             Expi Track
           </Link>
           <HeaderNav />
-          {/* UI only: adding by hand arrives in phase 1, step 6. */}
-          <button
-            type="button"
-            aria-label="Add expense"
-            className={`press inline-flex size-11 select-none items-center justify-center rounded-full bg-ink text-white hover:bg-[#383838] ${focusRing}`}
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              className="size-4"
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            {/* UI only: adding by hand arrives in phase 1, step 6. */}
+            <button
+              type="button"
+              aria-label="Add expense"
+              className={`press inline-flex size-11 select-none items-center justify-center rounded-full bg-ink text-on-ink hover:bg-ink-hover ${focusRing}`}
             >
-              <path d="M8 3v10M3 8h10" />
-            </svg>
-          </button>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                className="size-4"
+              >
+                <path d="M8 3v10M3 8h10" />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
       {children}

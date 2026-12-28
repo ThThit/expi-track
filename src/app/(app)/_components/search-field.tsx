@@ -17,8 +17,11 @@ export function SearchField() {
         <circle cx="7" cy="7" r="4.5" />
         <path d="m10.5 10.5 3 3" />
       </svg>
-      {/* 16px text stops iPhone Safari from zooming in when the field gets focus. */}
+      {/* 16px text stops iPhone Safari from zooming in when the field gets focus.
+          Browser autofill adds attributes such as __gcruniqueid before React loads; only this
+          element's attribute differences are ignored, its children are still checked. */}
       <input
+        suppressHydrationWarning
         id="expense-search"
         type="search"
         enterKeyHint="search"

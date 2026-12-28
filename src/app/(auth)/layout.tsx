@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 // Sign-in and sign-up share this frame. The (auth) group keeps the URLs as /sign-in and /sign-up.
 export default function AuthLayout({ children }: { children: ReactNode }) {
@@ -8,14 +9,14 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       {/* A faint wash of the landing page's mesh, so the two pages feel related. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] opacity-25 blur-3xl"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] opacity-25 blur-3xl dark:opacity-15"
         style={{
           background:
             "radial-gradient(closest-side at 30% 40%, #00dfd8, transparent), radial-gradient(closest-side at 70% 35%, #7928ca, transparent)",
         }}
       />
       <header className="pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex h-14 w-full max-w-md items-center pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
+        <div className="mx-auto flex h-14 w-full max-w-md items-center justify-between pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
           <Link
             href="/"
             translate="no"
@@ -35,6 +36,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             </svg>
             Expi Track
           </Link>
+          <ThemeToggle />
         </div>
       </header>
       <main

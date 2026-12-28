@@ -31,12 +31,12 @@ export default function SignUpPage() {
       }
     >
       {/* An iOS-style grouped list of what the app promises. */}
-      <ul className="mt-6 divide-y divide-hairline overflow-hidden rounded-2xl bg-canvas-soft text-sm">
+      <ul className="mt-6 divide-y divide-hairline overflow-hidden rounded-2xl bg-canvas-soft text-sm dark:bg-canvas-soft-2">
         {promises.map((promise) => (
           <li key={promise} className="flex items-center gap-3 px-4 py-3">
             <span
               aria-hidden="true"
-              className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-white"
+              className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-on-ink"
             >
               <svg
                 viewBox="0 0 16 16"

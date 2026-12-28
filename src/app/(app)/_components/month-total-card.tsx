@@ -24,7 +24,7 @@ export function MonthTotalCard({ total, count, daily, today, monthShort, previou
       {/* The landing page's mesh, small and faint: this card is the app's hero. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-16 -z-10 h-56 w-72 opacity-30 blur-3xl"
+        className="pointer-events-none absolute -top-24 -right-16 -z-10 h-56 w-72 opacity-30 blur-3xl dark:opacity-20"
         style={{
           background:
             "radial-gradient(closest-side at 30% 50%, #00dfd8, transparent), radial-gradient(closest-side at 70% 50%, #7928ca, transparent)",
@@ -40,8 +40,8 @@ export function MonthTotalCard({ total, count, daily, today, monthShort, previou
       <p
         style={
           difference > 0
-            ? { backgroundColor: "#f7d4d6", color: "#c50000" }
-            : { backgroundColor: "#e5f6e8", color: "#297a3a" }
+            ? { backgroundColor: "var(--bad-bg)", color: "var(--bad-fg)" }
+            : { backgroundColor: "var(--good-bg)", color: "var(--good-fg)" }
         }
         className="mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium tabular-nums"
       >

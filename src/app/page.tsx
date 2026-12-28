@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DotField } from "@/app/_components/dot-field";
+import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 // Routes built later: /sign-in in phase 1 step 3, /demo in phase 3.
 const SIGN_IN_HREF = "/sign-in";
@@ -8,7 +9,7 @@ const DEMO_HREF = "/demo";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 const control = "select-none [-webkit-touch-callout:none]";
-const pillPrimary = `${control} inline-flex items-center justify-center rounded-full bg-ink font-medium text-white press hover:bg-[#383838] ${focusRing}`;
+const pillPrimary = `${control} inline-flex items-center justify-center rounded-full bg-ink font-medium text-on-ink press hover:bg-ink-hover ${focusRing}`;
 const pillSecondary = `${control} inline-flex items-center justify-center rounded-full bg-canvas font-medium text-ink shadow-card press hover:bg-canvas-soft-2 ${focusRing}`;
 const container =
   "mx-auto w-full max-w-[1200px] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]";
@@ -71,7 +72,7 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className={`sr-only rounded-full bg-ink px-4 py-2 text-sm text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 ${focusRing}`}
+        className={`sr-only rounded-full bg-ink px-4 py-2 text-sm text-on-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 ${focusRing}`}
       >
         Skip to content
       </a>
@@ -134,6 +135,7 @@ function SiteHeader() {
           >
             Privacy
           </a>
+          <ThemeToggle />
           <Link href={SIGN_IN_HREF} className={`${pillPrimary} h-11 px-4 text-sm sm:h-10`}>
             Sign in
           </Link>
@@ -150,7 +152,7 @@ function MeshGradient() {
       className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden"
     >
       <div
-        className="absolute left-1/2 top-[-120px] h-[520px] w-[1100px] -translate-x-1/2 opacity-40 blur-3xl"
+        className="absolute left-1/2 top-[-120px] h-[520px] w-[1100px] -translate-x-1/2 opacity-40 blur-3xl dark:opacity-25"
         style={{
           background:
             "radial-gradient(closest-side at 20% 55%, #007cf0, transparent), radial-gradient(closest-side at 38% 40%, #00dfd8, transparent), radial-gradient(closest-side at 58% 50%, #7928ca, transparent), radial-gradient(closest-side at 72% 38%, #ff0080, transparent), radial-gradient(closest-side at 86% 58%, #f9cb28, transparent)",
@@ -228,7 +230,7 @@ function CheckIcon() {
 function SavedIsland() {
   return (
     <div aria-hidden="true" className="relative mx-auto h-[30px] w-full max-w-[232px]">
-      <div className="island-shape absolute inset-0 flex items-center justify-between rounded-full bg-ink px-3.5 text-[12px] font-medium text-white">
+      <div className="island-shape absolute inset-0 flex items-center justify-between rounded-full bg-black px-3.5 text-[12px] font-medium text-white">
         <span className="island-content flex items-center gap-1.5">
           <CheckIcon />
           Saved to Food
@@ -277,7 +279,7 @@ function ChatPreview() {
             <strong className="font-medium">Food</strong>. Save it?
           </li>
           <li style={{ animationDelay: "1100ms" }} className="enter flex justify-end">
-            <p className="rounded-[20px] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-[22px] text-white">
+            <p className="rounded-[20px] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-[22px] text-on-ink">
               <span className="sr-only">You: </span>Yes
             </p>
           </li>
@@ -315,7 +317,7 @@ function HowItWorks() {
               key={step.number}
               className="flex gap-4 p-5 sm:block sm:rounded-lg sm:bg-canvas sm:p-6 sm:shadow-card"
             >
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-ink font-mono text-xs text-white sm:size-auto sm:rounded-none sm:bg-transparent sm:text-body">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-ink font-mono text-xs text-on-ink sm:size-auto sm:rounded-none sm:bg-transparent sm:text-body">
                 {step.number}
               </span>
               <div className="min-w-0">
@@ -337,10 +339,10 @@ function Promises() {
     <section
       id="privacy"
       aria-labelledby="privacy-title"
-      className="scroll-mt-16 bg-ink py-16 text-white sm:py-24"
+      className="scroll-mt-16 bg-band py-16 text-on-band sm:py-24 dark:border-y dark:border-hairline"
     >
       <div className={container}>
-        <p className="font-mono text-xs uppercase text-hairline-strong">Privacy</p>
+        <p className="font-mono text-xs uppercase text-band-body">Privacy</p>
         <h2
           id="privacy-title"
           className="mt-3 max-w-2xl text-[32px] font-semibold leading-10 tracking-[-1.28px] text-balance"
@@ -349,11 +351,11 @@ function Promises() {
         </h2>
         <ul className="mt-10 grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2">
           {promises.map((promise) => (
-            <li key={promise.title} className="bg-ink p-6">
+            <li key={promise.title} className="bg-band p-6">
               <h3 className="text-xl font-semibold leading-7 tracking-[-0.6px]">
                 {promise.title}
               </h3>
-              <p className="mt-2 text-base leading-6 text-hairline-strong">{promise.body}</p>
+              <p className="mt-2 text-base leading-6 text-band-body">{promise.body}</p>
             </li>
           ))}
         </ul>
