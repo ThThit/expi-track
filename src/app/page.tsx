@@ -549,7 +549,26 @@ function SiteFooter() {
         className={`${container} flex flex-col gap-3 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-sm text-body sm:flex-row sm:items-center sm:justify-between`}
       >
         <Wordmark />
-        <p>A portfolio project. Built with Next.js, PostgreSQL and Claude Haiku 5.5.</p>
+        <p>
+          Made by{" "}
+          <a
+            href="https://github.com/ThThit"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`rounded-sm font-medium text-ink underline-offset-4 transition-opacity hover:underline active:opacity-60 ${focusRing}`}
+          >
+            @ThThit
+          </a>
+          {" · "}
+          <a
+            href="https://github.com/ThThit/expi-track"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`rounded-sm underline-offset-4 transition-opacity hover:underline active:opacity-60 ${focusRing}`}
+          >
+            Source on GitHub
+          </a>
+        </p>
       </div>
     </footer>
   );
