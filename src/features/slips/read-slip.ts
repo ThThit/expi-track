@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { getClaude, SLIP_MODEL } from "@/lib/claude";
 import { isDemoUser } from "@/lib/demo";
+import { normalizeRefId } from "@/utils/ref-id";
 import type { SlipImage } from "./slip-file";
 import type { SlipDraft, SlipReadResult } from "./slip-result";
 
@@ -30,7 +31,7 @@ Fields:
 - is_slip: true only if the image is a payment or transfer slip or receipt for a completed payment. If false, set every other field to null.
 - amount_baht: the amount paid, digits with an optional dot and two decimals, for example "1250.00". Not a fee, not a balance. Null if you can't read it clearly.
 - paid_at: the payment's date and time as printed, Bangkok time, "YYYY-MM-DDTHH:mm". Thai slips often use Buddhist Era years: subtract 543 (2569 is 2026). Thai month abbreviations: ม.ค. Jan, ก.พ. Feb, มี.ค. Mar, เม.ย. Apr, พ.ค. May, มิ.ย. Jun, ก.ค. Jul, ส.ค. Aug, ก.ย. Sep, ต.ค. Oct, พ.ย. Nov, ธ.ค. Dec. Null if the date or time is unclear.
-- note: the memo the payer wrote on the slip (labels like "บันทึกช่วยจำ", "Note", "Memo"), as a short English phrase; translate it if it is in Thai. Null if the slip has no memo or it is unreadable. Never make up a note, and never use the receiver's name as the note.
+- note: the memo the payer wrote on the slip (labels like "บันทึกช่วยจำ", "Note", "Memo"), as a short English phrase; translate it if it is in Thai. Use the name an English menu or bill would use, in natural English word order, not a word-by-word translation: ข้าวมันไก่ is "Chicken rice", ค่าไฟ is "Electricity bill", ค่าห้อง is "Room rent". Null if the slip has no memo or it is unreadable. Never make up a note, and never use the receiver's name as the note.
 - ref_id: the transaction reference number (labels like "เลขที่รายการ", "รหัสอ้างอิง", "Ref No.", "Transaction ID"), exactly as printed with spaces removed. Null if there is none.
 - category: one category from the given list.
   - Use the note first.
@@ -97,12 +98,8 @@ const answerSchema = z.object({
     .refine((v) => !LOOKS_LIKE_ACCOUNT_NUMBER.test(v))
     .nullable()
     .catch(null),
-  ref_id: z
-    .string()
-    .transform((v) => v.replace(/\s+/g, ""))
-    .pipe(z.string().regex(/^[A-Za-z0-9-]{4,64}$/))
-    .nullable()
-    .catch(null),
+  // One standard form, so the same slip always gives the same refId (utils/ref-id.ts).
+  ref_id: z.string().nullable().transform(normalizeRefId).catch(null),
   category: z.string().nullable().catch(null),
 });
 

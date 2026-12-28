@@ -9,6 +9,7 @@ import { db } from "@/lib/db";
 import { categories, expenses } from "@/lib/db/schema";
 import { isDemoUser } from "@/lib/demo";
 import { getSession } from "@/lib/session";
+import { normalizeRefId } from "@/utils/ref-id";
 
 // "Save all" on the Read slips screen: saves the confirmed slip rows for the signed-in user.
 // Every row goes through the same checks as an expense typed by hand (expense-input.ts),
@@ -17,9 +18,6 @@ import { getSession } from "@/lib/session";
 
 /** CLAUDE.md: the most slips per upload, so the most rows per save. */
 const MAX_ROWS = 20;
-
-/** The bank's transaction reference, as read-slip.ts accepts it. */
-const refIdSchema = z.string().regex(/^[A-Za-z0-9-]{4,64}$/).nullable();
 
 /** One row as the browser sends it. Only these fields are read; nothing else is trusted. */
 const rowSchema = z.object({
@@ -96,8 +94,9 @@ export async function saveSlipExpenses(rows: unknown): Promise<SaveSlipsResult> 
       outcomes.set(row.key, { key: row.key, status: "invalid", fieldErrors: { categoryId: "Pick one of your categories." } });
       continue;
     }
-    const refId = refIdSchema.safeParse(row.refId?.trim() || null);
-    if (!refId.success) {
+    // The standard form the reader uses too, so a slip read twice still matches (utils/ref-id.ts).
+    const refId = normalizeRefId(row.refId);
+    if (row.refId?.trim() && refId === null) {
       outcomes.set(row.key, {
         key: row.key,
         status: "invalid",
@@ -107,12 +106,12 @@ export async function saveSlipExpenses(rows: unknown): Promise<SaveSlipsResult> 
       continue;
     }
     // The same slip twice in one list: the first one counts.
-    if (refId.data && seenRefIds.has(refId.data)) {
+    if (refId && seenRefIds.has(refId)) {
       outcomes.set(row.key, { key: row.key, status: "duplicate", where: "list" });
       continue;
     }
-    if (refId.data) seenRefIds.add(refId.data);
-    ready.push({ key: row.key, input: parsed.data, refId: refId.data });
+    if (refId) seenRefIds.add(refId);
+    ready.push({ key: row.key, input: parsed.data, refId });
   }
 
   // 3. Save the rows that passed, together. A refId already saved is skipped, and

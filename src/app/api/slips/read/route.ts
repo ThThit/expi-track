@@ -1,6 +1,7 @@
 import { getFormCategories } from "@/features/expenses/expense-categories";
 import { readSlip } from "@/features/slips/read-slip";
 import { checkSlipFile, MAX_SLIP_BYTES } from "@/features/slips/slip-file";
+import { DAILY_SLIP_READS, reserveSlipRead } from "@/features/slips/slip-quota";
 import type { SlipReadResult } from "@/features/slips/slip-result";
 import { isDemoUser } from "@/lib/demo";
 import { getSession } from "@/lib/session";
@@ -65,6 +66,17 @@ export async function POST(request: Request) {
   }
   const file = await checkSlipFile(form.get("slip"));
   if (!file.ok) return reply({ ok: false, error: file.error }, 400);
+
+  // The server's own limit, taken only for a file that will really be sent to Claude.
+  if (!(await reserveSlipRead(session.user.id))) {
+    return reply(
+      {
+        ok: false,
+        error: `You've read ${DAILY_SLIP_READS} slips in the last 24 hours. Try again later, or add these by hand.`,
+      },
+      429,
+    );
+  }
 
   const categories = await getFormCategories(session.user.id);
   return reply(await readSlip({ user: session.user, image: file.image, categories }));
