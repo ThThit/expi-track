@@ -277,6 +277,41 @@ button {
   }
 }
 
+/* The month picker reuses .menu-pop's motion, opening down from the month name on the left. */
+.month-anchor {
+  anchor-name: --month-picker;
+}
+.menu-pop.month-pop {
+  /* Fallback: under the large title, on the left. */
+  top: calc(env(safe-area-inset-top, 0px) + 8.5rem);
+  right: auto;
+  left: max(1rem, env(safe-area-inset-left, 0px));
+  transform-origin: top left;
+}
+@supports (position-anchor: --a) {
+  .menu-pop.month-pop {
+    position-anchor: --month-picker;
+    top: calc(anchor(bottom) + 8px);
+    left: anchor(left);
+  }
+}
+
+/* The day picker on Expenses opens down from its button at the right of the search row. */
+.day-anchor {
+  anchor-name: --day-picker;
+}
+.menu-pop.day-pop {
+  /* Fallback: under the search row, on the right. */
+  top: calc(env(safe-area-inset-top, 0px) + 12rem);
+}
+@supports (position-anchor: --a) {
+  .menu-pop.day-pop {
+    position-anchor: --day-picker;
+    top: calc(anchor(bottom) + 8px);
+    right: anchor(right);
+  }
+}
+
 /* Call-to-action arrows slide forward on hover, on a mouse only (touch fires false hovers). */
 .cta-arrow {
   transition: transform 200ms var(--ease-out);

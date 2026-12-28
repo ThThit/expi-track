@@ -16,7 +16,7 @@ export function PageShell({ children }: { children: ReactNode }) {
 }
 
 /** iOS large title (34px, set tight) with a mono line above it. */
-export function LargeTitle({ eyebrow, title, actions }: { eyebrow: ReactNode; title: string; actions?: ReactNode }) {
+export function LargeTitle({ eyebrow, title, actions }: { eyebrow: ReactNode; title: ReactNode; actions?: ReactNode }) {
   return (
     <div className="flex items-end justify-between gap-4 pt-5 pb-4">
       <div>

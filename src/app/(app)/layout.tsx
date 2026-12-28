@@ -23,11 +23,11 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <HeaderNav />
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            {/* UI only: adding by hand arrives in phase 1, step 6. */}
+            {/* Computers only: phones get it in the bottom bar. UI only until phase 1, step 6. */}
             <button
               type="button"
               aria-label="Add expense"
-              className={`press inline-flex size-11 select-none items-center justify-center rounded-full bg-ink text-on-ink hover:bg-ink-hover ${focusRing}`}
+              className={`press hidden size-11 lg:inline-flex select-none items-center justify-center rounded-full bg-ink text-on-ink hover:bg-ink-hover ${focusRing}`}
             >
               <svg
                 aria-hidden="true"

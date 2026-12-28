@@ -10,6 +10,10 @@
 - Sign-in and sign-up pages built as UI only; not yet reviewed by you.
 - Home shows spending summary; expense list moved to /expenses; not yet reviewed by you.
 - Home charts reworked: single-hue daily columns, validated category colours; not reviewed by you.
+- Home and Expenses read real Postgres expenses; hardcoded data removed; not user-confirmed.
+- Home month picker: pick year and month, dots mark months with expenses; not user-confirmed.
+- Expenses day picker is a filter: picking a day shows only that day; not user-confirmed.
+- Local seed adds about 50 made-up expenses a month for 4 months; safe to rerun.
 - Appearance toggle added: System default, Light, Dark; awaiting your iPhone check.
 - Step 3 pre-steps done: auth branch has dark-mode commit; .env.example lists auth keys.
 - Google OAuth values in .env, not committed; auth.ts written, typechecks.
@@ -18,19 +22,25 @@
 - Auth route and Google button wired; typecheck, lint, build pass.
 - Google sign-in worked; database shows one user and active sessions.
 - Signed-in landing shows Open app link and button to /home; awaiting your test.
-- PR #4 open to main: Google sign-in, auth tables, protected pages, dark mode; not merged.
+- PR #4 merged into main: Google sign-in, auth tables, protected pages, dark mode.
+- Branch setup-auth-expenses is up to date with main after PR #4 and #5.
+- Sign-in shows clear messages for refused sign-up, cancelled or failed Google sign-in; not user-confirmed.
 - Sign-out added via shared account menu on app and landing headers; not user-confirmed.
 - Middleware redirects signed-out users from /home and /expenses to /sign-in; not user-confirmed.
+- Code-review fixes: Zod checks month and day links; crafted links no longer crash; not user-confirmed.
+- Sign-in footer no longer offers sign-up; points to demo; not user-confirmed.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
 
-- Review and merge PR #4; then check the Appearance toggle on iPhone.
+- Check code-review fixes: crafted month links, sign-in footer; then commit.
+- Check Home and Expenses signed in, with seeded data.
+- Check Home month picker on iPhone, including future-month block; then Expenses months and Day picker.
+- Check the Appearance toggle on iPhone.
 - Check landing page on a real iPhone, give feedback, then commit it.
 - Review sign-in, sign-up, home and expenses pages, then commit them.
 - Review reworked home charts, then commit them.
 - Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
-- Show a clear message when sign-up is refused.
 - Then add, edit and delete expenses by hand with real data (phase 1 step 6).
 
 ## Phases
@@ -59,7 +69,11 @@
 - 2026-12-27: Landing page UI follows DESIGN.md: Vercel-inspired, ink pill CTAs, near-white canvas.
 - 2026-12-27: Thai notes use Noto Sans Thai as fallback font.
 - 2026-12-27: Design mobile first for iPhone 17 Safari; subtle iPhone touches, no Apple marks.
-- 2026-12-27: Screens first; auth pages are UI only and home uses hardcoded data until phase 2.
+- 2026-12-28: Home and Expenses read Postgres for current Bangkok month, filtered by session userId.
+- 2026-12-28: Month chosen by ?month=YYYY-MM link; invalid or future months use current Bangkok month.
+- 2026-12-28: Expenses day filter lives in URL (?day=), checked on server; tabs keep the month.
+- 2026-12-28: Local seed runs only on localhost, refuses host in DATABASE_URL, replaces only DEMO- rows.
+- 2026-12-28: URL search inputs are validated with Zod schemas kept in their feature.
 - 2026-12-27: Navigation has two tabs: Home for summary, Expenses for the list; Apple-style.
 - 2026-12-27: Category colours come from the validated palette in fixed order; Other is gray.
 - 2026-12-27: Dark mode follows phone by default; Appearance toggle overrides it (System, Light, Dark).
@@ -73,6 +87,7 @@
 - 2026-12-28: Demo mode never calls the Claude API.
 - 2026-12-28: Deleting a user deletes their expenses; their categories are kept.
 - 2026-12-28: Only allowlisted emails can create accounts; visitors use demo mode.
+- 2026-12-28: Sign-in errors show known codes only; raw error value is never displayed.
 - 2026-12-28: Signed-in visitors see landing info, plus links to /home; sign-in and demo hidden.
 - 2026-12-28: Sign-out is in a shared account menu on every app and landing header.
 - 2026-12-28: Middleware checks cookie only; data reads must check session and userId.
@@ -117,3 +132,13 @@
 - 2026-12-28: Sign-out added via shared account menu on app and landing headers; not user-confirmed.
 - 2026-12-28: Signed-out visitors redirected from /home and /expenses; dev-server checked; not user-confirmed.
 - 2026-12-28: PR #4 opened to main with Google sign-in, auth and dark mode; not merged.
+- 2026-12-28: PR #4 and PR #5 merged to main; branch updated from main.
+- 2026-12-28: Sign-in shows clear messages for refused sign-up and failed Google sign-in; not user-confirmed.
+- 2026-12-28: Hardcoded home and expense data removed; pages query Postgres; typecheck, lint, build pass.
+- 2026-12-28: Seed script added: 340 made-up expenses, Oct–Dec 2026; totals match database; not user-confirmed.
+- 2026-12-28: Home month navigation added; Expenses uses same month; not user-confirmed.
+- 2026-12-28: Seed reworked to about 50 expenses a month for 4 months; reseeded locally; not user-confirmed.
+- 2026-12-28: Home month name opens year-and-month picker; dots mark months with expenses; not user-confirmed.
+- 2026-12-28: Expenses mobile Day picker lists only days with spending; not user-confirmed.
+- 2026-12-28: Day picker became a filter via ?day=; tabs keep month; not user-confirmed.
+- 2026-12-28: Code-review fixes: Zod checks URL months and days; seed host guard; sign-in footer; not user-confirmed.

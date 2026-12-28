@@ -1,5 +1,5 @@
 import { CategoryIcon } from "@/app/(app)/_components/category-icon";
-import type { DayGroup } from "@/app/(app)/_data/summary";
+import type { DayGroup } from "@/features/expenses/summary";
 import { formatBangkokDay, formatBangkokTime } from "@/utils/bangkok-time";
 import { formatBaht } from "@/utils/money";
 
