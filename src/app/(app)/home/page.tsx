@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CategoryBreakdown } from "@/app/(app)/_components/category-breakdown";
+import { EditExpenseFromUrl } from "@/app/(app)/_components/edit-expense-from-url";
 import { ExpenseList } from "@/app/(app)/_components/expense-list";
 import { MonthPicker } from "@/app/(app)/_components/month-picker";
 import { MonthTotalCard } from "@/app/(app)/_components/month-total-card";
@@ -46,7 +47,14 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
   // ?month=2026-11 picks the month. Anything else, or a month still to come, shows this month.
   const todayKey = bangkokDayKey(new Date());
   const currentKey = todayKey.slice(0, 7);
-  const { monthKey, isCurrent } = parseMonthSearchParams(await searchParams, currentKey);
+  const { monthKey, isCurrent, editId } = parseMonthSearchParams(await searchParams, currentKey);
+  // Links keep the month on screen; ?edit=<id> opens that expense (computers show the list here).
+  const homeHref = (edit?: string) => {
+    const query = new URLSearchParams();
+    if (!isCurrent) query.set("month", monthKey);
+    if (edit) query.set("edit", edit);
+    return query.size > 0 ? `/home?${query}` : "/home";
+  };
   const lastMonthKey = previousMonthKey(monthKey);
   const [expenses, previousTotal, monthsWithData] = await Promise.all([
     getMonthExpenses(userId, monthKey),
@@ -129,9 +137,14 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
         {/* Computers have room for the list beside the summary. */}
         <div className="hidden flex-col gap-4 lg:flex">
           <SearchField />
-          <ExpenseList groups={groupByDay(expenses)} />
+          <ExpenseList groups={groupByDay(expenses)} editHref={homeHref} />
         </div>
       </div>
+      {editId && (
+        <Suspense fallback={null}>
+          <EditExpenseFromUrl editId={editId} closeHref={homeHref()} />
+        </Suspense>
+      )}
     </>
   );
 }

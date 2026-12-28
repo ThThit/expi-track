@@ -28,6 +28,7 @@ const dayKey = z
 const monthSearchParams = z.object({
   month: monthKey.optional().catch(undefined),
   day: dayKey.optional().catch(undefined),
+  edit: z.uuid().optional().catch(undefined),
 });
 
 export type MonthSelection = {
@@ -37,6 +38,8 @@ export type MonthSelection = {
   isCurrent: boolean;
   /** One day of that month to filter to, or null for the whole month. */
   day: string | null;
+  /** The expense to open for editing (?edit=), or null. Ownership is checked when it loads. */
+  editId: string | null;
 };
 
 /**
@@ -47,7 +50,7 @@ export function parseMonthSearchParams(raw: unknown, currentKey: string): MonthS
   const params = monthSearchParams.parse(raw ?? {});
   const monthKey = params.month && params.month < currentKey ? params.month : currentKey;
   const day = params.day?.startsWith(`${monthKey}-`) ? params.day : null;
-  return { monthKey, isCurrent: monthKey === currentKey, day };
+  return { monthKey, isCurrent: monthKey === currentKey, day, editId: params.edit ?? null };
 }
 
 /** The ?month= value from the URL for building links, or null. Safe in the browser too. */

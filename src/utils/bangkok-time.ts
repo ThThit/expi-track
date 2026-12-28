@@ -84,3 +84,9 @@ export function nextMonthKey(monthKey: string): string {
 }
 
 
+
+/** The Bangkok wall time of a moment, as <input type="datetime-local"> wants it: "2026-12-28T14:30". */
+export function toBangkokInputValue(date: Date): string {
+  // Bangkok is always UTC+7, so shifting by 7 hours and reading the UTC fields gives its wall time.
+  return new Date(date.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 16);
+}

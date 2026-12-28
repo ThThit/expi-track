@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { type ComponentProps, type ReactNode, Suspense } from "react";
+import { AddExpenseButton } from "@/app/(app)/_components/add-expense";
 import { linkMonth } from "@/features/expenses/month-search-params";
 
 type Tab = { href: string; label: string; icon: ReactNode; activeIcon: ReactNode };
@@ -106,12 +107,7 @@ export function TabBar() {
           );
         })}
       </nav>
-      {/* UI only: adding by hand arrives in phase 1, step 6. */}
-      <button
-        type="button"
-        aria-label="Add expense"
-        className={`press pointer-events-auto inline-flex size-[58px] shrink-0 select-none items-center justify-center rounded-full bg-ink text-on-ink shadow-float [-webkit-touch-callout:none] hover:bg-ink-hover ${focusRing}`}
-      >
+      <AddExpenseButton className="press pointer-events-auto inline-flex size-[58px] shrink-0 select-none items-center justify-center rounded-full bg-ink text-on-ink shadow-float [-webkit-touch-callout:none] hover:bg-ink-hover">
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -123,7 +119,7 @@ export function TabBar() {
         >
           <path d="M12 5v14M5 12h14" />
         </svg>
-      </button>
+      </AddExpenseButton>
     </div>
   );
 }

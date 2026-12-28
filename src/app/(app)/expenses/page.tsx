@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { DayPicker } from "@/app/(app)/_components/day-picker";
+import { EditExpenseFromUrl } from "@/app/(app)/_components/edit-expense-from-url";
 import { ExpenseList } from "@/app/(app)/_components/expense-list";
 import { LargeTitle, PageShell } from "@/app/(app)/_components/page-shell";
 import { SearchField } from "@/app/(app)/_components/search-field";
@@ -38,12 +39,20 @@ async function ExpensesContent({
   // ?month=2026-11 picks the month (Home links here with it). Anything else shows this month.
   // ?day=2026-11-14 filters to one day of that month; a day outside it is ignored.
   const currentKey = bangkokDayKey(new Date()).slice(0, 7);
-  const { monthKey, isCurrent, day } = parseMonthSearchParams(await searchParams, currentKey);
+  const { monthKey, isCurrent, day, editId } = parseMonthSearchParams(await searchParams, currentKey);
   const expenses = await getMonthExpenses(session.user.id, monthKey);
   const allGroups = groupByDay(expenses);
   const dayGroup = day ? allGroups.find((group) => group.key === day) : undefined;
   const groups = dayGroup ? [dayGroup] : allGroups;
   const shown = dayGroup ? dayGroup.expenses : expenses;
+  // Links keep the month and day filter; ?edit=<id> opens that expense.
+  const expensesHref = (edit?: string) => {
+    const query = new URLSearchParams();
+    if (!isCurrent) query.set("month", monthKey);
+    if (dayGroup) query.set("day", dayGroup.key);
+    if (edit) query.set("edit", edit);
+    return query.size > 0 ? `/expenses?${query}` : "/expenses";
+  };
 
   return (
     <>
@@ -66,13 +75,18 @@ async function ExpensesContent({
           />
         </div>
         {expenses.length > 0 ? (
-          <ExpenseList groups={groups} />
+          <ExpenseList groups={groups} editHref={expensesHref} />
         ) : (
           <p className="rounded-[18px] bg-canvas px-5 py-8 text-center text-[15px] text-body shadow-card">
             No expenses in {formatBangkokMonth(monthKey)}.
           </p>
         )}
       </div>
+      {editId && (
+        <Suspense fallback={null}>
+          <EditExpenseFromUrl editId={editId} closeHref={expensesHref()} />
+        </Suspense>
+      )}
     </>
   );
 }

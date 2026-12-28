@@ -29,6 +29,10 @@
 - Middleware redirects signed-out users from /home and /expenses to /sign-in; not user-confirmed.
 - Code-review fixes: Zod checks month and day links; crafted links no longer crash; not user-confirmed.
 - Sign-in footer no longer offers sign-up; points to demo; not user-confirmed.
+- Step 6a manual expense input schema done, uncommitted; not user-confirmed.
+- Step 6b manual expense save action done, uncommitted; not user-confirmed.
+- Step 6c add-expense sheet built, uncommitted; not user-confirmed.
+- Step 6d edit and delete sheets built, uncommitted; not user-confirmed.
 - Phase 1 stays open until auth and manual expense add/edit/delete are confirmed.
 
 ## Next step
@@ -41,7 +45,7 @@
 - Review sign-in, sign-up, home and expenses pages, then commit them.
 - Review reworked home charts, then commit them.
 - Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
-- Then add, edit and delete expenses by hand with real data (phase 1 step 6).
+- Test add, edit and delete on iPhone and computer; then review, commit, open PR.
 
 ## Phases
 
@@ -85,6 +89,11 @@
 - 2026-12-28: Slip images are read in memory, never stored or logged; only signed-in users upload.
 - 2026-12-28: API key is server-only; file type and size checks and per-user limits apply.
 - 2026-12-28: Demo mode never calls the Claude API.
+- 2026-12-28: Manual expense form never sends userId or source; server sets them.
+- 2026-12-28: Add and edit use one native dialog: bottom sheet on phones, centred on computers.
+- 2026-12-28: Edits keep source and refId; category must be the user's, archived only if current.
+- 2026-12-28: Delete asks for confirmation first; closing a sheet removes ?edit= from the URL.
+- 2026-12-28: Layout loads categories on the server; new users get the 8 defaults once.
 - 2026-12-28: Deleting a user deletes their expenses; their categories are kept.
 - 2026-12-28: Only allowlisted emails can create accounts; visitors use demo mode.
 - 2026-12-28: Sign-in errors show known codes only; raw error value is never displayed.
@@ -142,3 +151,7 @@
 - 2026-12-28: Expenses mobile Day picker lists only days with spending; not user-confirmed.
 - 2026-12-28: Day picker became a filter via ?day=; tabs keep month; not user-confirmed.
 - 2026-12-28: Code-review fixes: Zod checks URL months and days; seed host guard; sign-in footer; not user-confirmed.
+- 2026-12-28: Step 6a manual expense input schema added; tsc, lint pass; not user-confirmed.
+- 2026-12-28: Step 6b manual expense save action added; tsc, lint, build pass; not user-confirmed.
+- 2026-12-28: Step 6c add-expense sheet added; tsc, lint, build pass; not user-confirmed.
+- 2026-12-28: Step 6d edit and delete sheets added; tsc, lint, build pass; not user-confirmed.

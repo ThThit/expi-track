@@ -312,6 +312,101 @@ button {
   }
 }
 
+/* Expense sheet: a native <dialog> (focus, Escape and the backdrop come free).
+   Phones: an iOS sheet rising from the bottom. Computers: a centred card. */
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  border: 0;
+  padding: 0 0 env(safe-area-inset-bottom, 0px);
+  width: 100%;
+  max-width: none;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 22px 22px 0 0;
+  background: var(--canvas);
+  color: var(--ink);
+  transform: translateY(100%);
+  transition:
+    transform 320ms var(--ease-drawer),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+.sheet[open] {
+  transform: none;
+}
+@starting-style {
+  .sheet[open] {
+    transform: translateY(100%);
+  }
+}
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition:
+    background-color 320ms var(--ease-out),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+.sheet[open]::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+@starting-style {
+  .sheet[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+@media (min-width: 64rem) {
+  .sheet {
+    inset: 0;
+    margin: auto;
+    width: 28rem;
+    height: fit-content;
+    border-radius: 22px;
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  .sheet[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No sliding or scaling: a short fade instead. */
+  .sheet,
+  .sheet[open] {
+    transform: none;
+    transition:
+      opacity 150ms ease,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+  .sheet {
+    opacity: 0;
+  }
+  .sheet[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}
+
 /* Call-to-action arrows slide forward on hover, on a mouse only (touch fires false hovers). */
 .cta-arrow {
   transition: transform 200ms var(--ease-out);

@@ -1,9 +1,19 @@
+import Link from "next/link";
 import { CategoryIcon } from "@/app/(app)/_components/category-icon";
 import type { DayGroup } from "@/features/expenses/summary";
 import { formatBangkokDay, formatBangkokTime } from "@/utils/bangkok-time";
 import { formatBaht } from "@/utils/money";
 
-export function ExpenseList({ groups }: { groups: readonly DayGroup[] }) {
+const focusRing =
+  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-link";
+
+type ExpenseListProps = {
+  groups: readonly DayGroup[];
+  /** The link that opens an expense for editing: this page with ?edit=<id>. */
+  editHref: (expenseId: string) => string;
+};
+
+export function ExpenseList({ groups, editHref }: ExpenseListProps) {
   return (
     <section aria-labelledby="expenses-title">
       <h2 id="expenses-title" className="sr-only">
@@ -21,7 +31,14 @@ export function ExpenseList({ groups }: { groups: readonly DayGroup[] }) {
             </h3>
             <ul className="divide-y divide-hairline overflow-hidden rounded-[18px] bg-canvas shadow-card">
               {group.expenses.map((expense) => (
-                <li key={expense.id} className="flex items-center gap-3 px-4 py-3">
+                <li key={expense.id}>
+                  {/* replace + no scroll: opening an expense keeps your place in the list. */}
+                  <Link
+                    href={editHref(expense.id)}
+                    replace
+                    scroll={false}
+                    className={`press flex items-center gap-3 px-4 py-3 select-none [-webkit-touch-callout:none] hover:bg-canvas-soft-2 ${focusRing}`}
+                  >
                   <CategoryIcon category={expense.category} />
                   <div className="min-w-0 flex-1">
                     {expense.note ? (
@@ -37,6 +54,7 @@ export function ExpenseList({ groups }: { groups: readonly DayGroup[] }) {
                     </p>
                   </div>
                   <p className="text-[15px] font-medium tabular-nums">{formatBaht(expense.amount)}</p>
+                  </Link>
                 </li>
               ))}
             </ul>
