@@ -5,7 +5,7 @@
 - Phase 3 demo mode written on demo-mode; two migrations added; uncommitted, not browser-tested.
 - Plan changed: personal app, slips uploaded in web app, read by Claude Haiku 5.5 API.
 - Claude chat connector dropped; auth is Google sign-in for the website only.
-- Slip-upload plan not confirmed working; no code yet.
+- Step 4a done: Claude API client added; key works; typecheck passes; not in UI yet.
 - Step 2 database done: migrations 0000 and 0001 applied, confirmed by you.
 - Landing page rewritten for slip-upload plan; awaiting your real-iPhone check.
 - Sign-in and sign-up pages built as UI only; not yet reviewed by you.
@@ -48,13 +48,14 @@
 - Review reworked home charts, then commit them.
 - Check sign-out menu on iPhone and desktop; check landing hides buttons when signed in.
 - Test add, edit and delete on iPhone and computer; then review and open PR.
+- Step 4b: read one slip; file checks, memory only, structured output, refuse demo users.
 
 ## Phases
 
 - [ ] 1. Setup, login, database, manual add/edit/delete (in progress, Google sign-in worked, manual add/edit/delete not confirmed)
 - [ ] 2. Expense list with search, monthly and category summary (PR #7 merged; not ticked until you confirm)
 - [ ] 3. Demo mode with made-up data (in progress, uncommitted, not user-confirmed)
-- [ ] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`)
+- [ ] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`; step 4a done)
 - [ ] 5. Deploy and test with made-up slips (branch `deploy`)
 - [ ] 6. Tests, README with screenshots, diagram, demo link
 
@@ -92,6 +93,9 @@
 - 2026-12-28: Slip images are read in memory, never stored or logged; only signed-in users upload.
 - 2026-12-28: API key is server-only; file type and size checks and per-user limits apply.
 - 2026-12-28: Demo mode never calls the Claude API.
+- 2026-12-29: Slip reader sits behind a swappable interface, so it can be replaced or removed.
+- 2026-12-29: Claude API is paid from $5 prepaid credit; auto-reload off caps spend.
+- 2026-12-29: Later option: import JSON pasted from Claude chat; not built, after Claude API.
 - 2026-12-28: Demo visitors get a temporary anonymous account; Leave deletes it and its data.
 - 2026-12-28: Demos expire after 24 hours; cleanup runs when a new demo starts, no scheduler.
 - 2026-12-28: Demo limits: 30 starts an hour overall, 500 expenses, reset every 10 seconds.
@@ -173,3 +177,4 @@
 - 2026-12-28: PR #7 merged by you: expense filter and search.
 - 2026-12-28: Phase 3 demo mode written; checks and local tests pass; uncommitted.
 - 2026-12-28: Code review fixes applied: public endpoints closed, cap bypass and races fixed; retested.
+- 2026-12-29: Step 4a Claude API client added; key works; typecheck passes; not in UI yet.

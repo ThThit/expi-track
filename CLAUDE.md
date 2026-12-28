@@ -12,6 +12,8 @@ A personal expense tracker, for my own use. It is a portfolio project on GitHub;
 
 The only AI call is slip reading on the server. There is no Claude chat connector.
 
+The slip reader sits behind a small swappable interface, so it can be replaced or removed without touching the review list or save. Planned for later, not built yet: a free "paste JSON from Claude chat" import that feeds the same review list.
+
 ## Stack
 
 - Next.js (App Router), TypeScript, Tailwind, shadcn/ui
