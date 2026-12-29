@@ -43,3 +43,6 @@ next-env.d.ts
 
 # real slips for local testing: never commit
 /test-slips/
+
+# Build timeline: kept locally only
+docs/TIMELINE.md
