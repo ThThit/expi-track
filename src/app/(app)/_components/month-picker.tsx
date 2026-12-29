@@ -18,11 +18,13 @@ type MonthPickerProps = {
   label: string;
   /** Months that have at least one expense; they get a dot. */
   monthsWithData: readonly string[];
+  /** Finished months that spent more than their limit; their dot is red. */
+  monthsOverLimit: readonly string[];
 };
 
 // Tap the month name to jump to any month: a native popover, so the browser handles
 // opening, closing, Escape, tapping outside and returning focus.
-export function MonthPicker({ monthKey, currentKey, label, monthsWithData }: MonthPickerProps) {
+export function MonthPicker({ monthKey, currentKey, label, monthsWithData, monthsOverLimit }: MonthPickerProps) {
   const pickerId = useId();
   const popover = useRef<HTMLDivElement>(null);
   const currentYear = Number(currentKey.slice(0, 4));
@@ -33,6 +35,7 @@ export function MonthPicker({ monthKey, currentKey, label, monthsWithData }: Mon
   // Starts on the year on screen. The page passes a new key per month, so this resets.
   const [year, setYear] = useState(Number(monthKey.slice(0, 4)));
   const withData = new Set(monthsWithData);
+  const overLimit = new Set(monthsOverLimit);
 
   return (
     <>
@@ -87,6 +90,7 @@ export function MonthPicker({ monthKey, currentKey, label, monthsWithData }: Mon
             const selected = key === monthKey;
             const later = key > currentKey;
             const dot = withData.has(key);
+            const over = overLimit.has(key);
             const base = "relative flex h-11 w-full items-center justify-center rounded-xl text-[15px] font-medium";
             return (
               <li key={key}>
@@ -109,16 +113,32 @@ export function MonthPicker({ monthKey, currentKey, label, monthsWithData }: Mon
                     {dot && (
                       <span
                         aria-hidden="true"
-                        className={`absolute bottom-1.5 size-1 rounded-full ${selected ? "bg-on-ink" : "bg-link"}`}
+                        className={`absolute bottom-1.5 rounded-full ${over ? "size-1.5" : "size-1"} ${
+                          selected ? "bg-on-ink" : over ? "bg-[var(--bad-fg)]" : "bg-link"
+                        }`}
                       />
                     )}
-                    {dot && <span className="sr-only">, has expenses</span>}
+                    {dot && <span className="sr-only">{over ? ", over the limit" : ", has expenses"}</span>}
                   </Link>
                 )}
               </li>
             );
           })}
         </ul>
+
+        {/* The key: colour is never the only cue (screen readers hear it per month). */}
+        <div aria-hidden="true" className="mt-3 flex gap-4 border-t border-hairline px-1 pt-2.5 text-xs font-normal tracking-normal text-body">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-1 rounded-full bg-link" />
+            Has expenses
+          </span>
+          {monthsOverLimit.length > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-[var(--bad-fg)]" />
+              Over the limit
+            </span>
+          )}
+        </div>
       </div>
     </>
   );
