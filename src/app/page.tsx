@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AccountMenu } from "@/app/_components/account-menu";
 import { DotField } from "@/app/_components/dot-field";
+import { AppIconTile, LogoMark } from "@/app/_components/logo";
 import { SignedInOnly, SignedOutOnly } from "@/app/_components/session-gate";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
@@ -172,8 +173,9 @@ function Wordmark() {
     <Link
       href="/"
       translate="no"
-      className={`${control} rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-[color,opacity] hover:text-body active:opacity-60 focus-ring`}
+      className={`${control} inline-flex items-center gap-2 rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-[color,opacity] hover:text-body active:opacity-60 focus-ring`}
     >
+      <LogoMark className="h-[18px] w-auto" />
       Expi Track
     </Link>
   );
@@ -237,7 +239,11 @@ function Hero() {
       <MeshGradient />
       <DotField />
       <div className={`${container} flex flex-col items-center pt-20 pb-28 text-center sm:pt-28`}>
-        <p className={`${eyebrow} enter`}>For Thai bank slips</p>
+        {/* The app icon, as an app's page presents it: the first thing in the hero. */}
+        <AppIconTile className="enter size-16 sm:size-[72px]" />
+        <p style={{ animationDelay: "30ms" }} className={`${eyebrow} enter mt-6`}>
+          For payment slips
+        </p>
         <h1
           id="hero-title"
           style={{ animationDelay: "60ms" }}

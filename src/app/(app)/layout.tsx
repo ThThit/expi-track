@@ -5,6 +5,7 @@ import { AddExpenseLoader } from "@/app/(app)/_components/add-expense-loader";
 import { HeaderNav, TabBar } from "@/app/(app)/_components/app-nav";
 import { DemoBanner } from "@/app/(app)/_components/demo-banner";
 import { AccountMenu } from "@/app/_components/account-menu";
+import { LogoMark } from "@/app/_components/logo";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 // The signed-in app's frame. proxy.ts sends signed-out visitors to /sign-in.
@@ -23,8 +24,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <Link
             href="/"
             translate="no"
-            className={`select-none rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-opacity [-webkit-touch-callout:none] active:opacity-60 focus-ring`}
+            className={`inline-flex select-none items-center gap-2 rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-opacity [-webkit-touch-callout:none] active:opacity-60 focus-ring`}
           >
+            <LogoMark className="h-[18px] w-auto" />
             Expi Track
           </Link>
           <HeaderNav />

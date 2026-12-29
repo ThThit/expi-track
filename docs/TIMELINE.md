@@ -2,9 +2,12 @@
 
 ## Now
 
-- Monthly spending limit built; uncommitted, not user-confirmed.
-- Home month picker shows red dot on past months over limit; uncommitted, not user-confirmed.
-- Phone sheets swipe down to close; uncommitted on monthly-budget-limit; not user-confirmed.
+- Logo in app, landing, sign-in and README; app icons added on app-logo; uncommitted, not user-confirmed.
+- Monthly spending limit confirmed by you on iPhone: set, edit, remove, carry-over, past months.
+- Red over-limit dots in month picker confirmed by you on iPhone.
+- Phone sheets swipe down to close, grey Cancel pill confirmed by you on iPhone.
+- Muted unset-limit tile, placeholders and dot-matrix daily chart confirmed by you on iPhone.
+- graph-redesign committed and pushed, last commit "limit rules"; no PR, nothing merged or deployed.
 - Code-review fixes done on code-quality-fixes; not committed, not user-confirmed.
 - Phone-size UI pass and computer-only amount focus done; uncommitted, not user-confirmed.
 - Phase 5: 5a, 5b, 5d done; live on Vercel; live Google sign-in being fixed.
@@ -47,8 +50,10 @@
 
 ## Next step
 
-- Run budget migration on Neon before deploying; home page errors without it.
-- Test monthly limit and swipe-down sheets on your phone; then commit and open PR.
+- Open one PR from graph-redesign into main.
+- Before merging, run the monthly_budgets migration on Neon; home page errors without it.
+- Merge to main to deploy.
+- Check logo and icons; then commit app-logo and open its PR.
 - Test code-quality-fixes on your phone; you commit, then merge after shopee-slip-read.
 - Test Shopee order reading on your iPhone; then open its PR.
 - Set Vercel function region to Singapore; then phase 5 step 5e live testing.
@@ -57,7 +62,6 @@
 - Check code-review fixes: crafted month links, sign-in footer; then commit.
 - Check Home and Expenses signed in, with seeded data.
 - Check Home month picker on iPhone, including future-month block; then Expenses months and Day picker.
-- Check month picker red dots on iPhone; then commit graph-redesign.
 - Check the Appearance toggle on iPhone.
 - Check landing page on a real iPhone, give feedback, then commit it.
 - Review sign-in, sign-up, home and expenses pages, then commit them.
@@ -169,6 +173,8 @@
 - 2026-12-29: Home month picker marks past months over limit with a red dot.
 - 2026-12-29: Phone sheets close by swipe down from the grabber; Cancel pill stays; computers unaffected.
 - 2026-12-29: Colour roles: ink primary, grey secondary, red destructive, blue links.
+- 2026-12-29: Logo: Sorted E, 45° blade cuts, ink #171717 and white; no brand blue.
+- 2026-12-29: README keeps old slip screenshots; demo mode cannot read slips for new captures.
 
 ## Log
 
@@ -251,3 +257,9 @@
 - 2026-12-29: Sheet Cancel is a grey pill; unset limit tile and placeholders muted; uncommitted, not user-confirmed.
 - 2026-12-29: Swipe-down close added to phone sheets; 10 swipe checks pass; not user-confirmed.
 - 2026-12-29: Home month picker red dots for past months over limit; uncommitted, not user-confirmed.
+- 2026-12-29: You confirmed on iPhone: monthly limit, red dots, swipe-close sheets, dot-matrix chart.
+- 2026-12-29: graph-redesign committed and pushed, last commit "limit rules"; no PR or merge yet.
+- 2026-12-29: Logo concepts switched from dot-matrix to sharp lines G, H, I; no logo picked yet.
+- 2026-12-29: Logo direction corrected: Sorted E with angled, blade-like cuts; cut and colour pending.
+- 2026-12-29: Final Sorted E logo chosen; kit built; favicon, SVG and Apple icons added on app-logo; uncommitted.
+- 2026-12-29: Logo in app, landing, sign-in and README; screenshots retaken; not user-confirmed.

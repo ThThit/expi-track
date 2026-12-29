@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Expi Track</title>
+  <!-- Tab icon: the small-size cut in white on an ink tile, so it shows in light and dark tabs. -->
+  <rect width="256" height="256" rx="56" fill="#171717"/>
+  <path fill="#ffffff" transform="translate(128 128) scale(0.8) translate(-130 -128)" d="M44 84 L92 36 V220 H44 Z M106 36 H216 L168 84 H106 Z M106 104 H182 L134 152 H106 Z M106 172 H200 L152 220 H106 Z"/>
+</svg>
