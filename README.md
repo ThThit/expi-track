@@ -91,3 +91,10 @@ docker compose up -d    # local PostgreSQL
 npm run db:migrate
 npm run dev             # http://localhost:3000
 ```
+
+---
+
+<div align="center">
+<sub>Made by <a href="https://github.com/ThThit">@ThThit</a> · a personal portfolio project<br>
+© 2026 ThThit. All rights reserved.</sub>
+</div>

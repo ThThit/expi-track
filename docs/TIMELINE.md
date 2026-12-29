@@ -175,6 +175,7 @@
 - 2026-12-29: Colour roles: ink primary, grey secondary, red destructive, blue links.
 - 2026-12-29: Logo: Sorted E, 45° blade cuts, ink #171717 and white; no brand blue.
 - 2026-12-29: README keeps old slip screenshots; demo mode cannot read slips for new captures.
+- 2026-12-29: Licence: all rights reserved, no LICENSE file; code shown, not reused.
 
 ## Log
 
