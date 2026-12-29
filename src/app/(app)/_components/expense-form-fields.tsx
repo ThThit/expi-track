@@ -7,7 +7,7 @@ import { IDLE, type ExpenseField, type ExpenseFormState } from "@/features/expen
 import { MAX_NOTE_LENGTH } from "@/features/expenses/expense-input";
 
 // 16px text in every field: smaller makes iPhone Safari zoom the page on focus.
-const fieldClass = `h-12 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-body focus-ring`;
+const fieldClass = `h-12 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-mute focus-ring`;
 
 export type ExpenseFieldValues = {
   /** Baht as typed, "45.50". Empty for a new expense. */

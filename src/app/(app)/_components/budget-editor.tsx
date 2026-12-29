@@ -30,6 +30,11 @@ function Chevron({ className }: { className: string }) {
 const tileClass =
   "press flex w-full select-none rounded-2xl bg-canvas-soft-2 px-3.5 text-left ring-1 ring-hairline [-webkit-touch-callout:none] hover:ring-ink/25 active:ring-ink/25 focus-ring";
 
+// No limit yet: an empty slot, not a filled tile. A dashed edge and muted greys say
+// "nothing here yet" and keep it quieter than the figures around it; it fills in on hover.
+const emptyTileClass =
+  "press flex w-full select-none items-center gap-3 rounded-2xl border border-dashed border-hairline px-3.5 py-3 text-left [-webkit-touch-callout:none] hover:bg-canvas-soft-2 active:bg-canvas-soft-2 focus-ring";
+
 /**
  * This month's limit as a row that opens the limit sheet. With a limit, `children` is
  * its BudgetMeter; without one, the row asks to set one. `current` is the limit in
@@ -57,10 +62,10 @@ export function BudgetEditor({
   return (
     <>
       {current === null ? (
-        <button type="button" onClick={open} className={`${tileClass} items-center gap-3 py-3`}>
+        <button type="button" onClick={open} className={emptyTileClass}>
           <span
             aria-hidden="true"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--chart-bar)]/15 text-[var(--chart-bar)]"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-canvas-soft-2 text-mute"
           >
             {/* A gauge: what a limit measures. */}
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="size-[18px]">
@@ -69,10 +74,10 @@ export function BudgetEditor({
             </svg>
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-medium">Set a monthly limit</span>
-            <span className="block text-xs text-body">See what&apos;s left as you spend</span>
+            <span className="block text-[15px] font-medium text-body">Set a monthly limit</span>
+            <span className="block text-xs text-mute">See what&apos;s left as you spend</span>
           </span>
-          <Chevron className="size-4 text-link" />
+          <Chevron className="size-4 text-mute" />
         </button>
       ) : (
         <button type="button" onClick={open} className={`${tileClass} items-start gap-3 py-3`}>
@@ -156,7 +161,7 @@ function BudgetForm({
             data-sheet-focus
             aria-invalid={amountError ? true : undefined}
             aria-describedby={amountError ? `${id}-amount-error` : undefined}
-            className="h-14 w-full rounded-xl bg-canvas-soft-2 pr-3 pl-8 text-[26px] font-semibold tracking-[-0.5px] text-ink tabular-nums placeholder:text-body focus-ring"
+            className="h-14 w-full rounded-xl bg-canvas-soft-2 pr-3 pl-8 text-[26px] font-semibold tracking-[-0.5px] text-ink tabular-nums placeholder:text-mute focus-ring"
           />
         </div>
         {amountError && (
