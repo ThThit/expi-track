@@ -37,6 +37,12 @@ export const auth = betterAuth({
         provider: "pg",
         schema: authSchema,
     }),
+    session: {
+        // A signed copy of the session in a cookie, so most pages skip the database lookup.
+        // Trade-off: a session ended on another device stays usable here for up to 5 minutes.
+        // Signing out on this device clears it at once.
+        cookieCache: { enabled: true, maxAge: 5 * 60 },
+    },
     socialProviders: {
         google: {
             clientId: googleClientId,
