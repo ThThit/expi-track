@@ -16,8 +16,11 @@ const WIDTH = 320;
 const PLOT_TOP = 16;
 const PLOT_HEIGHT = 120;
 const BASELINE = PLOT_TOP + PLOT_HEIGHT;
-const GAP = 2; // surface gap between neighbouring columns
-const RADIUS = 4; // rounded data-end, square at the baseline
+// Dot matrix, like the landing page's background: one column of dots per day, on a
+// faint grid of smaller dots. Dots sit on a square pitch, one column slot wide.
+const DOT_RADIUS = 0.32; // share of the pitch: bar dots
+const GRID_DOT_RADIUS = 0.11; // share of the pitch: the faint grid behind them
+const MIN_PART = 0.35; // smallest top dot, as a share of a full one, so small days still show
 // Grid steps in satang: ฿1,000, ฿2,000, ฿5,000, ฿10,000 and so on. One big day (a flight)
 // picks a wider step instead of stacking a gridline for every ฿1,000.
 const TICK_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].map((baht) => baht * 100_000);
@@ -33,16 +36,13 @@ function tickStep(highest: number): number {
 const BAR = "var(--chart-bar)";
 const TEXT_SECONDARY = "var(--body)";
 const GRID = "var(--hairline)";
-
-/** A column with rounded top corners and a square base. */
-function columnPath(x: number, width: number, height: number) {
-  const r = Math.min(RADIUS, width / 2, height);
-  const top = BASELINE - height;
-  return `M${x},${BASELINE}V${top + r}Q${x},${top} ${x + r},${top}H${x + width - r}Q${x + width},${top} ${x + width},${top + r}V${BASELINE}Z`;
-}
+// The landing canvas's dot colour, so the grid matches it in light and dark.
+const GRID_DOT = "rgb(var(--dot-ink) / 0.13)";
+const GRID_LINE = "rgb(var(--dot-ink) / 0.3)";
 
 /**
- * Spending per day as columns, one hue. Tap or hover a day to read it in the header line,
+ * Spending per day as dot columns, one hue. Each full dot is one step of the scale; the
+ * top dot shrinks to the part of a step that's left, so heights stay exact to compare. Tap or hover a day to read it in the header line,
  * like the iOS Health charts; arrow keys do the same. A hidden table carries every value.
  */
 export function DailyChart({ daily, today, monthShort }: DailyChartProps) {
@@ -55,8 +55,11 @@ export function DailyChart({ daily, today, monthShort }: DailyChartProps) {
   const top = Math.max(step, Math.ceil(highest / step) * step);
   const ticks = Array.from({ length: top / step }, (_, i) => (i + 1) * step);
   const slot = WIDTH / days;
-  const barWidth = Math.min(24, slot - GAP);
-  const y = (amount: number) => BASELINE - (amount / top) * PLOT_HEIGHT;
+  // As many whole rows of dots as fit; the scale spans exactly those rows.
+  const rows = Math.floor(PLOT_HEIGHT / slot);
+  const plotHeight = rows * slot;
+  const y = (amount: number) => BASELINE - (amount / top) * plotHeight;
+  const rowY = (row: number) => BASELINE - slot / 2 - row * slot;
 
   const shown = selected ?? highestIndex;
   // An empty month has no highest day; say so instead of "Highest day ฿0.00 · 1 Dec".
@@ -101,10 +104,46 @@ export function DailyChart({ daily, today, monthShort }: DailyChartProps) {
         className="mt-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
       >
         <svg aria-hidden="true" viewBox={`0 0 ${WIDTH} ${BASELINE + 1}`} className="block h-auto w-full touch-pan-y">
-          {/* Recessive grid: solid hairlines at clean baht steps, labels in secondary text. */}
+          {/* The faint dot grid, for the days so far only: where it stops, the month is up to. */}
+          {daily.map((_, index) =>
+            index + 1 <= today
+              ? Array.from({ length: rows }, (_, row) => (
+                  <circle
+                    key={`grid-${index}-${row}`}
+                    cx={index * slot + slot / 2}
+                    cy={rowY(row)}
+                    r={slot * GRID_DOT_RADIUS}
+                    style={{ fill: GRID_DOT }}
+                  />
+                ))
+              : null,
+          )}
+
+          {/* Recessive grid: dotted lines at clean baht steps, labels in secondary text. */}
           {ticks.map((tick) => (
             <g key={tick}>
-              <line x1={0} x2={WIDTH} y1={y(tick)} y2={y(tick)} style={{ stroke: GRID }} strokeWidth={1} />
+              {/* Dotted, like the dot grid: round caps on zero-length dashes draw the dots, on
+                  each column and halfway between, so they line up with the grid. */}
+              <line
+                x1={slot / 2}
+                x2={WIDTH}
+                y1={y(tick)}
+                y2={y(tick)}
+                style={{ stroke: GRID_LINE }}
+                strokeWidth={1.25}
+                strokeLinecap="round"
+                strokeDasharray={`0 ${slot / 2}`}
+              />
+              {/* A card-coloured backing keeps the label clear of the dots behind it. Its
+                  width is estimated (about 6 units a character at this size), no measuring. */}
+              <rect
+                x={WIDTH - formatBaht(tick).replace(".00", "").length * 6 - 6}
+                y={y(tick) - 15}
+                width={formatBaht(tick).replace(".00", "").length * 6 + 6}
+                height={13}
+                rx={3}
+                style={{ fill: "var(--canvas)" }}
+              />
               <text x={WIDTH} y={y(tick) - 4} textAnchor="end" fontSize={10} style={{ fill: TEXT_SECONDARY }} className="tabular-nums">
                 {formatBaht(tick).replace(".00", "")}
               </text>
@@ -114,15 +153,24 @@ export function DailyChart({ daily, today, monthShort }: DailyChartProps) {
           {daily.map((amount, index) => {
             if (amount === 0) return null;
             const isSelected = index === selected;
+            const filled = (amount / top) * rows;
+            const whole = Math.floor(filled);
+            // The part of a step above the last whole dot, drawn as a smaller dot.
+            const part = filled - whole;
+            const dots = Array.from({ length: whole }, () => 1);
+            if (part > 0.05 || whole === 0) dots.push(Math.max(MIN_PART, Math.sqrt(part)));
             return (
-              <path
+              <g
                 key={index}
-                d={columnPath(index * slot + (slot - barWidth) / 2, barWidth, Math.max(2, (amount / top) * PLOT_HEIGHT))}
                 style={{ fill: BAR }}
                 // Emphasis: once a day is picked, the others step back.
                 fillOpacity={selected === null || isSelected ? 1 : 0.3}
                 className="transition-[fill-opacity] duration-150"
-              />
+              >
+                {dots.map((size, row) => (
+                  <circle key={row} cx={index * slot + slot / 2} cy={rowY(row)} r={slot * DOT_RADIUS * size} />
+                ))}
+              </g>
             );
           })}
 

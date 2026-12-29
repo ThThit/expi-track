@@ -18,7 +18,7 @@ import type { MissingField } from "@/features/slips/slip-result";
 import { createLimiter } from "@/utils/limit-concurrency";
 
 // 16px text in every field: smaller makes iPhone Safari zoom the page on focus.
-const fieldClass = `h-11 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-body focus-ring`;
+const fieldClass = `h-11 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-mute focus-ring`;
 
 /** CLAUDE.md: cap the slips per upload. Counts every row on screen, read or not. */
 const MAX_SLIPS = 20;

@@ -3,6 +3,7 @@
 ## Now
 
 - Monthly spending limit built; uncommitted, not user-confirmed.
+- Phone sheets swipe down to close; uncommitted on monthly-budget-limit; not user-confirmed.
 - Code-review fixes done on code-quality-fixes; not committed, not user-confirmed.
 - Phone-size UI pass and computer-only amount focus done; uncommitted, not user-confirmed.
 - Phase 5: 5a, 5b, 5d done; live on Vercel; live Google sign-in being fixed.
@@ -46,7 +47,7 @@
 ## Next step
 
 - Run budget migration on Neon before deploying; home page errors without it.
-- Test the monthly limit on your phone; then commit and open its PR.
+- Test monthly limit and swipe-down sheets on your phone; then commit and open PR.
 - Test code-quality-fixes on your phone; you commit, then merge after shopee-slip-read.
 - Test Shopee order reading on your iPhone; then open its PR.
 - Set Vercel function region to Singapore; then phase 5 step 5e live testing.
@@ -162,6 +163,8 @@
 - 2026-12-29: Add and edit focus amount on computers only; phones keep keyboard closed.
 - 2026-12-29: One monthly limit for all categories; applies from the month it's set.
 - 2026-12-29: Past months keep their own limit; changing it never rewrites history.
+- 2026-12-29: Phone sheets close by swipe down from the grabber; Cancel pill stays; computers unaffected.
+- 2026-12-29: Colour roles: ink primary, grey secondary, red destructive, blue links.
 
 ## Log
 
@@ -241,3 +244,5 @@
 - 2026-12-29: Phone-size UI check and computer-only amount focus done; uncommitted, not user-confirmed.
 - 2026-12-29: Monthly spending limit added: home shows left, over, daily allowance; not user-confirmed.
 - 2026-12-29: Budget migration applied locally; not yet on Neon.
+- 2026-12-29: Sheet Cancel is a grey pill; unset limit tile and placeholders muted; uncommitted, not user-confirmed.
+- 2026-12-29: Swipe-down close added to phone sheets; 10 swipe checks pass; not user-confirmed.
