@@ -47,6 +47,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Editor tooling, git-ignored: not this project's code.
+    ".github/**",
   ]),
 ]);
 

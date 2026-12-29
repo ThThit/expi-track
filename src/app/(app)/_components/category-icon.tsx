@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
-// The default categories each user starts with. Users can add their own; those get Other's look.
-export const DEFAULT_CATEGORIES = [
+import { type DefaultCategory, isDefaultCategory } from "@/utils/default-categories";
+
+// The order the category colours were validated in (colourblind-safe as neighbours), so the
+// split bar and the filter chips keep it. A user's own categories get Other's look.
+const COLOR_ORDER: readonly DefaultCategory[] = [
   "Transport",
   "Food",
   "Travel",
@@ -9,13 +12,7 @@ export const DEFAULT_CATEGORIES = [
   "Health",
   "Fun",
   "Other",
-] as const;
-
-export type DefaultCategory = (typeof DEFAULT_CATEGORIES)[number];
-
-function isDefaultCategory(name: string): name is DefaultCategory {
-  return (DEFAULT_CATEGORIES as readonly string[]).includes(name);
-}
+];
 
 /** The look a category name gets: its own for a default name, Other's for anything else. */
 export function categoryLook(name: string): DefaultCategory {
@@ -43,7 +40,7 @@ export function categoryColor(name: string) {
 
 /** Position in the fixed order the colours were validated in. The split bar sorts by it. */
 export function categoryColorRank(name: string): number {
-  return DEFAULT_CATEGORIES.indexOf(categoryLook(name));
+  return COLOR_ORDER.indexOf(categoryLook(name));
 }
 
 // Line icons on a soft rounded tile, like iOS settings rows.

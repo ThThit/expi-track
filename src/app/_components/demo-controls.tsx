@@ -3,9 +3,6 @@
 import { useFormStatus } from "react-dom";
 import { leaveDemo, resetDemo } from "@/features/demo/demo-actions";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 // Plain forms posting server actions: they work before JavaScript loads, and the button
 // shows progress while the server works. The actions read the user from the session.
 
@@ -34,7 +31,7 @@ function Submit({ idle, busy, className }: { idle: string; busy: string; classNa
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className={`press select-none [-webkit-touch-callout:none] disabled:opacity-60 ${focusRing} ${className}`}
+      className={`press select-none [-webkit-touch-callout:none] disabled:opacity-60 focus-ring ${className}`}
     >
       {pending ? busy : idle}
     </button>

@@ -96,10 +96,29 @@ export function nextMonthKey(monthKey: string): string {
   return month === 12 ? toMonthKey(year + 1, 1) : toMonthKey(year, month + 1);
 }
 
+/** Bangkok is always UTC+7: no daylight saving. */
+const BANGKOK_OFFSET_MS = 7 * 60 * 60 * 1000;
 
+/** "2026-12-28T14:30:05.000Z" read as Bangkok wall time: shifting by 7 hours and reading the UTC fields. */
+function bangkokWallIso(date: Date): string {
+  return new Date(date.getTime() + BANGKOK_OFFSET_MS).toISOString();
+}
 
 /** The Bangkok wall time of a moment, as <input type="datetime-local"> wants it: "2026-12-28T14:30". */
 export function toBangkokInputValue(date: Date): string {
-  // Bangkok is always UTC+7, so shifting by 7 hours and reading the UTC fields gives its wall time.
-  return new Date(date.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 16);
+  return bangkokWallIso(date).slice(0, 16);
+}
+
+const WALL_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/;
+
+/**
+ * Bangkok wall time, "2026-12-28T14:30" (seconds optional), to the exact moment it names.
+ * null when it isn't that shape or isn't a real time, such as 31 Nov or 25:00, which Date
+ * would quietly roll into the next day or month.
+ */
+export function parseBangkokWallTime(value: string): Date | null {
+  if (!WALL_TIME.test(value)) return null;
+  const date = new Date(`${value}+07:00`);
+  if (Number.isNaN(date.getTime())) return null;
+  return bangkokWallIso(date).slice(0, value.length) === value ? date : null;
 }

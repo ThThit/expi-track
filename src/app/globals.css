@@ -38,6 +38,8 @@
   --good-fg: #297a3a;
   --bad-bg: #f7d4d6;
   --bad-fg: #c50000;
+  /* A filled-in value to look at again (a placeholder time): softer than bad. */
+  --check-ring: #f59e0b99;
 
   /* Charts. --dot-ink is the landing canvas's dot colour as "r g b". */
   --chart-bar: #257de0;
@@ -109,6 +111,7 @@
   --good-fg: #53c556;
   --bad-bg: #3a1214;
   --bad-fg: #ff6b6b;
+  --check-ring: #fbbf24a6;
 
   --chart-bar: #338ced;
   --dot-ink: 237 237 237;
@@ -182,6 +185,22 @@ html {
   -webkit-tap-highlight-color: transparent;
   /* No font inflation when an iPhone turns to landscape. */
   -webkit-text-size-adjust: 100%;
+}
+
+/* The keyboard focus ring every control shares: link blue, shown only for keyboard focus. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+}
+
+/* The same ring drawn inside the edge, for rows in a rounded card that would clip it. */
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+  }
 }
 
 /* Taps fire at once instead of waiting to see if a double-tap zoom is coming. */

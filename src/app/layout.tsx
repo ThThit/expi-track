@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Expi Track: expenses from your bank slips",
   description:
-    "Upload a Thai bank payment slip. Claude reads it, you check the details, and the app saves the expense. See monthly totals on any device.",
+    "Upload a Thai bank payment slip or a Shopee order screenshot. Claude reads it, you check the details, and the app saves the expense. See monthly totals on any device.",
 };
 
 export const viewport: Viewport = {
@@ -40,7 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {/* Vercel Web Analytics: anonymous page views, no cookies. Off until enabled in Vercel. */}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { getClaude, SLIP_MODEL } from "@/lib/claude";
 import { isDemoUser } from "@/lib/demo";
+import { parseBangkokWallTime } from "@/utils/bangkok-time";
 import { normalizeRefId } from "@/utils/ref-id";
 import { orderIdDay, placeholderPaidAt } from "./order-id-day";
 import type { SlipImage } from "./slip-file";
@@ -76,11 +77,9 @@ const LOOKS_LIKE_ACCOUNT_NUMBER = /\d(?:[\s-]?\d){5,}/;
 
 /** "2026-12-25T20:10" is a real moment (not 31 Nov, not 25:99), from 2000 up to now. */
 function isRealBangkokTime(value: string): boolean {
-  const date = new Date(`${value}+07:00`);
-  if (Number.isNaN(date.getTime())) return false;
-  const roundTrip = new Date(date.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, value.length);
+  const date = parseBangkokWallTime(value);
   const fiveMinutes = 5 * 60 * 1000;
-  return roundTrip === value && date.getUTCFullYear() >= 2000 && date.getTime() <= Date.now() + fiveMinutes;
+  return date !== null && date.getUTCFullYear() >= 2000 && date.getTime() <= Date.now() + fiveMinutes;
 }
 
 /**

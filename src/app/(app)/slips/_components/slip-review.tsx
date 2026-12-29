@@ -1,121 +1,32 @@
 "use client";
 
 import { type ChangeEvent, type ReactNode, useEffect, useId, useReducer, useRef, useState, useTransition } from "react";
+import { requestRead } from "@/app/(app)/slips/_lib/request-read";
 import { shrinkSlipImage } from "@/app/(app)/slips/_lib/shrink-image";
+import {
+  newSlipRow,
+  notSavedReason,
+  saveSummary,
+  slipRowsReducer,
+  type SlipRow as Row,
+  type SlipValues,
+} from "@/app/(app)/slips/_lib/slip-rows";
 import type { FormCategory } from "@/features/expenses/expense-categories";
-import type { ExpenseField } from "@/features/expenses/expense-form-state";
 import { MAX_NOTE_LENGTH } from "@/features/expenses/expense-input";
-import { saveSlipExpenses, type SlipSaveOutcome } from "@/features/expenses/save-slip-expenses";
-import { type MissingField, type SlipDraft, slipReadResultSchema } from "@/features/slips/slip-result";
+import { saveSlipExpenses } from "@/features/expenses/save-slip-expenses";
+import type { MissingField } from "@/features/slips/slip-result";
 import { createLimiter } from "@/utils/limit-concurrency";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 // 16px text in every field: smaller makes iPhone Safari zoom the page on focus.
-const fieldClass = `h-11 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-body ${focusRing}`;
+const fieldClass = `h-11 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-body focus-ring`;
 
 /** CLAUDE.md: cap the slips per upload. Counts every row on screen, read or not. */
 const MAX_SLIPS = 20;
 /** Slips read at the same time. The rest wait their turn. */
 const READ_AT_ONCE = 3;
 
-type Values = { amount: string; paidAt: string; note: string; categoryId: string };
-
-type Row = {
-  key: string;
-  fileName: string;
-  /** The shrunk JPEG, kept in memory only so Retry needn't shrink again. */
-  image: Blob | null;
-  previewUrl: string | null;
-  status: "waiting" | "reading" | "read" | "failed";
-  error: string;
-  values: Values;
-  refId: string | null;
-  missing: MissingField[];
-  /** The time is a placeholder (a Shopee order showed only its day). Cleared once edited. */
-  timeToCheck: boolean;
-  /** From the last Save all: what stopped this row, per field and for the whole row. */
-  saveErrors: Partial<Record<ExpenseField, string>>;
-  saveMessage: string;
-};
-
-type Action =
-  | { type: "added"; rows: Row[] }
-  | { type: "queued"; key: string }
-  | { type: "reading"; key: string }
-  | { type: "prepared"; key: string; image: Blob; previewUrl: string }
-  | { type: "read"; key: string; draft: SlipDraft }
-  | { type: "failed"; key: string; error: string }
-  | { type: "edited"; key: string; field: keyof Values; value: string }
-  | { type: "removed"; key: string }
-  | { type: "saved"; keys: string[] }
-  | { type: "notSaved"; key: string; fieldErrors: Partial<Record<ExpenseField, string>>; message: string };
-
-const EMPTY_VALUES: Values = { amount: "", paidAt: "", note: "", categoryId: "" };
-
-function rowsReducer(rows: Row[], action: Action): Row[] {
-  if (action.type === "added") return [...rows, ...action.rows];
-  if (action.type === "removed") return rows.filter((row) => row.key !== action.key);
-  if (action.type === "saved") return rows.filter((row) => !action.keys.includes(row.key));
-  // A result for a row the user already removed changes nothing.
-  return rows.map((row) => {
-    if (row.key !== action.key) return row;
-    switch (action.type) {
-      case "queued":
-        return { ...row, status: "waiting", error: "" };
-      case "reading":
-        return { ...row, status: "reading", error: "" };
-      case "prepared":
-        return { ...row, image: action.image, previewUrl: action.previewUrl };
-      case "read": {
-        const { draft } = action;
-        return {
-          ...row,
-          status: "read",
-          values: { amount: draft.amount, paidAt: draft.paidAt, note: draft.note, categoryId: draft.categoryId },
-          refId: draft.refId,
-          missing: draft.missing,
-          timeToCheck: draft.timeToCheck,
-        };
-      }
-      case "failed":
-        return { ...row, status: "failed", error: action.error };
-      case "edited":
-        // Editing a field clears its save error; the next Save all checks it again.
-        return {
-          ...row,
-          values: { ...row.values, [action.field]: action.value },
-          timeToCheck: action.field === "paidAt" ? false : row.timeToCheck,
-          saveErrors: { ...row.saveErrors, [action.field]: undefined },
-        };
-      case "notSaved":
-        return { ...row, saveErrors: action.fieldErrors, saveMessage: action.message };
-    }
-  });
-}
-
-/** Sends one shrunk slip to the server and checks the answer before trusting it. */
-async function requestRead(
-  image: Blob,
-  signal: AbortSignal,
-): Promise<{ ok: true; draft: SlipDraft } | { ok: false; error: string }> {
-  const body = new FormData();
-  body.append("slip", image, "slip.jpg");
-  let response: Response;
-  try {
-    response = await fetch("/api/slips/read", { method: "POST", body, signal });
-  } catch {
-    // Also reached when the row was removed or the screen closed; that result is ignored.
-    return { ok: false, error: "You seem to be offline. Retry this slip." };
-  }
-  const parsed = slipReadResultSchema.safeParse(await response.json().catch(() => null));
-  if (!parsed.success) return { ok: false, error: "Something went wrong reading this slip. Retry it." };
-  return parsed.data;
-}
-
 export function SlipReview({ categories }: { categories: readonly FormCategory[] }) {
-  const [rows, dispatch] = useReducer(rowsReducer, []);
+  const [rows, dispatch] = useReducer(slipRowsReducer, []);
   const [limit] = useState(() => createLimiter(READ_AT_ONCE));
   /** How many photos the last pick left out because the list was full. */
   const [leftOut, setLeftOut] = useState(0);
@@ -193,20 +104,7 @@ export function SlipReview({ categories }: { categories: readonly FormCategory[]
     event.target.value = "";
     if (files.length === 0) return;
 
-    const added: Row[] = files.map((file) => ({
-      key: crypto.randomUUID(),
-      fileName: file.name,
-      image: null,
-      previewUrl: null,
-      status: "waiting",
-      error: "",
-      values: EMPTY_VALUES,
-      refId: null,
-      missing: [],
-      timeToCheck: false,
-      saveErrors: {},
-      saveMessage: "",
-    }));
+    const added = files.map((file) => newSlipRow(crypto.randomUUID(), file.name));
     dispatch({ type: "added", rows: added });
     added.forEach((row, i) => {
       originals.current.set(row.key, files[i]);
@@ -332,19 +230,23 @@ export function SlipReview({ categories }: { categories: readonly FormCategory[]
         </p>
       )}
 
-      <ul className="flex flex-col gap-3">
-        {rows.map((row) => (
-          <li key={row.key}>
-            <SlipRow
-              row={row}
-              categories={categories}
-              onEdit={(field, value) => dispatch({ type: "edited", key: row.key, field, value })}
-              onRetry={() => retry(row)}
-              onRemove={() => remove(row)}
-            />
-          </li>
-        ))}
-      </ul>
+      {/* Locked while saving: the rows were sent as they were, so an edit or a Remove now
+          would be lost when the saved rows leave the list. */}
+      <fieldset disabled={saving} className="min-w-0 transition-opacity disabled:opacity-60">
+        <ul className="flex flex-col gap-3">
+          {rows.map((row) => (
+            <li key={row.key}>
+              <SlipRow
+                row={row}
+                categories={categories}
+                onEdit={(field, value) => dispatch({ type: "edited", key: row.key, field, value })}
+                onRetry={() => retry(row)}
+                onRemove={() => remove(row)}
+              />
+            </li>
+          ))}
+        </ul>
+      </fieldset>
 
       {done > 0 && (
         // Stays in reach at the bottom of a long list: above the phone tab bar, at the page
@@ -355,7 +257,7 @@ export function SlipReview({ categories }: { categories: readonly FormCategory[]
             onClick={saveAll}
             disabled={saving}
             aria-busy={saving}
-            className={`press h-12 w-full select-none rounded-full bg-ink text-[17px] font-semibold text-on-ink shadow-float [-webkit-touch-callout:none] hover:bg-ink-hover disabled:opacity-60 ${focusRing}`}
+            className={`press h-12 w-full select-none rounded-full bg-ink text-[17px] font-semibold text-on-ink shadow-float [-webkit-touch-callout:none] hover:bg-ink-hover disabled:opacity-60 focus-ring`}
           >
             {saving ? "Saving…" : done === 1 ? "Save 1 slip" : `Save ${done} slips`}
           </button>
@@ -368,39 +270,6 @@ export function SlipReview({ categories }: { categories: readonly FormCategory[]
   );
 }
 
-/** What to show on a row Save all skipped. */
-function notSavedReason(outcome: Exclude<SlipSaveOutcome, { status: "saved" }>): {
-  fieldErrors: Partial<Record<ExpenseField, string>>;
-  message: string;
-} {
-  if (outcome.status === "duplicate") {
-    return {
-      fieldErrors: {},
-      message:
-        outcome.where === "saved"
-          ? "Already saved: this slip is in your expenses. Remove it."
-          : "Already in this list: the same slip is above. Remove this one.",
-    };
-  }
-  return {
-    fieldErrors: outcome.fieldErrors,
-    message: outcome.message ?? "Fix the marked fields, then save again.",
-  };
-}
-
-/** One line for the whole save: what was saved, and what wasn't and why. */
-function saveSummary(outcomes: SlipSaveOutcome[]): { tone: "good" | "bad"; text: string } {
-  const count = (status: SlipSaveOutcome["status"]) => outcomes.filter((o) => o.status === status).length;
-  const saved = count("saved");
-  const duplicates = count("duplicate");
-  const invalid = count("invalid");
-  const parts: string[] = [];
-  if (saved > 0) parts.push(`Saved ${saved} ${saved === 1 ? "expense" : "expenses"}.`);
-  if (duplicates > 0) parts.push(`${duplicates} already saved, so skipped.`);
-  if (invalid > 0) parts.push(`${invalid} need${invalid === 1 ? "s" : ""} fixing below.`);
-  return { tone: duplicates + invalid === 0 ? "good" : "bad", text: parts.join(" ") };
-}
-
 function SlipRow({
   row,
   categories,
@@ -410,7 +279,7 @@ function SlipRow({
 }: {
   row: Row;
   categories: readonly FormCategory[];
-  onEdit: (field: keyof Values, value: string) => void;
+  onEdit: (field: keyof SlipValues, value: string) => void;
   onRetry: () => void;
   onRemove: () => void;
 }) {
@@ -452,7 +321,7 @@ function SlipRow({
             type="button"
             onClick={onRemove}
             aria-label={`Remove ${row.fileName || "this slip"}`}
-            className={`press inline-flex h-11 select-none items-center rounded-full px-3 text-[15px] font-medium text-link ${focusRing}`}
+            className={`press inline-flex h-11 select-none items-center rounded-full px-3 text-[15px] font-medium text-link focus-ring`}
           >
             Remove
           </button>
@@ -460,7 +329,7 @@ function SlipRow({
             <button
               type="button"
               onClick={onRetry}
-              className={`press inline-flex h-11 select-none items-center rounded-full px-3 text-[15px] font-medium text-link ${focusRing}`}
+              className={`press inline-flex h-11 select-none items-center rounded-full px-3 text-[15px] font-medium text-link focus-ring`}
             >
               Retry
             </button>
@@ -561,7 +430,7 @@ function Field({
   const ring = flagged
     ? "rounded-xl ring-2 ring-[var(--bad-fg)]/50"
     : check
-      ? "rounded-xl ring-2 ring-amber-500/60"
+      ? "rounded-xl ring-2 ring-[var(--check-ring)]"
       : undefined;
   return (
     <div>

@@ -2,9 +2,7 @@ import "server-only";
 import { and, asc, eq, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { categories } from "@/lib/db/schema";
-
-/** The categories every user starts with (CLAUDE.md), in the order the form shows them. */
-const DEFAULT_CATEGORIES = ["Food", "Transport", "Shopping", "Bills", "Health", "Fun", "Travel", "Other"];
+import { DEFAULT_CATEGORIES } from "@/utils/default-categories";
 
 export type FormCategory = { id: string; name: string };
 

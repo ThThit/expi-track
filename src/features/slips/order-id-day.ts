@@ -1,3 +1,5 @@
+import { parseBangkokWallTime } from "@/utils/bangkok-time";
+
 // A Shopee Order ID starts with the day the order was placed: "261227…" is 2026-12-27.
 // Used only when the order screen shows no payment or order time, so the expense still lands
 // on the right day; the review row then asks the user to check the time.
@@ -13,12 +15,11 @@ export function orderIdDay(refId: string | null, now: Date = new Date()): string
   const match = refId ? SHOPEE_ORDER_ID.exec(refId) : null;
   if (!match) return null;
   const [, yy, mm, dd] = match;
+  if (Number(yy) < 20) return null;
   const day = `20${yy}-${mm}-${dd}`;
-  const date = new Date(`${day}T00:00:00+07:00`);
-  if (Number.isNaN(date.getTime())) return null;
-  // Round trip in Bangkok time: rejects days like 2026-11-31 that Date quietly rolls over.
-  const bangkok = new Date(date.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  if (bangkok !== day || date.getUTCFullYear() < 2020 || date.getTime() > now.getTime()) return null;
+  // null for a day that doesn't exist, such as 2026-11-31.
+  const start = parseBangkokWallTime(`${day}T00:00`);
+  if (!start || start.getTime() > now.getTime()) return null;
   return day;
 }
 

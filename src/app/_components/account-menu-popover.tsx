@@ -4,9 +4,6 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 type AccountMenuPopoverProps = {
   name: string;
   email: string;
@@ -40,7 +37,7 @@ export function AccountMenuPopover({ name, email }: AccountMenuPopoverProps) {
         type="button"
         popoverTarget={menuId}
         aria-label={`Account: ${name || email}`}
-        className={`menu-anchor press inline-flex size-11 select-none items-center justify-center rounded-full bg-canvas-soft-2 text-sm font-semibold text-ink [-webkit-touch-callout:none] hover:bg-hairline ${focusRing}`}
+        className={`menu-anchor press inline-flex size-11 select-none items-center justify-center rounded-full bg-canvas-soft-2 text-sm font-semibold text-ink [-webkit-touch-callout:none] hover:bg-hairline focus-ring`}
       >
         {initial}
       </button>
@@ -59,7 +56,7 @@ export function AccountMenuPopover({ name, email }: AccountMenuPopoverProps) {
           onClick={signOut}
           disabled={pending}
           aria-busy={pending}
-          className={`press mt-1 flex h-11 w-full select-none items-center rounded-xl px-3 text-left text-sm font-medium text-[var(--bad-fg)] hover:bg-canvas-soft-2 disabled:opacity-60 ${focusRing}`}
+          className={`press mt-1 flex h-11 w-full select-none items-center rounded-xl px-3 text-left text-sm font-medium text-[var(--bad-fg)] hover:bg-canvas-soft-2 disabled:opacity-60 focus-ring`}
         >
           {pending ? "Signing out…" : "Sign out"}
         </button>

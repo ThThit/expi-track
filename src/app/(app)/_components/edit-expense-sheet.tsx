@@ -2,15 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { ExpenseFormFields, type ExpenseFieldValues } from "@/app/(app)/_components/expense-form-fields";
+import {
+  ExpenseFormFields,
+  FIRST_ATTEMPT,
+  submittedValues,
+  type ExpenseFieldValues,
+  type ExpenseFormAttempt,
+} from "@/app/(app)/_components/expense-form-fields";
 import { ExpenseSheet } from "@/app/(app)/_components/expense-sheet";
 import { deleteExpense } from "@/features/expenses/delete-expense";
 import type { FormCategory } from "@/features/expenses/expense-categories";
 import { IDLE, type ExpenseFormState } from "@/features/expenses/expense-form-state";
 import { updateExpense } from "@/features/expenses/update-expense";
-
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 
 type EditExpenseSheetProps = {
   expenseId: string;
@@ -74,13 +77,13 @@ function EditForm({
   maxPaidAt: string;
   onDone: () => void;
 }) {
-  const [state, action, pending] = useActionState(
-    async (previous: ExpenseFormState, formData: FormData) => {
-      const next = await updateExpense(previous, formData);
+  const [{ state, values }, action, pending] = useActionState(
+    async (previous: ExpenseFormAttempt, formData: FormData): Promise<ExpenseFormAttempt> => {
+      const next = await updateExpense(previous.state, formData);
       if (next.status === "saved") onDone();
-      return next;
+      return { state: next, values: next.status === "error" ? submittedValues(formData) : null };
     },
-    IDLE,
+    FIRST_ATTEMPT,
   );
   const errors = state.status === "error" ? state.fieldErrors : {};
 
@@ -88,7 +91,8 @@ function EditForm({
     <form action={action} noValidate className="flex flex-col gap-5">
       {/* Which expense to change. The server still checks it belongs to the signed-in user. */}
       <input type="hidden" name="id" value={expenseId} />
-      <ExpenseFormFields defaults={defaults} categories={categories} errors={errors} maxPaidAt={maxPaidAt} />
+      {/* After a refused save, the fields keep the edits instead of going back to the saved values. */}
+      <ExpenseFormFields defaults={values ?? defaults} categories={categories} errors={errors} maxPaidAt={maxPaidAt} />
       {state.status === "error" && state.formError && (
         <p role="alert" className="rounded-xl bg-[var(--bad-bg)] px-3 py-2 text-sm text-[var(--bad-fg)]">
           {state.formError}
@@ -98,7 +102,7 @@ function EditForm({
         type="submit"
         disabled={pending}
         aria-busy={pending}
-        className={`press h-12 w-full select-none rounded-full bg-ink text-[17px] font-semibold text-on-ink hover:bg-ink-hover disabled:opacity-60 ${focusRing}`}
+        className={`press h-12 w-full select-none rounded-full bg-ink text-[17px] font-semibold text-on-ink hover:bg-ink-hover disabled:opacity-60 focus-ring`}
       >
         {pending ? "Saving…" : "Save changes"}
       </button>
@@ -123,7 +127,7 @@ function DeleteExpense({ expenseId, onDone }: { expenseId: string; onDone: () =>
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className={`press mt-3 h-11 w-full select-none rounded-full text-[15px] font-medium text-[var(--bad-fg)] hover:bg-canvas-soft-2 ${focusRing}`}
+        className={`press mt-3 h-11 w-full select-none rounded-full text-[15px] font-medium text-[var(--bad-fg)] hover:bg-canvas-soft-2 focus-ring`}
       >
         Delete expense
       </button>
@@ -143,7 +147,7 @@ function DeleteExpense({ expenseId, onDone }: { expenseId: string; onDone: () =>
         <button
           type="button"
           onClick={() => setConfirming(false)}
-          className={`press h-11 flex-1 select-none rounded-full bg-canvas text-[15px] font-medium text-ink ${focusRing}`}
+          className={`press h-11 flex-1 select-none rounded-full bg-canvas text-[15px] font-medium text-ink focus-ring`}
         >
           Keep it
         </button>
@@ -151,7 +155,7 @@ function DeleteExpense({ expenseId, onDone }: { expenseId: string; onDone: () =>
           type="submit"
           disabled={pending}
           aria-busy={pending}
-          className={`press h-11 flex-1 select-none rounded-full bg-[var(--bad-fg)] text-[15px] font-semibold text-white disabled:opacity-60 ${focusRing}`}
+          className={`press h-11 flex-1 select-none rounded-full bg-[var(--bad-fg)] text-[15px] font-semibold text-white disabled:opacity-60 focus-ring`}
         >
           {pending ? "Deleting…" : "Delete"}
         </button>

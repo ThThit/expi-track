@@ -4,9 +4,9 @@ import {
   categoryColor,
   categoryColorRank,
   categoryLook,
-  type DefaultCategory,
 } from "@/app/(app)/_components/category-icon";
 import type { CategoryTotal } from "@/features/expenses/summary";
+import type { DefaultCategory } from "@/utils/default-categories";
 import { formatBaht } from "@/utils/money";
 
 // Text inside a solid block: white, except near-black on yellow and gray (see globals.css).
@@ -22,9 +22,6 @@ const LABEL_ON_FILL: Record<DefaultCategory, string> = {
 };
 
 const percent = new Intl.NumberFormat("en-GB", { style: "percent", maximumFractionDigits: 0 });
-
-const focusRing =
-  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-link";
 
 type CategoryBreakdownProps = {
   totals: readonly CategoryTotal[];
@@ -96,7 +93,7 @@ export function CategoryBreakdown({ totals, monthTotal, monthLabel, categoryHref
           <li key={entry.categoryId}>
             <Link
               href={categoryHref(entry.categoryId)}
-              className={`press flex items-center gap-3 rounded-xl px-2 py-2.5 select-none [-webkit-touch-callout:none] hover:bg-canvas-soft-2 ${focusRing}`}
+              className={`press flex items-center gap-3 rounded-xl px-2 py-2.5 select-none [-webkit-touch-callout:none] hover:bg-canvas-soft-2 focus-ring-inset`}
             >
               <CategoryIcon category={entry.category} />
               <div className="min-w-0 flex-1">

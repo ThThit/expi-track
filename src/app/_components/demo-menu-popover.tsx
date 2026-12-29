@@ -3,9 +3,6 @@
 import { useId } from "react";
 import { LeaveDemoButton, ResetDemoButton } from "@/app/_components/demo-controls";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 // The account menu for a demo visitor. There is no real name or email to show, and
 // leaving deletes the demo instead of only signing out.
 export function DemoMenuPopover({ lifetimeHours }: { lifetimeHours: number }) {
@@ -16,7 +13,7 @@ export function DemoMenuPopover({ lifetimeHours }: { lifetimeHours: number }) {
         type="button"
         popoverTarget={menuId}
         aria-label="Demo account"
-        className={`menu-anchor press inline-flex size-11 select-none items-center justify-center rounded-full bg-canvas-soft-2 text-sm font-semibold text-ink [-webkit-touch-callout:none] hover:bg-hairline ${focusRing}`}
+        className={`menu-anchor press inline-flex size-11 select-none items-center justify-center rounded-full bg-canvas-soft-2 text-sm font-semibold text-ink [-webkit-touch-callout:none] hover:bg-hairline focus-ring`}
       >
         D
       </button>

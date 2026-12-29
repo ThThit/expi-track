@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { user } from "@/lib/db/auth-schema";
 import { categories, demoStarts, expenses } from "@/lib/db/schema";
 import { buildSampleExpenses, checkSampleExpenses, SAMPLE_CATEGORIES } from "@/features/demo/sample-expenses";
+import type { DefaultCategory } from "@/utils/default-categories";
 
 /** A demo account and its data are deleted this long after it was made. */
 export const DEMO_LIFETIME_HOURS = 24;
@@ -105,7 +106,9 @@ export async function fillDemoAccount(
     await tx.delete(categories).where(eq(categories.userId, userId));
     const made = await tx
       .insert(categories)
-      .values(SAMPLE_CATEGORIES.map((name) => ({ userId, name })))
+      // sample-expenses.ts keeps its own list (the seed script runs it with no imports);
+      // satisfies makes the build fail if it ever names a category the defaults don't have.
+      .values((SAMPLE_CATEGORIES satisfies readonly DefaultCategory[]).map((name) => ({ userId, name })))
       .returning({ id: categories.id, name: categories.name });
     const idByName = new Map(made.map((category) => [category.name, category.id]));
 

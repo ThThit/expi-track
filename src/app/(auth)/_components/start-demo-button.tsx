@@ -20,7 +20,7 @@ function SubmitButton() {
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="press inline-flex h-12 w-full select-none items-center justify-center gap-2 rounded-full bg-ink text-base font-medium text-on-ink [-webkit-touch-callout:none] hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-60"
+      className="press inline-flex h-12 w-full select-none items-center justify-center gap-2 rounded-full bg-ink text-base font-medium text-on-ink [-webkit-touch-callout:none] hover:bg-ink-hover focus-ring disabled:opacity-60"
     >
       {pending ? "Filling your demo…" : "Start the demo"}
     </button>

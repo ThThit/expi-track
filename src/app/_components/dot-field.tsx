@@ -460,7 +460,7 @@ export function DotField() {
         type="button"
         onClick={() => setPaused((current) => !current)}
         aria-label={paused ? "Play animations" : "Pause animations"}
-        className="press absolute right-4 bottom-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-canvas text-ink shadow-card hover:bg-canvas-soft-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link motion-reduce:hidden sm:right-6"
+        className="press absolute right-4 bottom-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-canvas text-ink shadow-card hover:bg-canvas-soft-2 focus-ring motion-reduce:hidden sm:right-6"
       >
         {paused ? (
           <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="currentColor">

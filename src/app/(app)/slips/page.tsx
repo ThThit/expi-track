@@ -12,9 +12,6 @@ export const metadata: Metadata = {
   title: "Read slips · Expi Track",
 };
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 export default function SlipsPage() {
   return (
     <PageShell>
@@ -24,7 +21,7 @@ export default function SlipsPage() {
         actions={
           <Link
             href="/home"
-            className={`press mb-1 inline-flex h-11 select-none items-center rounded-full px-3 text-[17px] font-medium text-link ${focusRing}`}
+            className={`press mb-1 inline-flex h-11 select-none items-center rounded-full px-3 text-[17px] font-medium text-link focus-ring`}
           >
             Done
           </Link>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
-// Sign-in and sign-up share this frame. The (auth) group keeps the URLs as /sign-in and /sign-up.
+// Sign-in and the demo page share this frame. The (auth) group keeps the URLs as /sign-in and /demo.
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="relative isolate flex flex-1 flex-col bg-canvas-soft min-h-svh">
@@ -20,7 +20,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <Link
             href="/"
             translate="no"
-            className="-ml-2 inline-flex h-11 select-none items-center gap-1 rounded-full px-2 text-base font-semibold tracking-[-0.6px] text-ink transition-opacity [-webkit-touch-callout:none] active:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+            className="-ml-2 inline-flex h-11 select-none items-center gap-1 rounded-full px-2 text-base font-semibold tracking-[-0.6px] text-ink transition-opacity [-webkit-touch-callout:none] active:opacity-60 focus-ring"
           >
             <svg
               aria-hidden="true"

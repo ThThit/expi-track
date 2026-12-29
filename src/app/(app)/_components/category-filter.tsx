@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { categoryColor } from "@/app/(app)/_components/category-icon";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 type CategoryFilterProps = {
   /** The categories to offer, in the order to show them, each with its filter link. */
   options: readonly { id: string; name: string; count: number; href: string }[];
@@ -17,7 +14,7 @@ type CategoryFilterProps = {
 // Each chip is a link (?category=), so Back and reload keep the filter.
 export function CategoryFilter({ options, selectedId, allHref }: CategoryFilterProps) {
   if (options.length === 0) return null;
-  const chip = `press inline-flex h-9 shrink-0 select-none items-center gap-2 rounded-full px-3.5 text-sm font-medium whitespace-nowrap [-webkit-touch-callout:none] ${focusRing}`;
+  const chip = `press inline-flex h-9 shrink-0 select-none items-center gap-2 rounded-full px-3.5 text-sm font-medium whitespace-nowrap [-webkit-touch-callout:none] focus-ring`;
   const on = "bg-ink text-on-ink";
   const off = "bg-canvas text-ink shadow-card hover:bg-canvas-soft-2";
 

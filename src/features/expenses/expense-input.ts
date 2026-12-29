@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseBangkokWallTime } from "@/utils/bangkok-time";
 import { parseBahtToSatang } from "@/utils/money";
 
 // What a person types to add or edit an expense by hand. The server checks it with this
@@ -43,10 +44,9 @@ const paidAt = z
   .string({ error: "Pick a date and time." })
   .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/, { error: "Pick a date and time." })
   .transform((value, ctx) => {
-    const date = new Date(`${value}+07:00`);
-    // Catches impossible dates such as 31 Nov, which Date would roll into December.
-    const roundTrip = new Date(date.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, value.length);
-    if (Number.isNaN(date.getTime()) || roundTrip !== value) {
+    // null for impossible dates such as 31 Nov, which Date would roll into December.
+    const date = parseBangkokWallTime(value);
+    if (!date) {
       ctx.addIssue({ code: "custom", message: "That date doesn't exist." });
       return z.NEVER;
     }

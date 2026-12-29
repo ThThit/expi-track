@@ -4,7 +4,7 @@
 
 **Snap your Thai bank slips. Your spending adds itself up.**
 
-A mobile-first expense tracker that reads payment slips with Claude, lets you check them, and saves them in one tap.
+A mobile-first expense tracker that reads Thai bank slips and Shopee orders with Claude, lets you check them, and saves them in one tap.
 
 [**Open the live app →**](https://expi-track-eight.vercel.app) &nbsp;·&nbsp; Try the demo: made-up data, no sign-in
 
@@ -25,9 +25,9 @@ A mobile-first expense tracker that reads payment slips with Claude, lets you ch
 </td>
 <td>
 
-**1. Pick slips.** Choose up to 20 from your photo library, or take a photo.
+**1. Pick slips.** Choose up to 20 bank slips or Shopee order screenshots from your photo library, or take a photo.
 
-**2. Claude reads them.** Each slip is read on its own, three at a time, so one blurry photo never holds up the rest. Thai memos come back in plain English ("ข้าวมันไก่" becomes *Chicken rice*), and the category is picked from your own list.
+**2. Claude reads them.** Each slip is read on its own, three at a time, so one blurry photo never holds up the rest. Thai memos come back in plain English ("ข้าวมันไก่" becomes *Chicken rice*), and the category is picked from your own list. For a Shopee order, only the Order Total counts, after discounts and shipping, and the Order ID stops it being saved twice.
 
 **3. You check them.** Every field can be edited. Anything Claude couldn't read clearly is left empty and marked, never guessed.
 
@@ -59,7 +59,7 @@ A mobile-first expense tracker that reads payment slips with Claude, lets you ch
 ## Private by design
 
 - **Slip photos are never stored.** They're read in memory, sent only to Claude, and dropped. Only the details you confirm are saved.
-- **No names or account numbers.** The app never asks Claude for them, and a note that looks like an account number is discarded.
+- **No names, account numbers or addresses.** The app never asks Claude for them, not even the name, phone number or delivery address on a Shopee order, and a note that looks like an account number is discarded.
 - **Your data is yours.** Every query is tied to your own account; sign-in is Google only, and new accounts are invite-only.
 - **The demo is separate.** Each visitor gets a private, temporary account with made-up data, deleted after 24 hours. It never calls the AI.
 
