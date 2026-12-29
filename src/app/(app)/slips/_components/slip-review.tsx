@@ -33,6 +33,8 @@ type Row = {
   values: Values;
   refId: string | null;
   missing: MissingField[];
+  /** The time is a placeholder (a Shopee order showed only its day). Cleared once edited. */
+  timeToCheck: boolean;
   /** From the last Save all: what stopped this row, per field and for the whole row. */
   saveErrors: Partial<Record<ExpenseField, string>>;
   saveMessage: string;
@@ -74,6 +76,7 @@ function rowsReducer(rows: Row[], action: Action): Row[] {
           values: { amount: draft.amount, paidAt: draft.paidAt, note: draft.note, categoryId: draft.categoryId },
           refId: draft.refId,
           missing: draft.missing,
+          timeToCheck: draft.timeToCheck,
         };
       }
       case "failed":
@@ -83,6 +86,7 @@ function rowsReducer(rows: Row[], action: Action): Row[] {
         return {
           ...row,
           values: { ...row.values, [action.field]: action.value },
+          timeToCheck: action.field === "paidAt" ? false : row.timeToCheck,
           saveErrors: { ...row.saveErrors, [action.field]: undefined },
         };
       case "notSaved":
@@ -199,6 +203,7 @@ export function SlipReview({ categories }: { categories: readonly FormCategory[]
       values: EMPTY_VALUES,
       refId: null,
       missing: [],
+      timeToCheck: false,
       saveErrors: {},
       saveMessage: "",
     }));
@@ -293,8 +298,13 @@ export function SlipReview({ categories }: { categories: readonly FormCategory[]
         <p className="pt-2 text-center text-sm text-body">
           {room === 0
             ? `That's ${MAX_SLIPS} slips, the most at once. Remove some to add others.`
-            : `Up to ${MAX_SLIPS} at a time. Photos stay on your phone until you choose them, and are never saved.`}
+            : `Bank slips or Shopee orders, up to ${MAX_SLIPS} at a time. Photos stay on your phone until you choose them, and are never saved.`}
         </p>
+        {rows.length === 0 && (
+          <p className="pt-1 text-center text-xs text-body">
+            Shopee: screenshot the part of Order Details with the Order ID. Add the order or its bank slip, not both.
+          </p>
+        )}
       </div>
 
       {leftOut > 0 && (
@@ -491,6 +501,7 @@ function SlipRow({
               label="Date and time (Bangkok)"
               htmlFor={`${id}-paid-at`}
               missing={ask("paidAt", row.values.paidAt)}
+              check={row.timeToCheck ? "Only the day is on this order. Check the time." : undefined}
               error={row.saveErrors.paidAt}
             >
               <input
@@ -531,6 +542,7 @@ function Field({
   label,
   htmlFor,
   missing = false,
+  check,
   hint,
   error,
   children,
@@ -538,23 +550,32 @@ function Field({
   label: string;
   htmlFor: string;
   missing?: boolean;
+  /** A value was filled in but should be looked at: a softer flag than missing. */
+  check?: string;
   hint?: string;
   /** Why the last save refused this field. Shown instead of the "couldn't read" note. */
   error?: string;
   children: ReactNode;
 }) {
   const flagged = missing || Boolean(error);
+  const ring = flagged
+    ? "rounded-xl ring-2 ring-[var(--bad-fg)]/50"
+    : check
+      ? "rounded-xl ring-2 ring-amber-500/60"
+      : undefined;
   return (
     <div>
       <label htmlFor={htmlFor} className="flex justify-between gap-2 pb-1 text-sm font-medium text-body">
         {label}
         {hint && <span className="truncate font-normal">{hint}</span>}
       </label>
-      <div className={flagged ? "rounded-xl ring-2 ring-[var(--bad-fg)]/50" : undefined}>{children}</div>
+      <div className={ring}>{children}</div>
       {error ? (
         <p className="pt-1 text-xs text-[var(--bad-fg)]">{error}</p>
+      ) : missing ? (
+        <p className="pt-1 text-xs text-[var(--bad-fg)]">Couldn&apos;t read this. Fill it in.</p>
       ) : (
-        missing && <p className="pt-1 text-xs text-[var(--bad-fg)]">Couldn&apos;t read this. Fill it in.</p>
+        check && <p className="pt-1 text-xs text-body">{check}</p>
       )}
     </div>
   );

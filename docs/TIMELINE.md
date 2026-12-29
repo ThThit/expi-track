@@ -2,7 +2,8 @@
 
 ## Now
 
-- Phase 5: step 5b done; live site on Vercel. Google sign-in on live address being fixed.
+- Phase 5: 5a, 5b, 5d done; live on Vercel; live Google sign-in being fixed.
+- Shopee order screenshots now read too; uncommitted on shopee-orders, not user-confirmed.
 - Repo made public; README rewritten with made-up screenshots and GIF; not yet seen on GitHub.
 - Vercel fork protection on; GitHub ruleset on main being set up.
 - Phase 3 demo mode written on demo-mode; two migrations added; uncommitted, not browser-tested.
@@ -41,6 +42,8 @@
 
 ## Next step
 
+- Test Shopee order reading on your iPhone; then commit, push and open its PR.
+- Set Vercel function region to Singapore; then phase 5 step 5e live testing.
 - Try demo mode in a browser: start, banner, Reset, Leave, expiry.
 - Then commit, push, and open the phase 3 PR from demo-mode.
 - Check code-review fixes: crafted month links, sign-in footer; then commit.
@@ -63,7 +66,7 @@
 - [ ] 2. Expense list with search, monthly and category summary (PR #7 merged; not ticked until you confirm)
 - [ ] 3. Demo mode with made-up data (in progress, uncommitted, not user-confirmed)
 - [x] 4. Slip upload in web app, read by Claude Haiku 5.5 API (branch `slip-upload`; confirmed by you on iPhone)
-- [ ] 5. Deploy and test with made-up slips (branch `deploy`; in progress, steps 5a and 5b done, not ticked)
+- [ ] 5. Deploy and test with made-up slips (branch `deploy`; in progress, steps 5a, 5b and 5d done, not ticked)
 - [ ] 6. Tests, README with screenshots, diagram, demo link
 
 ## Decisions
@@ -144,6 +147,11 @@
 - 2026-12-29: Neon's own auth is off; better-auth runs login inside the app.
 - 2026-12-29: Repository is public; visitors use demo mode only, never real accounts.
 - 2026-12-29: Vercel Git Fork Protection enabled for the public repo.
+- 2026-12-29: Shopee Order Details screenshots are read too; one expense per order.
+- 2026-12-29: Shopee amount is the Order Total; refId is the Order ID, never the tracking number.
+- 2026-12-29: Shopee date: Payment Time, else Order Time, else Order ID's first six digits, flagged check.
+- 2026-12-29: Shopee note: main item in English plus 'and N more'; no personal details stored.
+- 2026-12-29: One purchase, one upload: Shopee order or its bank slip, never both.
 
 ## Log
 
@@ -216,3 +224,5 @@
 - 2026-12-29: Step 5b done: live site on Vercel; Google sign-in on live address being fixed.
 - 2026-12-29: README rewritten for public repo; images from local demo with made-up slips; not user-confirmed.
 - 2026-12-29: Repo made public; Vercel fork protection enabled; GitHub main ruleset being set up.
+- 2026-12-29: Step 5d merged to main: database pool, 30 s page cache, 5 min session cookie cache.
+- 2026-12-29: Shopee order reading added to slip reader; tested by script; uncommitted, not user-confirmed.
