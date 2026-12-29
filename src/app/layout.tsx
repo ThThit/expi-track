@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Expi Track: expenses from your bank slips",
+  title: "Expi Track",
   description:
     "Upload a Thai bank payment slip or a Shopee order screenshot. Claude reads it, you check the details, and the app saves the expense. See monthly totals on any device.",
 };

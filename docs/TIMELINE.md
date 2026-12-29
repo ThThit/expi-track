@@ -3,6 +3,7 @@
 ## Now
 
 - Code-review fixes done on code-quality-fixes; not committed, not user-confirmed.
+- Phone-size UI pass and computer-only amount focus done; uncommitted, not user-confirmed.
 - Phase 5: 5a, 5b, 5d done; live on Vercel; live Google sign-in being fixed.
 - Shopee order reading committed and pushed on shopee-slip-read; PR not open; not user-confirmed.
 - Repo made public; README rewritten with made-up screenshots and GIF; not yet seen on GitHub.
@@ -155,6 +156,7 @@
 - 2026-12-29: Shopee note: main item in English plus 'and N more'; no personal details stored.
 - 2026-12-29: One purchase, one upload: Shopee order or its bank slip, never both.
 - 2026-12-29: /sign-up page removed; /sign-up redirects to /sign-in.
+- 2026-12-29: Add and edit focus amount on computers only; phones keep keyboard closed.
 
 ## Log
 
@@ -231,3 +233,4 @@
 - 2026-12-29: Shopee order reading added to slip reader; tested by script; uncommitted, not user-confirmed.
 - 2026-12-29: Code-review fixes done on code-quality-fixes; checks pass; not user-confirmed.
 - 2026-12-29: Shopee order reading pushed to shopee-slip-read; PR not opened yet.
+- 2026-12-29: Phone-size UI check and computer-only amount focus done; uncommitted, not user-confirmed.

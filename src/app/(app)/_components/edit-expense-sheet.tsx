@@ -9,7 +9,7 @@ import {
   type ExpenseFieldValues,
   type ExpenseFormAttempt,
 } from "@/app/(app)/_components/expense-form-fields";
-import { ExpenseSheet } from "@/app/(app)/_components/expense-sheet";
+import { ExpenseSheet, openSheet } from "@/app/(app)/_components/expense-sheet";
 import { deleteExpense } from "@/features/expenses/delete-expense";
 import type { FormCategory } from "@/features/expenses/expense-categories";
 import { IDLE, type ExpenseFormState } from "@/features/expenses/expense-form-state";
@@ -46,7 +46,7 @@ export function EditExpenseSheet({
   // Keeps the <dialog> element in step with being rendered: open while mounted.
   useEffect(() => {
     const element = dialog.current;
-    if (element && !element.open) element.showModal();
+    if (element && !element.open) openSheet(element);
   }, []);
 
   const close = () => dialog.current?.close();

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { type ReactNode, useActionState, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   ExpenseFormFields,
   FIRST_ATTEMPT,
   submittedValues,
   type ExpenseFormAttempt,
 } from "@/app/(app)/_components/expense-form-fields";
-import { ExpenseSheet } from "@/app/(app)/_components/expense-sheet";
+import { ExpenseSheet, openSheet } from "@/app/(app)/_components/expense-sheet";
 import { createExpense } from "@/features/expenses/create-expense";
 import type { FormCategory } from "@/features/expenses/expense-categories";
 import { toBangkokInputValue } from "@/utils/bangkok-time";
@@ -49,8 +50,11 @@ export function AddExpenseSheet({
   // Subscribes to the + buttons: an outside event source, which is what Effects are for.
   useEffect(() => {
     function open() {
-      setOpening((previous) => ({ count: previous.count + 1, now: toBangkokInputValue(new Date()) }));
-      dialog.current?.showModal();
+      // Renders the fresh form first, so openSheet focuses a field that stays on the page.
+      flushSync(() =>
+        setOpening((previous) => ({ count: previous.count + 1, now: toBangkokInputValue(new Date()) })),
+      );
+      if (dialog.current) openSheet(dialog.current);
     }
     window.addEventListener(OPEN_EVENT, open);
     return () => window.removeEventListener(OPEN_EVENT, open);
