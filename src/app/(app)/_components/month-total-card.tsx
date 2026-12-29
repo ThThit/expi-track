@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { DailyChart } from "@/app/(app)/_components/daily-chart";
 import { formatBaht } from "@/utils/money";
 
@@ -12,9 +13,11 @@ type MonthTotalCardProps = {
   /** "Spent this month", or "Spent in November" for a past month. */
   heading: string;
   previous: { label: string; total: number };
+  /** The monthly limit, shown under the total (BudgetMeter). */
+  budget?: ReactNode;
 };
 
-export function MonthTotalCard({ total, count, daily, today, monthShort, heading, previous }: MonthTotalCardProps) {
+export function MonthTotalCard({ total, count, daily, today, monthShort, heading, previous, budget }: MonthTotalCardProps) {
   const difference = total - previous.total;
   const dailyAverage = Math.round(total / today);
 
@@ -69,7 +72,11 @@ export function MonthTotalCard({ total, count, daily, today, monthShort, heading
         </p>
       )}
 
-      <DailyChart daily={daily} today={today} monthShort={monthShort} average={dailyAverage} />
+      {/* The limit sits between the month-on-month chip and the chart: it answers
+          "how am I doing" before the chart shows "where it went". */}
+      {budget && <div className="mt-3">{budget}</div>}
+
+      <DailyChart daily={daily} today={today} monthShort={monthShort} />
 
       <dl className="mt-5 grid grid-cols-2 border-t border-hairline pt-4 text-sm">
         <div>

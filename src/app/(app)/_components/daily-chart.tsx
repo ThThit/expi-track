@@ -9,8 +9,6 @@ type DailyChartProps = {
   /** Day of the month that is today; later days are still to come. */
   today: number;
   monthShort: string;
-  /** Average per day so far, in satang. */
-  average: number;
 };
 
 // Geometry in SVG units; the viewBox scales to the card width (about 1 unit = 1px on a phone).
@@ -47,7 +45,7 @@ function columnPath(x: number, width: number, height: number) {
  * Spending per day as columns, one hue. Tap or hover a day to read it in the header line,
  * like the iOS Health charts; arrow keys do the same. A hidden table carries every value.
  */
-export function DailyChart({ daily, today, monthShort, average }: DailyChartProps) {
+export function DailyChart({ daily, today, monthShort }: DailyChartProps) {
   const [selected, setSelected] = useState<number | null>(null);
 
   const days = daily.length;
@@ -58,7 +56,6 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
   const ticks = Array.from({ length: top / step }, (_, i) => (i + 1) * step);
   const slot = WIDTH / days;
   const barWidth = Math.min(24, slot - GAP);
-  const averageLabel = `Avg ${formatBaht(average).replace(/\.\d\d$/, "")}`;
   const y = (amount: number) => BASELINE - (amount / top) * PLOT_HEIGHT;
 
   const shown = selected ?? highestIndex;
@@ -134,36 +131,6 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
             index + 1 > today ? (
               <circle key={`future-${index}`} cx={index * slot + slot / 2} cy={BASELINE - 2} r={1.5} style={{ fill: GRID }} />
             ) : null,
-          )}
-
-          {/* Reference line: dashed, secondary text colour, ends in its name and number.
-              Left out when nothing is spent: it would sit on the baseline. */}
-          {average > 0 && (
-            <>
-              <line
-                x1={0}
-                x2={WIDTH}
-                y1={y(average)}
-                y2={y(average)}
-                style={{ stroke: TEXT_SECONDARY }}
-                strokeWidth={1.5}
-                strokeDasharray="6 4"
-              />
-              {/* A card-coloured backing keeps the label readable where it crosses a column.
-                  Its width is estimated (about 6 units a character at this size), no measuring. */}
-              <rect
-                x={0}
-                y={y(average) - 17}
-                width={averageLabel.length * 6 + 8}
-                height={14}
-                rx={4}
-                style={{ fill: "var(--canvas)" }}
-                fillOpacity={0.92}
-              />
-              <text x={4} y={y(average) - 6.5} fontSize={10} style={{ fill: TEXT_SECONDARY }} className="tabular-nums">
-                {averageLabel}
-              </text>
-            </>
           )}
 
           <line x1={0} x2={WIDTH} y1={BASELINE} y2={BASELINE} style={{ stroke: GRID }} strokeWidth={1} />

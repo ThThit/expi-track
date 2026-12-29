@@ -2,8 +2,9 @@ import "server-only";
 import { and, count, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { user } from "@/lib/db/auth-schema";
-import { categories, demoStarts, expenses } from "@/lib/db/schema";
+import { categories, demoStarts, expenses, monthlyBudgets } from "@/lib/db/schema";
 import { buildSampleExpenses, checkSampleExpenses, SAMPLE_CATEGORIES } from "@/features/demo/sample-expenses";
+import { bangkokMonthKey } from "@/utils/bangkok-time";
 import type { DefaultCategory } from "@/utils/default-categories";
 
 /** A demo account and its data are deleted this long after it was made. */
@@ -16,6 +17,12 @@ export const MAX_NEW_DEMOS_PER_HOUR = 30;
 const RESET_INTERVAL_MS = 10_000;
 
 const HOUR = 60 * 60 * 1000;
+
+// The demo's monthly limits, in satang. The sample months total about ฿9,400 to ฿11,000, so
+// ฿10,000 from the first month leaves some months over and some under, and the raise to
+// ฿12,000 this month shows what's left. Two rows also show that past months keep their own.
+const DEMO_FIRST_LIMIT = 1_000_000;
+const DEMO_CURRENT_LIMIT = 1_200_000;
 
 // Any constant shared by every demo start: holding it makes "count, then record" one step,
 // so two visitors starting at the same moment can't both take the last slot.
@@ -104,6 +111,7 @@ export async function fillDemoAccount(
 
     await tx.delete(expenses).where(eq(expenses.userId, userId));
     await tx.delete(categories).where(eq(categories.userId, userId));
+    await tx.delete(monthlyBudgets).where(eq(monthlyBudgets.userId, userId));
     const made = await tx
       .insert(categories)
       // sample-expenses.ts keeps its own list (the seed script runs it with no imports);
@@ -126,6 +134,17 @@ export async function fillDemoAccount(
           source: row.source,
         };
       }),
+    );
+
+    const currentMonth = bangkokMonthKey(now);
+    const firstMonth = rows.reduce((earliest, row) => (row.dayKey < earliest ? row.dayKey : earliest), currentMonth).slice(0, 7);
+    await tx.insert(monthlyBudgets).values(
+      firstMonth === currentMonth
+        ? [{ userId, startsMonth: currentMonth, amount: DEMO_CURRENT_LIMIT }]
+        : [
+            { userId, startsMonth: firstMonth, amount: DEMO_FIRST_LIMIT },
+            { userId, startsMonth: currentMonth, amount: DEMO_CURRENT_LIMIT },
+          ],
     );
     return "filled";
   });

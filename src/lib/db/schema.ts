@@ -73,6 +73,37 @@ export const expenses = pgTable(
   ],
 );
 
+/**
+ * A monthly spending limit, one row per change. A row holds from its month on, until a
+ * later row takes over, so changing the limit never rewrites how a past month looked.
+ * A null amount means "no limit from this month on".
+ */
+export const monthlyBudgets = pgTable(
+  "monthly_budgets",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // cascade: deleting a user deletes their limits.
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    // The Bangkok month the limit starts in, "2027-01". Set by the server, never typed.
+    startsMonth: text("starts_month").notNull(),
+    // Whole satang, like expenses. null: no limit.
+    amount: integer("amount"),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    check("monthly_budgets_amount_positive", sql`${t.amount} is null or ${t.amount} > 0`),
+    check("monthly_budgets_month_valid", sql`${t.startsMonth} ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'`),
+    // One row per user and month. Also the index the "latest row up to this month" lookup uses.
+    uniqueIndex("monthly_budgets_user_month_uq").on(t.userId, t.startsMonth),
+  ],
+);
+
 export type Category = typeof categories.$inferSelect;
 export type NewCategory = typeof categories.$inferInsert;
 export type Expense = typeof expenses.$inferSelect;

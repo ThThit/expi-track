@@ -43,6 +43,13 @@
       "when": 1798485308886,
       "tag": "0005_outgoing_karen_page",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798527887581,
+      "tag": "0006_romantic_blade",
+      "breakpoints": true
     }
   ]
 }
