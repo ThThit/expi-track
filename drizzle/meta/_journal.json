@@ -50,6 +50,13 @@
       "when": 1798527887581,
       "tag": "0006_romantic_blade",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798547246508,
+      "tag": "0007_sport-category",
+      "breakpoints": true
     }
   ]
 }

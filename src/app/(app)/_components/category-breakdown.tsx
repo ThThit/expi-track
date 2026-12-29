@@ -13,7 +13,7 @@ import { formatBaht } from "@/utils/money";
 const LABEL_ON_FILL: Record<DefaultCategory, string> = {
   Transport: "var(--on-cat)",
   Food: "var(--on-cat)",
-  Travel: "var(--on-cat)",
+  Sport: "var(--on-cat)",
   Bills: "var(--on-cat-bills)",
   Shopping: "var(--on-cat)",
   Health: "var(--on-cat)",

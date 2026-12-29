@@ -232,7 +232,10 @@ flowchart LR
 5. Update the form fields in `src/app/(app)/_components/expense-form-fields.tsx`.
 6. If Claude should read it, add it to the output schema and prompt in `read-slip.ts` and to `slip-result.ts`. Never add a field for names, account numbers, phone numbers or addresses.
 
-**Change the default categories:** edit `src/utils/default-categories.ts`. This only affects new users. Existing users keep their own categories.
+**Change the default categories:**
+1. Edit `src/utils/default-categories.ts` and `SAMPLE_CATEGORIES` in `src/features/demo/sample-expenses.ts`.
+2. Give a new name its icon and colours in `src/app/(app)/_components/category-icon.tsx` and `globals.css` (`--cat-*`). A name without them falls back to Other's grey look.
+3. Existing accounts only change through a data migration. `drizzle/0007_sport-category.sql` is the pattern: it renames an unused category, archives a used one so its expenses keep their label, and adds the new one.
 
 **Replace or remove the slip reader:**
 - `readSlip()` in `src/features/slips/read-slip.ts` is the only place that talks to Claude. Anything that returns a `SlipReadResult` (`slip-result.ts`) can take its place, and the review list and save stay the same.

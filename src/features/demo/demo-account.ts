@@ -18,11 +18,11 @@ const RESET_INTERVAL_MS = 10_000;
 
 const HOUR = 60 * 60 * 1000;
 
-// The demo's monthly limits, in satang. The sample months total about ฿9,400 to ฿11,000, so
-// ฿10,000 from the first month leaves some months over and some under, and the raise to
-// ฿12,000 this month shows what's left. Two rows also show that past months keep their own.
-const DEMO_FIRST_LIMIT = 1_000_000;
-const DEMO_CURRENT_LIMIT = 1_200_000;
+// The demo's monthly limits, in satang. The sample months total about ฿11,000 to ฿12,500, so
+// ฿11,500 from the first month leaves some months over and some under, and the raise to
+// ฿13,500 this month shows what's left. Two rows also show that past months keep their own.
+const DEMO_FIRST_LIMIT = 1_150_000;
+const DEMO_CURRENT_LIMIT = 1_350_000;
 
 // Any constant shared by every demo start: holding it makes "count, then record" one step,
 // so two visitors starting at the same moment can't both take the last slot.

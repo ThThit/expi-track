@@ -56,9 +56,9 @@
   --cat-food: #f47230;
   --cat-food-fg: #b4501c;
   --cat-food-bg: #fef0e8;
-  --cat-travel: #00b894;
-  --cat-travel-fg: #00785f;
-  --cat-travel-bg: #e0f6f1;
+  --cat-sport: #00b894;
+  --cat-sport-fg: #00785f;
+  --cat-sport-bg: #e0f6f1;
   --cat-bills: #f2a600;
   --cat-bills-fg: #8a5d00;
   --cat-bills-bg: #fdf4dc;
@@ -120,7 +120,7 @@
      icons are mixed from them so every category keeps its identity. */
   --cat-transport: #338ced;
   --cat-food: #e76624;
-  --cat-travel: #00a888;
+  --cat-sport: #00a888;
   --cat-bills: #d28e05;
   --cat-shopping: #e24d8b;
   --cat-health: #0aac23;
@@ -128,7 +128,7 @@
   --cat-other: #8a8a8a;
   --cat-transport-bg: color-mix(in oklab, var(--cat-transport) 22%, var(--canvas));
   --cat-food-bg: color-mix(in oklab, var(--cat-food) 22%, var(--canvas));
-  --cat-travel-bg: color-mix(in oklab, var(--cat-travel) 22%, var(--canvas));
+  --cat-sport-bg: color-mix(in oklab, var(--cat-sport) 22%, var(--canvas));
   --cat-bills-bg: color-mix(in oklab, var(--cat-bills) 22%, var(--canvas));
   --cat-shopping-bg: color-mix(in oklab, var(--cat-shopping) 22%, var(--canvas));
   --cat-health-bg: color-mix(in oklab, var(--cat-health) 22%, var(--canvas));
@@ -136,7 +136,7 @@
   --cat-other-bg: color-mix(in oklab, var(--cat-other) 22%, var(--canvas));
   --cat-transport-fg: color-mix(in oklab, var(--cat-transport) 70%, white);
   --cat-food-fg: color-mix(in oklab, var(--cat-food) 70%, white);
-  --cat-travel-fg: color-mix(in oklab, var(--cat-travel) 70%, white);
+  --cat-sport-fg: color-mix(in oklab, var(--cat-sport) 70%, white);
   --cat-bills-fg: color-mix(in oklab, var(--cat-bills) 70%, white);
   --cat-shopping-fg: color-mix(in oklab, var(--cat-shopping) 70%, white);
   --cat-health-fg: color-mix(in oklab, var(--cat-health) 70%, white);

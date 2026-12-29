@@ -11,7 +11,7 @@ export const SAMPLE_CATEGORIES = [
   "Bills",
   "Health",
   "Fun",
-  "Travel",
+  "Sport",
   "Other",
 ] as const;
 
@@ -211,10 +211,9 @@ function rareDrafts(rng: Rng): Array<{ day: number; draft: Draft }> {
   const kind = rng.int(0, 2);
   const day = rng.int(8, 24);
   if (kind === 0) {
-    out.push({ day, draft: { hour: 21, minute: rng.int(0, 59), amount: bahtWhole(rng, 1200, 3200), note: "Flight ticket", category: "Travel", source: "claude" } });
-    out.push({ day: day + 2, draft: { hour: 15, minute: rng.int(0, 59), amount: bahtWhole(rng, 900, 1800), note: "Hotel", category: "Travel", source: "claude" } });
+    out.push({ day, draft: { hour: 19, minute: rng.int(0, 59), amount: bahtWhole(rng, 2400, 4200), note: "Badminton racket", category: "Sport", source: "claude" } });
   } else if (kind === 1) {
-    out.push({ day, draft: { hour: 10, minute: rng.int(0, 59), amount: bahtWhole(rng, 250, 650), note: "Bus ticket", category: "Travel", source: "manual" } });
+    out.push({ day, draft: { hour: 18, minute: rng.int(0, 59), amount: bahtWhole(rng, 650, 950), note: "Shuttlecocks", category: "Sport", source: "claude" } });
   } else {
     out.push({ day, draft: { hour: 16, minute: rng.int(0, 59), amount: bahtWhole(rng, 1500, 3900), note: "Online shopping", category: "Shopping", source: "claude" } });
   }
@@ -230,6 +229,23 @@ function rowsForMonth(year: number, month: number, lastDay: number, now: Date): 
   const byDay = new Map<number, Draft[]>();
   for (let day = 1; day <= total; day++) byDay.set(day, draftsForDay(rng, year, month, day));
   for (const { day, draft } of rareDrafts(rng)) byDay.get(Math.min(day, total))?.push(draft);
+
+  // Badminton after work on Tuesdays and Thursdays. It draws from its own random stream, so
+  // adding it left every other made-up row the same.
+  const sport = makeRng(`expi-track-sport-${monthKey}`);
+  for (let day = 1; day <= total; day++) {
+    const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+    if ((weekday === 2 || weekday === 4) && sport.chance(0.45)) {
+      byDay.get(day)?.push({
+        hour: sport.int(18, 20),
+        minute: sport.pick([0, 30] as const),
+        amount: bahtWhole(sport, 150, 280),
+        note: maybeNote(sport, "Badminton court", 0.1),
+        category: "Sport",
+        source: source(sport),
+      });
+    }
+  }
 
   const rows: SampleExpense[] = [];
   for (let day = 1; day <= lastDay; day++) {

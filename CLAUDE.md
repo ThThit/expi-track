@@ -42,7 +42,7 @@ Imports go one way: `app → features → shared`. ESLint (`import/no-restricted
 - Categories are their own table: name, userId, archived. Names are unique per user (unique index on userId + name).
 - Categories in use are archived, not deleted. Unused ones can be deleted.
 
-Default categories, editable per user: Food, Transport, Shopping, Bills, Health, Fun, Travel, Other.
+Default categories, editable per user: Food, Transport, Shopping, Bills, Health, Fun, Sport, Other.
 
 ## Slip reading
 
