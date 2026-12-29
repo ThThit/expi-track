@@ -77,7 +77,8 @@ export function ExpenseFormFields({ defaults, categories, errors, maxPaidAt }: E
             placeholder="0.00"
             defaultValue={defaults.amount}
             required
-            autoFocus
+            // Focused when the sheet opens on a computer (openSheet), never on a phone.
+            data-sheet-focus
             aria-invalid={errors.amount ? true : undefined}
             aria-describedby={errors.amount ? `${ids.amount}-error` : undefined}
             className={`${fieldClass} h-14 pl-8 text-[26px] font-semibold tabular-nums tracking-[-0.5px]`}

@@ -342,8 +342,11 @@ button {
   width: 100%;
   max-width: none;
   max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1.5rem);
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Only up-and-down scrolling: no sideways drift or pinch-zoom inside the sheet. */
+  touch-action: pan-y;
   border-radius: 22px 22px 0 0;
   background: var(--canvas);
   color: var(--ink);

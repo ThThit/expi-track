@@ -58,6 +58,7 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
   const ticks = Array.from({ length: top / step }, (_, i) => (i + 1) * step);
   const slot = WIDTH / days;
   const barWidth = Math.min(24, slot - GAP);
+  const averageLabel = `Avg ${formatBaht(average).replace(/\.\d\d$/, "")}`;
   const y = (amount: number) => BASELINE - (amount / top) * PLOT_HEIGHT;
 
   const shown = selected ?? highestIndex;
@@ -148,18 +149,19 @@ export function DailyChart({ daily, today, monthShort, average }: DailyChartProp
                 strokeWidth={1.5}
                 strokeDasharray="6 4"
               />
-              {/* A surface-coloured halo keeps the label legible where it crosses a column. */}
-              <text
+              {/* A card-coloured backing keeps the label readable where it crosses a column.
+                  Its width is estimated (about 6 units a character at this size), no measuring. */}
+              <rect
                 x={0}
-                y={y(average) - 5}
-                fontSize={10}
-                style={{ fill: TEXT_SECONDARY, stroke: "var(--canvas)" }}
-                strokeWidth={3}
-                strokeLinejoin="round"
-                paintOrder="stroke"
-                className="tabular-nums"
-              >
-                Avg {formatBaht(average).replace(/\.\d\d$/, "")}
+                y={y(average) - 17}
+                width={averageLabel.length * 6 + 8}
+                height={14}
+                rx={4}
+                style={{ fill: "var(--canvas)" }}
+                fillOpacity={0.92}
+              />
+              <text x={4} y={y(average) - 6.5} fontSize={10} style={{ fill: TEXT_SECONDARY }} className="tabular-nums">
+                {averageLabel}
               </text>
             </>
           )}

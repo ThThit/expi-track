@@ -11,8 +11,21 @@ type ExpenseSheetProps = {
 };
 
 /**
+ * Opens a sheet. With a mouse, the field marked data-sheet-focus gets the focus, ready to
+ * type. On touch the sheet itself does, so the phone keyboard stays down until a field is
+ * tapped. Call it once the form inside is rendered.
+ */
+export function openSheet(dialog: HTMLDialogElement) {
+  dialog.showModal();
+  const field = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ? dialog.querySelector<HTMLElement>("[data-sheet-focus]")
+    : null;
+  (field ?? dialog).focus();
+}
+
+/**
  * The frame both expense sheets share: a native modal <dialog>, so focus stays inside,
- * Escape closes it and the page behind can't be tapped. Opened with showModal().
+ * Escape closes it and the page behind can't be tapped. Opened with openSheet().
  */
 export function ExpenseSheet({ dialogRef, title, onClose, children }: ExpenseSheetProps) {
   const titleId = useId();
@@ -20,12 +33,14 @@ export function ExpenseSheet({ dialogRef, title, onClose, children }: ExpenseShe
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
+      // Focusable only from script (openSheet), never by Tab.
+      tabIndex={-1}
       onClose={onClose}
       // A tap on the backdrop lands on the dialog itself, outside its content box.
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="sheet shadow-float"
+      className="sheet shadow-float outline-none"
     >
       <div className="px-5 pt-2 pb-5">
         {/* The grabber, as on iOS sheets. Phones only. */}
