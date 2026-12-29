@@ -92,6 +92,11 @@ npm run db:migrate
 npm run dev             # http://localhost:3000
 ```
 
+## Docs
+
+- [System analysis](docs/ARCHITECTURE.md): how it's built, data model, flows, security, with diagrams.
+- [Maintenance guide](docs/MAINTENANCE.md): setup, migrations, deploys, routine tasks, troubleshooting.
+
 ---
 
 <div align="center">
