@@ -33,3 +33,23 @@ export function budgetProgress({
     perDay: daysLeft !== null && daysLeft > 0 && remaining > 0 ? Math.floor(remaining / daysLeft) : null,
   };
 }
+
+/**
+ * The finished months (before `currentMonth`) that spent more than the limit they had.
+ * `changes` are the limit changes, oldest first; each holds from its month until the next
+ * (a null amount: no limit). `totals` are what each month spent, in satang. Month keys
+ * are "YYYY-MM", so comparing them as text puts them in date order.
+ */
+export function monthsOverLimit(
+  totals: readonly { month: string; total: number }[],
+  changes: readonly { startsMonth: string; amount: number | null }[],
+  currentMonth: string,
+): string[] {
+  return totals
+    .filter(({ month, total }) => {
+      if (month >= currentMonth) return false;
+      const limit = changes.findLast((change) => change.startsMonth <= month)?.amount ?? null;
+      return limit !== null && total > limit;
+    })
+    .map(({ month }) => month);
+}

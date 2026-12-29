@@ -11,8 +11,9 @@ import { MonthPicker } from "@/app/(app)/_components/month-picker";
 import { MonthTotalCard } from "@/app/(app)/_components/month-total-card";
 import { LargeTitle, PageShell } from "@/app/(app)/_components/page-shell";
 import { SearchField } from "@/app/(app)/_components/search-field";
-import { getMonthBudget } from "@/features/budget/budget-queries";
-import { getExpenseMonths, getMonthExpenses, getMonthTotal } from "@/features/expenses/expense-queries";
+import { getBudgetChanges, getMonthBudget } from "@/features/budget/budget-queries";
+import { monthsOverLimit } from "@/features/budget/budget-summary";
+import { getMonthExpenses, getMonthTotal, getMonthTotals } from "@/features/expenses/expense-queries";
 import { expensesHref, homeHref, parseExpenseSearchParams } from "@/features/expenses/expense-search-params";
 import { dailyTotals, groupByDay, sumAmounts, totalsByCategory } from "@/features/expenses/summary";
 import { getSession } from "@/lib/session";
@@ -50,12 +51,16 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
   const { monthKey, isCurrent, editId } = parseExpenseSearchParams(await searchParams, currentKey);
   const month = isCurrent ? null : monthKey;
   const lastMonthKey = previousMonthKey(monthKey);
-  const [expenses, previousTotal, monthsWithData, budget] = await Promise.all([
+  const [expenses, previousTotal, monthTotals, budget, budgetChanges] = await Promise.all([
     getMonthExpenses(userId, monthKey),
     getMonthTotal(userId, lastMonthKey),
-    getExpenseMonths(userId),
+    getMonthTotals(userId),
     getMonthBudget(userId, monthKey),
+    getBudgetChanges(userId),
   ]);
+  const monthsWithData = monthTotals.map((row) => row.month);
+  // The page joins the two features: expense totals per month against the limit each had.
+  const overLimit = monthsOverLimit(monthTotals, budgetChanges, currentKey);
   const total = sumAmounts(expenses);
   const label = formatBangkokMonth(monthKey);
   const today = isCurrent ? Number(todayKey.slice(8, 10)) : daysInMonth(monthKey);
@@ -71,6 +76,7 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
             currentKey={currentKey}
             label={label}
             monthsWithData={monthsWithData}
+            monthsOverLimit={overLimit}
           />
         }
         actions={

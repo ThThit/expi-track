@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, lte } from "drizzle-orm";
+import { and, asc, desc, eq, lte } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { monthlyBudgets } from "@/lib/db/schema";
 
@@ -16,4 +16,15 @@ export async function getMonthBudget(userId: string, monthKey: string): Promise<
     .orderBy(desc(monthlyBudgets.startsMonth))
     .limit(1);
   return row?.amount ?? null;
+}
+
+export type BudgetChange = { startsMonth: string; amount: number | null };
+
+/** Every limit change for the user, oldest first. A null amount removed the limit. */
+export async function getBudgetChanges(userId: string): Promise<BudgetChange[]> {
+  return db
+    .select({ startsMonth: monthlyBudgets.startsMonth, amount: monthlyBudgets.amount })
+    .from(monthlyBudgets)
+    .where(eq(monthlyBudgets.userId, userId))
+    .orderBy(asc(monthlyBudgets.startsMonth));
 }

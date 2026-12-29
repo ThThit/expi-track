@@ -136,12 +136,20 @@ export async function getMonthTotal(userId: string, monthKey: string): Promise<n
 }
 
 /** Every Bangkok month ("YYYY-MM") the user has an expense in, oldest first. */
-export async function getExpenseMonths(userId: string): Promise<string[]> {
+export type MonthTotal = { month: string; total: number };
+
+/**
+ * Every Bangkok month with at least one expense, oldest first, with what was spent in it
+ * (satang). Months with nothing spent are left out.
+ */
+export async function getMonthTotals(userId: string): Promise<MonthTotal[]> {
   const month = sql<string>`to_char(${expenses.paidAt} at time zone 'Asia/Bangkok', 'YYYY-MM')`;
-  const rows = await db
-    .selectDistinct({ month })
+  // sum() of an integer column is a bigint, which arrives as text: read it as a number.
+  const total = sql<number>`sum(${expenses.amount})`.mapWith(Number);
+  return db
+    .select({ month, total })
     .from(expenses)
     .where(eq(expenses.userId, userId))
+    .groupBy(month)
     .orderBy(month);
-  return rows.map((row) => row.month);
 }

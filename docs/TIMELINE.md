@@ -3,6 +3,7 @@
 ## Now
 
 - Monthly spending limit built; uncommitted, not user-confirmed.
+- Home month picker shows red dot on past months over limit; uncommitted, not user-confirmed.
 - Phone sheets swipe down to close; uncommitted on monthly-budget-limit; not user-confirmed.
 - Code-review fixes done on code-quality-fixes; not committed, not user-confirmed.
 - Phone-size UI pass and computer-only amount focus done; uncommitted, not user-confirmed.
@@ -56,6 +57,7 @@
 - Check code-review fixes: crafted month links, sign-in footer; then commit.
 - Check Home and Expenses signed in, with seeded data.
 - Check Home month picker on iPhone, including future-month block; then Expenses months and Day picker.
+- Check month picker red dots on iPhone; then commit graph-redesign.
 - Check the Appearance toggle on iPhone.
 - Check landing page on a real iPhone, give feedback, then commit it.
 - Review sign-in, sign-up, home and expenses pages, then commit them.
@@ -163,6 +165,8 @@
 - 2026-12-29: Add and edit focus amount on computers only; phones keep keyboard closed.
 - 2026-12-29: One monthly limit for all categories; applies from the month it's set.
 - 2026-12-29: Past months keep their own limit; changing it never rewrites history.
+- 2026-12-29: Limit edits allowed only in its current month; server refuses other months.
+- 2026-12-29: Home month picker marks past months over limit with a red dot.
 - 2026-12-29: Phone sheets close by swipe down from the grabber; Cancel pill stays; computers unaffected.
 - 2026-12-29: Colour roles: ink primary, grey secondary, red destructive, blue links.
 
@@ -246,3 +250,4 @@
 - 2026-12-29: Budget migration applied locally; not yet on Neon.
 - 2026-12-29: Sheet Cancel is a grey pill; unset limit tile and placeholders muted; uncommitted, not user-confirmed.
 - 2026-12-29: Swipe-down close added to phone sheets; 10 swipe checks pass; not user-confirmed.
+- 2026-12-29: Home month picker red dots for past months over limit; uncommitted, not user-confirmed.
