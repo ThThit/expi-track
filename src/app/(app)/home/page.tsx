@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { BudgetEditor } from "@/app/(app)/_components/budget-editor";
+import { BudgetMeter } from "@/app/(app)/_components/budget-meter";
 import { CategoryBreakdown } from "@/app/(app)/_components/category-breakdown";
 import { EditExpenseFromUrl } from "@/app/(app)/_components/edit-expense-from-url";
 import { ExpenseList } from "@/app/(app)/_components/expense-list";
@@ -9,6 +11,7 @@ import { MonthPicker } from "@/app/(app)/_components/month-picker";
 import { MonthTotalCard } from "@/app/(app)/_components/month-total-card";
 import { LargeTitle, PageShell } from "@/app/(app)/_components/page-shell";
 import { SearchField } from "@/app/(app)/_components/search-field";
+import { getMonthBudget } from "@/features/budget/budget-queries";
 import { getExpenseMonths, getMonthExpenses, getMonthTotal } from "@/features/expenses/expense-queries";
 import { expensesHref, homeHref, parseExpenseSearchParams } from "@/features/expenses/expense-search-params";
 import { dailyTotals, groupByDay, sumAmounts, totalsByCategory } from "@/features/expenses/summary";
@@ -47,13 +50,15 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
   const { monthKey, isCurrent, editId } = parseExpenseSearchParams(await searchParams, currentKey);
   const month = isCurrent ? null : monthKey;
   const lastMonthKey = previousMonthKey(monthKey);
-  const [expenses, previousTotal, monthsWithData] = await Promise.all([
+  const [expenses, previousTotal, monthsWithData, budget] = await Promise.all([
     getMonthExpenses(userId, monthKey),
     getMonthTotal(userId, lastMonthKey),
     getExpenseMonths(userId),
+    getMonthBudget(userId, monthKey),
   ]);
   const total = sumAmounts(expenses);
   const label = formatBangkokMonth(monthKey);
+  const today = isCurrent ? Number(todayKey.slice(8, 10)) : daysInMonth(monthKey);
 
   return (
     <>
@@ -94,10 +99,24 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
             count={expenses.length}
             daily={dailyTotals(expenses, monthKey, daysInMonth(monthKey))}
             // A past month is over, so every day of it counts.
-            today={isCurrent ? Number(todayKey.slice(8, 10)) : daysInMonth(monthKey)}
+            today={today}
             monthShort={label.slice(0, 3)}
             heading={isCurrent ? "Spent this month" : `Spent in ${label}`}
             previous={{ label: formatBangkokMonth(lastMonthKey), total: previousTotal }}
+            budget={
+              // A limit is set from this month on, so only this month can change it; a
+              // past month shows how it ended, or nothing when it had no limit.
+              isCurrent ? (
+                <BudgetEditor current={budget} monthKey={monthKey}>
+                  {budget !== null && (
+                    // Today counts as a day still to spend in.
+                    <BudgetMeter limit={budget} spent={total} daysLeft={daysInMonth(monthKey) - today + 1} />
+                  )}
+                </BudgetEditor>
+              ) : budget !== null ? (
+                <BudgetMeter limit={budget} spent={total} daysLeft={null} />
+              ) : null
+            }
           />
           <CategoryBreakdown
             totals={totalsByCategory(expenses)}

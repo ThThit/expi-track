@@ -2,6 +2,7 @@
 
 ## Now
 
+- Monthly spending limit built; uncommitted, not user-confirmed.
 - Code-review fixes done on code-quality-fixes; not committed, not user-confirmed.
 - Phone-size UI pass and computer-only amount focus done; uncommitted, not user-confirmed.
 - Phase 5: 5a, 5b, 5d done; live on Vercel; live Google sign-in being fixed.
@@ -44,6 +45,8 @@
 
 ## Next step
 
+- Run budget migration on Neon before deploying; home page errors without it.
+- Test the monthly limit on your phone; then commit and open its PR.
 - Test code-quality-fixes on your phone; you commit, then merge after shopee-slip-read.
 - Test Shopee order reading on your iPhone; then open its PR.
 - Set Vercel function region to Singapore; then phase 5 step 5e live testing.
@@ -157,6 +160,8 @@
 - 2026-12-29: One purchase, one upload: Shopee order or its bank slip, never both.
 - 2026-12-29: /sign-up page removed; /sign-up redirects to /sign-in.
 - 2026-12-29: Add and edit focus amount on computers only; phones keep keyboard closed.
+- 2026-12-29: One monthly limit for all categories; applies from the month it's set.
+- 2026-12-29: Past months keep their own limit; changing it never rewrites history.
 
 ## Log
 
@@ -234,3 +239,5 @@
 - 2026-12-29: Code-review fixes done on code-quality-fixes; checks pass; not user-confirmed.
 - 2026-12-29: Shopee order reading pushed to shopee-slip-read; PR not opened yet.
 - 2026-12-29: Phone-size UI check and computer-only amount focus done; uncommitted, not user-confirmed.
+- 2026-12-29: Monthly spending limit added: home shows left, over, daily allowance; not user-confirmed.
+- 2026-12-29: Budget migration applied locally; not yet on Neon.
