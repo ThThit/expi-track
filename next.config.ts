@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   // Dev server only: production builds don't use this list.
   allowedDevOrigins: ["*.ngrok-free.dev", "*.ngrok-free.app"],
   cacheComponents: true,
+  experimental: {
+    // Going back to a signed-in page seen in the last 30 s reuses it instead of rendering it
+    // again. Saving, editing or deleting refreshes the pages, so your own changes always show.
+    staleTimes: { dynamic: 30 },
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
