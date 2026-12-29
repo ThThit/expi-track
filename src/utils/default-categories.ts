@@ -9,7 +9,7 @@ export const DEFAULT_CATEGORIES = [
   "Bills",
   "Health",
   "Fun",
-  "Travel",
+  "Sport",
   "Other",
 ] as const;
 

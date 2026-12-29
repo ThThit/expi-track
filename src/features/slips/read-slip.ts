@@ -45,7 +45,7 @@ Fields:
   - Bank slip: the transaction reference (labels like "เลขที่รายการ", "รหัสอ้างอิง", "Ref No.", "Transaction ID").
   - Shopee order: the "Order ID" (หมายเลขคำสั่งซื้อ). Never the parcel tracking number (SPX, Kerry, Flash and similar).
 - category: one category from the given list.
-  - Bank slip: use the note first. If there is no note, you may use the receiver's name to choose, when it is clearly a shop, restaurant, utility, transport or other business (for example 7-Eleven is Food, MEA is Bills, BTS is Transport). If the receiver is a person, or nothing makes the category clear, use null.
+  - Bank slip: use the note first. If there is no note, you may use the receiver's name to choose, when it is clearly a shop, restaurant, utility, transport or other business (for example 7-Eleven is Food, MEA is Bills, BTS is Transport, a badminton court or sports shop is Sport). If the receiver is a person, or nothing makes the category clear, use null.
   - Shopee order: use what the items are, not the shop's name alone: snacks or drinks are Food, medicine is Health, most goods are Shopping. Null if unclear.
   - Don't guess.
 

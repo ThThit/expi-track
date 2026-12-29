@@ -6,7 +6,7 @@ import { type DefaultCategory, isDefaultCategory } from "@/utils/default-categor
 const COLOR_ORDER: readonly DefaultCategory[] = [
   "Transport",
   "Food",
-  "Travel",
+  "Sport",
   "Bills",
   "Shopping",
   "Health",
@@ -25,7 +25,7 @@ export function categoryLook(name: string): DefaultCategory {
 export const CATEGORY_COLORS: Record<DefaultCategory, { fg: string; bg: string; solid: string }> = {
   Transport: { fg: "var(--cat-transport-fg)", bg: "var(--cat-transport-bg)", solid: "var(--cat-transport)" },
   Food: { fg: "var(--cat-food-fg)", bg: "var(--cat-food-bg)", solid: "var(--cat-food)" },
-  Travel: { fg: "var(--cat-travel-fg)", bg: "var(--cat-travel-bg)", solid: "var(--cat-travel)" },
+  Sport: { fg: "var(--cat-sport-fg)", bg: "var(--cat-sport-bg)", solid: "var(--cat-sport)" },
   Bills: { fg: "var(--cat-bills-fg)", bg: "var(--cat-bills-bg)", solid: "var(--cat-bills)" },
   Shopping: { fg: "var(--cat-shopping-fg)", bg: "var(--cat-shopping-bg)", solid: "var(--cat-shopping)" },
   Health: { fg: "var(--cat-health-fg)", bg: "var(--cat-health-bg)", solid: "var(--cat-health)" },
@@ -76,10 +76,11 @@ const paths: Record<DefaultCategory, ReactNode> = {
     </>
   ),
   Fun: <path d="m8 2.5 1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.1l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5Z" />,
-  Travel: (
+  // A shuttlecock: the feather skirt widening up from the cork.
+  Sport: (
     <>
-      <circle cx="8" cy="8" r="5.5" />
-      <path d="M2.5 8h11M8 2.5c2 2.2 2 8.8 0 11M8 2.5c-2 2.2-2 8.8 0 11" />
+      <path d="M6.2 10.5 4 2.5h8l-2.2 8M8 2.5v8M4.9 6.5h6.2" />
+      <path d="M6 10.5h4a2 2 0 0 1-4 0Z" />
     </>
   ),
   Other: (
