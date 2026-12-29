@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/readme/logo.svg" alt="" width="88" height="88">
+
 # Expi Track
 
 **Snap your Thai bank slips. Your spending adds itself up.**
@@ -10,7 +12,7 @@ A mobile-first expense tracker that reads Thai bank slips and Shopee orders with
 
 <br>
 
-<img src="docs/readme/hero.png" alt="Expi Track on three phones: the monthly summary, the slip review list, and the expense list in dark mode" width="100%">
+<img src="docs/readme/hero.png" alt="Expi Track on three phones: the monthly summary with its spending limit, the landing page, and the expense list in dark mode" width="100%">
 
 </div>
 
@@ -41,10 +43,10 @@ A mobile-first expense tracker that reads Thai bank slips and Shopee orders with
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/readme/home.png" alt="Home: this month's total, a daily bar chart and spending by category" width="200"><br><sub><b>Home</b><br>The month at a glance</sub></td>
+<td align="center" width="25%"><img src="docs/readme/home.png" alt="Home: this month's total, what's left of the monthly limit, a daily dot chart and spending by category" width="200"><br><sub><b>Home</b><br>The month and your limit at a glance</sub></td>
 <td align="center" width="25%"><img src="docs/readme/expenses.png" alt="Expenses: grouped by day, with search and category filters" width="200"><br><sub><b>Expenses</b><br>Search, filter by category or day</sub></td>
 <td align="center" width="25%"><img src="docs/readme/slip-review.png" alt="Read slips: each slip as an editable row" width="200"><br><sub><b>Read slips</b><br>Review before anything is saved</sub></td>
-<td align="center" width="25%"><img src="docs/readme/add-expense.png" alt="Add expense sheet with amount, category, time and note" width="200"><br><sub><b>Add by hand</b><br>For cash and anything without a slip</sub></td>
+<td align="center" width="25%"><img src="docs/readme/add-expense.png" alt="Add expense sheet with amount, category, time and note" width="200"><br><sub><b>Add by hand</b><br>For cash; swipe down to close</sub></td>
 </tr>
 </table>
 
@@ -89,3 +91,10 @@ docker compose up -d    # local PostgreSQL
 npm run db:migrate
 npm run dev             # http://localhost:3000
 ```
+
+---
+
+<div align="center">
+<sub>Made by <a href="https://github.com/ThThit">@ThThit</a> · a personal portfolio project<br>
+© 2026 ThThit. All rights reserved.</sub>
+</div>

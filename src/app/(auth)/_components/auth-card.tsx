@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { GoogleButton } from "@/app/(auth)/_components/google-button";
+import { AppIconTile } from "@/app/_components/logo";
 
 type AuthCardProps = {
   eyebrow: string;
@@ -18,6 +19,7 @@ export function AuthCard({ eyebrow, title, description, footer, children }: Auth
         aria-labelledby="auth-title"
         className="enter rounded-[28px] bg-canvas p-6 shadow-float sm:p-8"
       >
+        <AppIconTile className="mb-5 size-12" />
         <p className="font-mono text-xs uppercase text-body">{eyebrow}</p>
         <h1
           id="auth-title"
