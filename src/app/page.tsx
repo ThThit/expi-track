@@ -10,11 +10,9 @@ const HOME_HREF = "/home";
 const SIGN_IN_HREF = "/sign-in";
 const DEMO_HREF = "/demo";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 const control = "select-none [-webkit-touch-callout:none]";
-const pillPrimary = `${control} inline-flex items-center justify-center rounded-full bg-ink font-medium text-on-ink press hover:bg-ink-hover ${focusRing}`;
-const pillSecondary = `${control} inline-flex items-center justify-center rounded-full bg-canvas font-medium text-ink shadow-card press hover:bg-canvas-soft-2 ${focusRing}`;
+const pillPrimary = `${control} inline-flex items-center justify-center rounded-full bg-ink font-medium text-on-ink press hover:bg-ink-hover focus-ring`;
+const pillSecondary = `${control} inline-flex items-center justify-center rounded-full bg-canvas font-medium text-ink shadow-card press hover:bg-canvas-soft-2 focus-ring`;
 const container =
   "mx-auto w-full max-w-[1200px] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]";
 const eyebrow = "font-mono text-xs uppercase text-body";
@@ -133,7 +131,7 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className={`sr-only rounded-full bg-ink px-4 py-2 text-sm text-on-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 ${focusRing}`}
+        className={`sr-only rounded-full bg-ink px-4 py-2 text-sm text-on-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus-ring`}
       >
         Skip to content
       </a>
@@ -174,7 +172,7 @@ function Wordmark() {
     <Link
       href="/"
       translate="no"
-      className={`${control} rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-[color,opacity] hover:text-body active:opacity-60 ${focusRing}`}
+      className={`${control} rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-[color,opacity] hover:text-body active:opacity-60 focus-ring`}
     >
       Expi Track
     </Link>
@@ -191,7 +189,7 @@ function SiteHeader() {
             <a
               key={section.href}
               href={section.href}
-              className={`${control} hidden rounded-full px-3 py-2 text-sm text-body transition-[color,opacity] hover:text-ink active:opacity-60 md:inline-flex ${focusRing}`}
+              className={`${control} hidden rounded-full px-3 py-2 text-sm text-body transition-[color,opacity] hover:text-ink active:opacity-60 md:inline-flex focus-ring`}
             >
               {section.label}
             </a>
@@ -458,7 +456,7 @@ function UnderTheHood() {
                 tabIndex={0}
                 aria-label="Example reply for a made-up slip"
                 translate="no"
-                className={`overflow-x-auto p-5 font-mono text-[13px] leading-5 ${focusRing} focus-visible:-outline-offset-2`}
+                className={`overflow-x-auto p-5 font-mono text-[13px] leading-5 focus-ring-inset`}
               >
                 <code>{sampleReply}</code>
               </pre>
@@ -555,7 +553,7 @@ function SiteFooter() {
             href="https://github.com/ThThit"
             target="_blank"
             rel="noopener noreferrer"
-            className={`rounded-sm font-medium text-ink underline-offset-4 transition-opacity hover:underline active:opacity-60 ${focusRing}`}
+            className={`rounded-sm font-medium text-ink underline-offset-4 transition-opacity hover:underline active:opacity-60 focus-ring`}
           >
             @ThThit
           </a>
@@ -564,7 +562,7 @@ function SiteFooter() {
             href="https://github.com/ThThit/expi-track"
             target="_blank"
             rel="noopener noreferrer"
-            className={`rounded-sm underline-offset-4 transition-opacity hover:underline active:opacity-60 ${focusRing}`}
+            className={`rounded-sm underline-offset-4 transition-opacity hover:underline active:opacity-60 focus-ring`}
           >
             Source on GitHub
           </a>

@@ -3,14 +3,11 @@
 import { type ReactNode, useId } from "react";
 import { CategoryIcon } from "@/app/(app)/_components/category-icon";
 import type { FormCategory } from "@/features/expenses/expense-categories";
-import type { ExpenseField } from "@/features/expenses/expense-form-state";
+import { IDLE, type ExpenseField, type ExpenseFormState } from "@/features/expenses/expense-form-state";
 import { MAX_NOTE_LENGTH } from "@/features/expenses/expense-input";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 // 16px text in every field: smaller makes iPhone Safari zoom the page on focus.
-const fieldClass = `h-12 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-body ${focusRing}`;
+const fieldClass = `h-12 w-full rounded-xl bg-canvas-soft-2 px-3 text-base text-ink placeholder:text-body focus-ring`;
 
 export type ExpenseFieldValues = {
   /** Baht as typed, "45.50". Empty for a new expense. */
@@ -20,6 +17,27 @@ export type ExpenseFieldValues = {
   note: string;
   categoryId: string;
 };
+
+/**
+ * One save attempt as the form remembers it. React empties a form after every submit, even
+ * one the server refused, so a refused attempt keeps what was sent to show it again.
+ */
+export type ExpenseFormAttempt = {
+  state: ExpenseFormState;
+  /** What was sent, when the server refused it; null otherwise. */
+  values: ExpenseFieldValues | null;
+};
+
+export const FIRST_ATTEMPT: ExpenseFormAttempt = { state: IDLE, values: null };
+
+/** The four fields as the browser sent them, for showing a refused save again. */
+export function submittedValues(formData: FormData): ExpenseFieldValues {
+  const text = (name: string) => {
+    const value = formData.get(name);
+    return typeof value === "string" ? value : "";
+  };
+  return { amount: text("amount"), paidAt: text("paidAt"), note: text("note"), categoryId: text("categoryId") };
+}
 
 type ExpenseFormFieldsProps = {
   defaults: ExpenseFieldValues;

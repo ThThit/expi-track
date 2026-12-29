@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
-
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
+import { homeHref } from "@/features/expenses/expense-search-params";
 
 const shortMonth = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
 const MONTHS = Array.from({ length: 12 }, (_, index) => ({
@@ -42,7 +40,7 @@ export function MonthPicker({ monthKey, currentKey, label, monthsWithData }: Mon
         type="button"
         popoverTarget={pickerId}
         aria-label={`${label} ${monthKey.slice(0, 4)}. Choose a month`}
-        className={`month-anchor press -mx-1 inline-flex select-none items-center gap-1.5 rounded-xl px-1 [-webkit-touch-callout:none] ${focusRing}`}
+        className={`month-anchor press -mx-1 inline-flex select-none items-center gap-1.5 rounded-xl px-1 [-webkit-touch-callout:none] focus-ring`}
       >
         {label}
         <svg
@@ -98,12 +96,12 @@ export function MonthPicker({ monthKey, currentKey, label, monthsWithData }: Mon
                   </span>
                 ) : (
                   <Link
-                    href={key === currentKey ? "/home" : `/home?month=${key}`}
+                    href={homeHref({ month: key === currentKey ? null : key })}
                     replace
                     scroll={false}
                     aria-current={selected ? "date" : undefined}
                     onClick={() => popover.current?.hidePopover()}
-                    className={`press ${base} select-none ${focusRing} ${
+                    className={`press ${base} select-none focus-ring ${
                       selected ? "bg-ink text-on-ink" : "hover:bg-canvas-soft-2"
                     }`}
                   >
@@ -143,7 +141,7 @@ function YearButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className={`press inline-flex size-11 select-none items-center justify-center rounded-full hover:bg-canvas-soft-2 disabled:opacity-30 ${focusRing}`}
+      className={`press inline-flex size-11 select-none items-center justify-center rounded-full hover:bg-canvas-soft-2 disabled:opacity-30 focus-ring`}
     >
       <svg
         aria-hidden="true"

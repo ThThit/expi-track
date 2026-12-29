@@ -82,6 +82,17 @@ export function linkMonth(value: unknown): string | null {
   return result.success ? result.data : null;
 }
 
+/**
+ * The Home URL for a month (null for the current one, which has no ?month=), optionally with
+ * one expense open for editing. Safe in the browser too.
+ */
+export function homeHref({ month, edit }: { month: string | null; edit?: string | null }): string {
+  const params = new URLSearchParams();
+  if (month) params.set("month", month);
+  if (edit) params.set("edit", edit);
+  return params.size > 0 ? `/home?${params}` : "/home";
+}
+
 export type ExpensesView = {
   /** null for the current month, which has no ?month=. */
   month: string | null;

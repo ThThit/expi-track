@@ -7,19 +7,23 @@ import { DemoBanner } from "@/app/(app)/_components/demo-banner";
 import { AccountMenu } from "@/app/_components/account-menu";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 // The signed-in app's frame. proxy.ts sends signed-out visitors to /sign-in.
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-svh flex-1 flex-col bg-canvas-soft">
+      {/* Keyboard users jump past the header to the page. Every page's PageShell is #main. */}
+      <a
+        href="#main"
+        className="sr-only rounded-full bg-ink px-4 py-2 text-sm text-on-ink focus:not-sr-only focus:fixed focus:top-[calc(0.75rem+env(safe-area-inset-top))] focus:left-3 focus:z-50 focus-ring"
+      >
+        Skip to content
+      </a>
       <header className="sticky top-0 z-40 border-b border-hairline bg-canvas-soft/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150">
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
           <Link
             href="/"
             translate="no"
-            className={`select-none rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-opacity [-webkit-touch-callout:none] active:opacity-60 ${focusRing}`}
+            className={`select-none rounded-sm text-base font-semibold tracking-[-0.6px] text-ink transition-opacity [-webkit-touch-callout:none] active:opacity-60 focus-ring`}
           >
             Expi Track
           </Link>

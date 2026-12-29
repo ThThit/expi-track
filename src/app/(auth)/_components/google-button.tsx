@@ -29,7 +29,7 @@ export function GoogleButton() {
         onClick={signIn}
         disabled={pending}
         aria-busy={pending}
-        className="press inline-flex h-12 w-full select-none items-center justify-center gap-3 rounded-full bg-canvas text-base font-medium text-ink shadow-card [-webkit-touch-callout:none] hover:bg-canvas-soft-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-60"
+        className="press inline-flex h-12 w-full select-none items-center justify-center gap-3 rounded-full bg-canvas text-base font-medium text-ink shadow-card [-webkit-touch-callout:none] hover:bg-canvas-soft-2 focus-ring disabled:opacity-60"
       >
         <GoogleLogo />
         {pending ? "Opening Google…" : "Continue with Google"}

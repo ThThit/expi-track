@@ -29,9 +29,6 @@ export const metadata: Metadata = {
   title: "Expenses · Expi Track",
 };
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 export default function ExpensesPage({ searchParams }: PageProps<"/expenses">) {
   return (
     <PageShell>
@@ -127,7 +124,7 @@ async function ExpensesContent({
             href={clearHref}
             replace
             scroll={false}
-            className={`shrink-0 rounded text-sm font-medium text-link ${focusRing}`}
+            className={`shrink-0 rounded text-sm font-medium text-link focus-ring`}
           >
             Clear
           </Link>
@@ -171,7 +168,7 @@ async function ExpensesContent({
                   href={clearHref}
                   replace
                   scroll={false}
-                  className={`press mt-4 inline-flex h-11 select-none items-center rounded-full bg-canvas-soft-2 px-5 text-[15px] font-medium text-ink ${focusRing}`}
+                  className={`press mt-4 inline-flex h-11 select-none items-center rounded-full bg-canvas-soft-2 px-5 text-[15px] font-medium text-ink focus-ring`}
                 >
                   Show all of {monthLabel}
                 </Link>

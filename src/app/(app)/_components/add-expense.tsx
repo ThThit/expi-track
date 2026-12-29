@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { type ReactNode, useActionState, useEffect, useRef, useState } from "react";
-import { ExpenseFormFields } from "@/app/(app)/_components/expense-form-fields";
+import {
+  ExpenseFormFields,
+  FIRST_ATTEMPT,
+  submittedValues,
+  type ExpenseFormAttempt,
+} from "@/app/(app)/_components/expense-form-fields";
 import { ExpenseSheet } from "@/app/(app)/_components/expense-sheet";
 import { createExpense } from "@/features/expenses/create-expense";
 import type { FormCategory } from "@/features/expenses/expense-categories";
-import { IDLE } from "@/features/expenses/expense-form-state";
 import { toBangkokInputValue } from "@/utils/bangkok-time";
-
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 
 // The + buttons (phone tab bar, computer header) and the sheet live in different parts
 // of the layout, so a button announces "open" on window and the one sheet listens.
@@ -23,7 +24,7 @@ export function AddExpenseButton({ className, children }: { className: string; c
       type="button"
       aria-label="Add expense"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      className={`${className} ${focusRing}`}
+      className={`${className} focus-ring`}
     >
       {children}
     </button>
@@ -62,7 +63,7 @@ export function AddExpenseSheet({
           href={readSlipsHref}
           // The sheet lives in the layout, which stays mounted across pages: close it on the way out.
           onClick={() => dialog.current?.close()}
-          className={`press mb-5 flex h-12 select-none items-center gap-3 rounded-xl bg-canvas-soft-2 px-3 text-[15px] font-medium text-ink [-webkit-touch-callout:none] ${focusRing}`}
+          className={`press mb-5 flex h-12 select-none items-center gap-3 rounded-xl bg-canvas-soft-2 px-3 text-[15px] font-medium text-ink [-webkit-touch-callout:none] focus-ring`}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5 text-body">
             <rect x="5" y="3" width="14" height="18" rx="2.5" />
@@ -95,20 +96,21 @@ function AddExpenseForm({
   categories: readonly FormCategory[];
   onSaved: () => void;
 }) {
-  const [state, action, pending] = useActionState(
-    async (previous: Parameters<typeof createExpense>[0], formData: FormData) => {
-      const next = await createExpense(previous, formData);
+  const [{ state, values }, action, pending] = useActionState(
+    async (previous: ExpenseFormAttempt, formData: FormData): Promise<ExpenseFormAttempt> => {
+      const next = await createExpense(previous.state, formData);
       if (next.status === "saved") onSaved();
-      return next;
+      return { state: next, values: next.status === "error" ? submittedValues(formData) : null };
     },
-    IDLE,
+    FIRST_ATTEMPT,
   );
   const errors = state.status === "error" ? state.fieldErrors : {};
 
   return (
     <form action={action} noValidate className="flex flex-col gap-5">
       <ExpenseFormFields
-        defaults={{ amount: "", paidAt: now, note: "", categoryId: "" }}
+        // After a refused save, the fields show what was typed instead of starting over.
+        defaults={values ?? { amount: "", paidAt: now, note: "", categoryId: "" }}
         categories={categories}
         errors={errors}
         maxPaidAt={now}
@@ -122,7 +124,7 @@ function AddExpenseForm({
         type="submit"
         disabled={pending}
         aria-busy={pending}
-        className={`press h-12 w-full select-none rounded-full bg-ink text-[17px] font-semibold text-on-ink hover:bg-ink-hover disabled:opacity-60 ${focusRing}`}
+        className={`press h-12 w-full select-none rounded-full bg-ink text-[17px] font-semibold text-on-ink hover:bg-ink-hover disabled:opacity-60 focus-ring`}
       >
         {pending ? "Saving…" : "Save expense"}
       </button>

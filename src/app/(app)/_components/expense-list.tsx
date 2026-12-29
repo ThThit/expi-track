@@ -9,9 +9,6 @@ import {
 } from "@/utils/bangkok-time";
 import { formatBaht } from "@/utils/money";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-link";
-
 type ExpenseListProps = {
   groups: readonly DayGroup[];
   /** The link that opens an expense for editing: this page with ?edit=<id>. */
@@ -46,7 +43,7 @@ export function ExpenseList({ groups, editHref }: ExpenseListProps) {
                     href={editHref(expense.id)}
                     replace
                     scroll={false}
-                    className={`press flex items-center gap-3 px-4 py-3 select-none [-webkit-touch-callout:none] hover:bg-canvas-soft-2 ${focusRing}`}
+                    className={`press flex items-center gap-3 px-4 py-3 select-none [-webkit-touch-callout:none] hover:bg-canvas-soft-2 focus-ring-inset`}
                   >
                     <CategoryIcon category={expense.category} />
                     <div className="min-w-0 flex-1">

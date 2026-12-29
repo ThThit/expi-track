@@ -10,7 +10,7 @@ import { MonthTotalCard } from "@/app/(app)/_components/month-total-card";
 import { LargeTitle, PageShell } from "@/app/(app)/_components/page-shell";
 import { SearchField } from "@/app/(app)/_components/search-field";
 import { getExpenseMonths, getMonthExpenses, getMonthTotal } from "@/features/expenses/expense-queries";
-import { expensesHref, parseExpenseSearchParams } from "@/features/expenses/expense-search-params";
+import { expensesHref, homeHref, parseExpenseSearchParams } from "@/features/expenses/expense-search-params";
 import { dailyTotals, groupByDay, sumAmounts, totalsByCategory } from "@/features/expenses/summary";
 import { getSession } from "@/lib/session";
 import {
@@ -24,9 +24,6 @@ import {
 export const metadata: Metadata = {
   title: "Home · Expi Track",
 };
-
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 
 export default function HomePage({ searchParams }: PageProps<"/home">) {
   return (
@@ -49,13 +46,6 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
   const currentKey = todayKey.slice(0, 7);
   const { monthKey, isCurrent, editId } = parseExpenseSearchParams(await searchParams, currentKey);
   const month = isCurrent ? null : monthKey;
-  // Links keep the month on screen; ?edit=<id> opens that expense (computers show the list here).
-  const homeHref = (edit?: string) => {
-    const query = new URLSearchParams();
-    if (!isCurrent) query.set("month", monthKey);
-    if (edit) query.set("edit", edit);
-    return query.size > 0 ? `/home?${query}` : "/home";
-  };
   const lastMonthKey = previousMonthKey(monthKey);
   const [expenses, previousTotal, monthsWithData] = await Promise.all([
     getMonthExpenses(userId, monthKey),
@@ -83,13 +73,13 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
             <MonthLink
               label={`Previous month, ${formatBangkokMonth(lastMonthKey)}`}
               direction="previous"
-              href={`/home?month=${lastMonthKey}`}
+              href={homeHref({ month: lastMonthKey })}
             />
             {/* No months ahead of this one: nothing is spent there yet. */}
             <MonthLink
               label={`Next month, ${formatBangkokMonth(nextMonthKey(monthKey))}`}
               direction="next"
-              href={isCurrent ? null : nextMonthKey(monthKey) === currentKey ? "/home" : `/home?month=${nextMonthKey(monthKey)}`}
+              href={isCurrent ? null : homeHref({ month: nextMonthKey(monthKey) === currentKey ? null : nextMonthKey(monthKey) })}
             />
           </nav>
         }
@@ -120,7 +110,7 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
           {/* Phones: the list lives on its own tab; this row leads there, like an iOS disclosure row. */}
           <Link
             href={expensesHref({ month })}
-            className={`press flex items-center justify-between rounded-[18px] bg-canvas px-5 py-4 shadow-card select-none [-webkit-touch-callout:none] lg:hidden ${focusRing}`}
+            className={`press flex items-center justify-between rounded-[18px] bg-canvas px-5 py-4 shadow-card select-none [-webkit-touch-callout:none] lg:hidden focus-ring`}
           >
             <span className="text-[15px] font-medium">See all expenses</span>
             <span className="flex items-center gap-2 text-[15px] text-body tabular-nums">
@@ -144,12 +134,13 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/home">[
         {/* Computers have room for the list beside the summary. */}
         <div className="hidden flex-col gap-4 lg:flex">
           <SearchField query={null} month={month} categoryId={null} />
-          <ExpenseList groups={groupByDay(expenses)} editHref={homeHref} />
+          {/* Opening an expense (?edit=<id>) keeps the month on screen. */}
+          <ExpenseList groups={groupByDay(expenses)} editHref={(id) => homeHref({ month, edit: id })} />
         </div>
       </div>
       {editId && (
         <Suspense fallback={null}>
-          <EditExpenseFromUrl editId={editId} closeHref={homeHref()} />
+          <EditExpenseFromUrl editId={editId} closeHref={homeHref({ month })} />
         </Suspense>
       )}
     </>
@@ -195,7 +186,7 @@ function MonthLink({
       replace
       scroll={false}
       aria-label={label}
-      className={`press ${shape} hover:bg-canvas-soft-2 ${focusRing}`}
+      className={`press ${shape} hover:bg-canvas-soft-2 focus-ring`}
     >
       {icon}
     </Link>

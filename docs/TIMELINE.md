@@ -2,8 +2,9 @@
 
 ## Now
 
+- Code-review fixes done on code-quality-fixes; not committed, not user-confirmed.
 - Phase 5: 5a, 5b, 5d done; live on Vercel; live Google sign-in being fixed.
-- Shopee order screenshots now read too; uncommitted on shopee-orders, not user-confirmed.
+- Shopee order reading committed and pushed on shopee-slip-read; PR not open; not user-confirmed.
 - Repo made public; README rewritten with made-up screenshots and GIF; not yet seen on GitHub.
 - Vercel fork protection on; GitHub ruleset on main being set up.
 - Phase 3 demo mode written on demo-mode; two migrations added; uncommitted, not browser-tested.
@@ -42,7 +43,8 @@
 
 ## Next step
 
-- Test Shopee order reading on your iPhone; then commit, push and open its PR.
+- Test code-quality-fixes on your phone; you commit, then merge after shopee-slip-read.
+- Test Shopee order reading on your iPhone; then open its PR.
 - Set Vercel function region to Singapore; then phase 5 step 5e live testing.
 - Try demo mode in a browser: start, banner, Reset, Leave, expiry.
 - Then commit, push, and open the phase 3 PR from demo-mode.
@@ -152,6 +154,7 @@
 - 2026-12-29: Shopee date: Payment Time, else Order Time, else Order ID's first six digits, flagged check.
 - 2026-12-29: Shopee note: main item in English plus 'and N more'; no personal details stored.
 - 2026-12-29: One purchase, one upload: Shopee order or its bank slip, never both.
+- 2026-12-29: /sign-up page removed; /sign-up redirects to /sign-in.
 
 ## Log
 
@@ -226,3 +229,5 @@
 - 2026-12-29: Repo made public; Vercel fork protection enabled; GitHub main ruleset being set up.
 - 2026-12-29: Step 5d merged to main: database pool, 30 s page cache, 5 min session cookie cache.
 - 2026-12-29: Shopee order reading added to slip reader; tested by script; uncommitted, not user-confirmed.
+- 2026-12-29: Code-review fixes done on code-quality-fixes; checks pass; not user-confirmed.
+- 2026-12-29: Shopee order reading pushed to shopee-slip-read; PR not opened yet.

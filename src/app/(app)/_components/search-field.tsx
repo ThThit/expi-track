@@ -66,7 +66,7 @@ export function SearchField({ query, month, categoryId }: SearchFieldProps) {
         maxLength={MAX_SEARCH_LENGTH}
         defaultValue={query ?? ""}
         placeholder="Search notes"
-        className="h-11 w-full rounded-xl bg-canvas-soft-2 pr-3 pl-9 text-base text-ink placeholder:text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        className="h-11 w-full rounded-xl bg-canvas-soft-2 pr-3 pl-9 text-base text-ink placeholder:text-body focus-ring"
       />
     </form>
   );

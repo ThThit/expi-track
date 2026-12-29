@@ -2,9 +2,6 @@
 
 import { type ReactNode, type RefObject, useId } from "react";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 type ExpenseSheetProps = {
   dialogRef: RefObject<HTMLDialogElement | null>;
   title: string;
@@ -40,7 +37,7 @@ export function ExpenseSheet({ dialogRef, title, onClose, children }: ExpenseShe
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className={`press -mr-2 inline-flex h-11 select-none items-center rounded-full px-3 text-[15px] font-medium text-link ${focusRing}`}
+            className={`press -mr-2 inline-flex h-11 select-none items-center rounded-full px-3 text-[15px] font-medium text-link focus-ring`}
           >
             Cancel
           </button>

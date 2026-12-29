@@ -4,9 +4,6 @@ import Link from "next/link";
 import { useId, useRef } from "react";
 import { formatBaht } from "@/utils/money";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 // A day key ("2026-12-27") is a Bangkok calendar date, so read it as a plain date in UTC.
 const weekdayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" });
 
@@ -36,7 +33,7 @@ export function DayPicker({ days, monthLabel, selectedDay, allHref }: DayPickerP
         type="button"
         popoverTarget={pickerId}
         aria-label={`Filter ${monthLabel} by day`}
-        className={`day-anchor press inline-flex h-11 shrink-0 select-none items-center gap-2 rounded-xl px-3 text-[15px] font-medium [-webkit-touch-callout:none] ${focusRing} ${
+        className={`day-anchor press inline-flex h-11 shrink-0 select-none items-center gap-2 rounded-xl px-3 text-[15px] font-medium [-webkit-touch-callout:none] focus-ring ${
           selectedDay ? "bg-ink text-on-ink" : "bg-canvas-soft-2 text-ink"
         }`}
       >
@@ -72,7 +69,7 @@ export function DayPicker({ days, monthLabel, selectedDay, allHref }: DayPickerP
             scroll={false}
             onClick={close}
             aria-current={selectedDay ? undefined : "true"}
-            className={`press inline-flex h-9 select-none items-center rounded-full px-3 text-sm font-medium ${focusRing} ${
+            className={`press inline-flex h-9 select-none items-center rounded-full px-3 text-sm font-medium focus-ring ${
               selectedDay ? "bg-canvas-soft-2 text-ink" : "bg-ink text-on-ink"
             }`}
           >
@@ -93,7 +90,7 @@ export function DayPicker({ days, monthLabel, selectedDay, allHref }: DayPickerP
                   onClick={close}
                   aria-current={selected ? "date" : undefined}
                   aria-label={`${weekdayFormat.format(date)} ${Number(day.key.slice(8))}, ${formatBaht(day.total)}`}
-                  className={`press flex h-14 w-full select-none flex-col items-center justify-center rounded-xl ${focusRing} ${
+                  className={`press flex h-14 w-full select-none flex-col items-center justify-center rounded-xl focus-ring ${
                     selected ? "bg-ink text-on-ink" : "hover:bg-canvas-soft-2"
                   }`}
                 >

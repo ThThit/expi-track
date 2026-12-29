@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     staleTimes: { dynamic: 30 },
   },
   partialPrefetching: true,
+  // Sign-ups are closed (only allowed emails get an account), so the old page goes to sign-in.
+  async redirects() {
+    return [{ source: "/sign-up", destination: "/sign-in", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": {

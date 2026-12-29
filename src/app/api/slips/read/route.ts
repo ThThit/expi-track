@@ -1,4 +1,4 @@
-import { getFormCategories } from "@/features/expenses/expense-categories";
+import { type FormCategory, getFormCategories } from "@/features/expenses/expense-categories";
 import { readSlip } from "@/features/slips/read-slip";
 import { checkSlipFile, MAX_SLIP_BYTES } from "@/features/slips/slip-file";
 import { DAILY_SLIP_READS, reserveSlipRead } from "@/features/slips/slip-quota";
@@ -67,17 +67,25 @@ export async function POST(request: Request) {
   const file = await checkSlipFile(form.get("slip"));
   if (!file.ok) return reply({ ok: false, error: file.error }, 400);
 
-  // The server's own limit, taken only for a file that will really be sent to Claude.
-  if (!(await reserveSlipRead(session.user.id))) {
-    return reply(
-      {
-        ok: false,
-        error: `You've read ${DAILY_SLIP_READS} slips in the last 24 hours. Try again later, or add these by hand.`,
-      },
-      429,
-    );
+  // The categories load first, so a database problem never uses up a read. Then the server's
+  // own limit, taken only for a file that will really be sent to Claude.
+  let categories: FormCategory[];
+  try {
+    categories = await getFormCategories(session.user.id);
+    if (!(await reserveSlipRead(session.user.id))) {
+      return reply(
+        {
+          ok: false,
+          error: `You've read ${DAILY_SLIP_READS} slips in the last 24 hours. Try again later, or add these by hand.`,
+        },
+        429,
+      );
+    }
+  } catch {
+    // No details to the browser: they could leak database internals.
+    return reply({ ok: false, error: "Couldn't start reading this slip. Retry it." }, 500);
   }
 
-  const categories = await getFormCategories(session.user.id);
+  // readSlip turns every Claude problem into a message for the row; it doesn't throw.
   return reply(await readSlip({ user: session.user, image: file.image, categories }));
 }

@@ -63,9 +63,6 @@ function TabLinkWithMonth({ href, ...rest }: TabLinkProps) {
   return <Link href={month ? `${href}?month=${month}` : href} {...rest} />;
 }
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
-
 /**
  * Phones: the iOS 26 floating tab bar, a frosted glass pill above the home indicator,
  * with the add button as its own circle on the right. Hidden from lg up, where the top
@@ -86,7 +83,7 @@ export function TabBar() {
               key={tab.href}
               href={tab.href}
               aria-current={isActive ? "page" : undefined}
-              className={`press flex min-w-[96px] select-none flex-col items-center gap-0.5 rounded-full px-5 pt-1.5 pb-1 text-[10px] font-medium [-webkit-touch-callout:none] ${focusRing} ${
+              className={`press flex min-w-[96px] select-none flex-col items-center gap-0.5 rounded-full px-5 pt-1.5 pb-1 text-[10px] font-medium [-webkit-touch-callout:none] focus-ring ${
                 isActive ? "bg-ink/[0.07] text-ink" : "text-mute"
               }`}
             >
@@ -136,7 +133,7 @@ export function HeaderNav() {
             key={tab.href}
             href={tab.href}
             aria-current={isActive ? "page" : undefined}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${focusRing} ${
+            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors focus-ring ${
               isActive ? "bg-canvas text-ink shadow-card" : "text-body hover:text-ink"
             }`}
           >
